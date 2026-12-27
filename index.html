@@ -719,7 +719,7 @@
     const OWNER_WHATSAPP = '923175998780';           // اپنا واٹس ایپ نمبر (بغیر + یا 0، مثلاً '923001234567')
     const OWNER_EMAIL = 'izazg580@gmail.com';              // اپنا ای میل ایڈریس (مثلاً 'yourname@gmail.com')
     const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbxvcRVobTJTL-PKeur9YwKd3-6IbBg5NRShDZZsTM6QhW0Dx4znS_p05wJ-r_g56UBU/exec'; // ون-ٹائم کوڈ سسٹم: یہاں اپنے Google Apps Script Web App کا لنک پیسٹ کریں
-    const APPROVED_CODES_URL = 'https://cdn.jsdelivr.net/gh/izazg580-svg/mcqpro@main/approved-users.json';       // متبادل (جب تک Google Sheet لنک خالی ہو)
+    const APPROVED_CODES_URL = 'https://raw.githubusercontent.com/izazg580-svg/mcqpro/main/approved-users.json'; // براہِ راست گٹ ہب فائل (1-2 منٹ میں فوری اپ ڈیٹ)
     const LOCAL_UNLOCK_CODES = ['ADMIN-PRO-2026']; // فوری ٹیسٹنگ یا ذاتی استعمال کا ان لاک کوڈ
 
     // =========================================================================
@@ -1113,7 +1113,8 @@
         return { ok: true, reason: 'local' };
       }
 
-      // 2. Primary: One-Time Device-Locked Google Sheets Apps Script API
+      // 2. Check One-Time Device/Email-Locked Google Sheets Apps Script API (if configured)
+      let hadNetworkError = false;
       const sheetUrl = (GOOGLE_SHEET_API_URL || '').trim();
       if (sheetUrl && sheetUrl.startsWith('https://')) {
         try {
@@ -1126,21 +1127,36 @@
             if (data && data.ok) {
               return { ok: true, reason: data.status || 'unlocked' };
             }
-            return { ok: false, reason: (data && data.status) || 'invalid' };
+            // If explicitly already_used or revoked in Google Sheet, block immediately
+            if (data && (data.status === 'already_used' || data.status === 'revoked')) {
+              return { ok: false, reason: data.status };
+            }
+            // Otherwise ('invalid' = not found in Google Sheet), continue and check GitHub approved-users.json!
+          } else {
+            hadNetworkError = true;
           }
-          return mode === 'check' ? { ok: true, reason: 'offline' } : { ok: false, reason: 'network_error' };
         } catch (e) {
-          return mode === 'check' ? { ok: true, reason: 'offline' } : { ok: false, reason: 'network_error' };
+          hadNetworkError = true;
         }
       }
 
-      // 3. Fallback: GitHub APPROVED_CODES_URL (when Google Sheet API is not yet set)
-      const url = (APPROVED_CODES_URL || '').trim();
-      if (url && url.startsWith('https://')) {
+      // 3. Check live GitHub approved-users.json (both same-origin GitHub Pages & raw.githubusercontent.com — updates in 1-2 mins!)
+      const candidateUrls = [];
+      if (location.protocol === 'https:' || location.protocol === 'http:') {
+        candidateUrls.push('./approved-users.json');
+      }
+      const rawUrl = (APPROVED_CODES_URL || '').trim();
+      if (rawUrl && rawUrl.startsWith('https://')) {
+        candidateUrls.push(rawUrl);
+      }
+
+      let checkedAnyGitHub = false;
+      for (const baseUrl of candidateUrls) {
         try {
-          const sep = url.includes('?') ? '&' : '?';
-          const resp = await fetch(url + sep + 'v=' + Date.now(), { cache: 'no-store' });
+          const sep = baseUrl.includes('?') ? '&' : '?';
+          const resp = await fetch(baseUrl + sep + 'nocache=' + Date.now(), { cache: 'no-store' });
           if (resp.ok) {
+            checkedAnyGitHub = true;
             const list = await resp.json();
             const arr = Array.isArray(list) ? list : (Array.isArray(list.approved) ? list.approved : []);
             if (arr.some(item => String(item).trim().toLowerCase() === codeLower)) {
@@ -1148,8 +1164,12 @@
             }
           }
         } catch (e) {
-          if (mode === 'check') return { ok: true, reason: 'offline' };
+          hadNetworkError = true;
         }
+      }
+
+      if (!checkedAnyGitHub && hadNetworkError) {
+        return mode === 'check' ? { ok: true, reason: 'offline' } : { ok: false, reason: 'network_error' };
       }
       return { ok: false, reason: 'invalid' };
     }
