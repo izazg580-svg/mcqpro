@@ -607,7 +607,8 @@
     const FREE_TRIAL_LIMIT = 25;         // مفت آزمائشی سوالات کی حد (25 کے بعد لاک)
     const OWNER_WHATSAPP = '923175998780';           // اپنا واٹس ایپ نمبر (بغیر + یا 0، مثلاً '923001234567')
     const OWNER_EMAIL = 'izazg580@gmail.com';              // اپنا ای میل ایڈریس (مثلاً 'yourname@gmail.com')
-    const APPROVED_CODES_URL = 'https://cdn.jsdelivr.net/gh/izazg580-svg/mcqpro@main/approved-users.json';       // اختیاری: GitHub پر approved-users.json کا jsDelivr لنک
+    const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbxvcRVobTJTL-PKeur9YwKd3-6IbBg5NRShDZZsTM6QhW0Dx4znS_p05wJ-r_g56UBU/exec'; // ون-ٹائم کوڈ سسٹم: یہاں اپنے Google Apps Script Web App کا لنک پیسٹ کریں
+    const APPROVED_CODES_URL = 'https://cdn.jsdelivr.net/gh/izazg580-svg/mcqpro@main/approved-users.json';       // متبادل (جب تک Google Sheet لنک خالی ہو)
     const LOCAL_UNLOCK_CODES = ['ADMIN-PRO-2026']; // فوری ٹیسٹنگ یا ذاتی استعمال کا ان لاک کوڈ
 
     // =========================================================================
@@ -921,17 +922,53 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    async function validateUnlockCode(rawCode) {
+    function getDeviceId() {
+      try {
+        let id = localStorage.getItem('mcq_device_id_v1');
+        if (!id) {
+          const rnd = (window.crypto && crypto.randomUUID)
+            ? crypto.randomUUID().replace(/-/g, '').slice(0, 12).toUpperCase()
+            : (Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 12).toUpperCase();
+          id = 'DEV-' + rnd;
+          localStorage.setItem('mcq_device_id_v1', id);
+        }
+        return id;
+      } catch (e) {
+        return 'DEV-LOCAL';
+      }
+    }
+
+    async function validateUnlockCode(rawCode, mode = 'verify') {
       const code = String(rawCode || '').trim();
-      if (!code) return false;
+      if (!code) return { ok: false, reason: 'invalid' };
       const codeLower = code.toLowerCase();
 
-      // 1. Check built-in LOCAL_UNLOCK_CODES
+      // 1. Check built-in LOCAL_UNLOCK_CODES (owner personal/test code)
       if (Array.isArray(LOCAL_UNLOCK_CODES) && LOCAL_UNLOCK_CODES.some(c => String(c).trim().toLowerCase() === codeLower)) {
-        return true;
+        return { ok: true, reason: 'local' };
       }
 
-      // 2. Check live GitHub APPROVED_CODES_URL (supports array of codes/emails)
+      // 2. Primary: One-Time Device-Locked Google Sheets Apps Script API
+      const sheetUrl = (GOOGLE_SHEET_API_URL || '').trim();
+      if (sheetUrl && sheetUrl.startsWith('https://')) {
+        try {
+          const sep = sheetUrl.includes('?') ? '&' : '?';
+          const reqUrl = `${sheetUrl}${sep}action=${encodeURIComponent(mode)}&code=${encodeURIComponent(code)}&deviceId=${encodeURIComponent(getDeviceId())}&t=${Date.now()}`;
+          const resp = await fetch(reqUrl, { cache: 'no-store' });
+          if (resp.ok) {
+            const data = await resp.json();
+            if (data && data.ok) {
+              return { ok: true, reason: data.status || 'unlocked' };
+            }
+            return { ok: false, reason: (data && data.status) || 'invalid' };
+          }
+          return mode === 'check' ? { ok: true, reason: 'offline' } : { ok: false, reason: 'network_error' };
+        } catch (e) {
+          return mode === 'check' ? { ok: true, reason: 'offline' } : { ok: false, reason: 'network_error' };
+        }
+      }
+
+      // 3. Fallback: GitHub APPROVED_CODES_URL (when Google Sheet API is not yet set)
       const url = (APPROVED_CODES_URL || '').trim();
       if (url && url.startsWith('https://')) {
         try {
@@ -941,12 +978,14 @@
             const list = await resp.json();
             const arr = Array.isArray(list) ? list : (Array.isArray(list.approved) ? list.approved : []);
             if (arr.some(item => String(item).trim().toLowerCase() === codeLower)) {
-              return true;
+              return { ok: true, reason: 'github' };
             }
           }
-        } catch (e) {}
+        } catch (e) {
+          if (mode === 'check') return { ok: true, reason: 'offline' };
+        }
       }
-      return false;
+      return { ok: false, reason: 'invalid' };
     }
 
     function openPaywallModal(lockedNow = false) {
@@ -1021,17 +1060,21 @@
           magicKey = new URLSearchParams(window.location.hash.replace(/^#/, '')).get('key') || '';
         }
         if (magicKey) {
-          const ok = await validateUnlockCode(magicKey);
-          if (ok) {
+          const res = await validateUnlockCode(magicKey, 'verify');
+          if (res.ok) {
             state.isUnlocked = true;
             state.activeUnlockKey = magicKey;
             await persistProgress();
             toast('مبارک ہو! آپ کا لنک تصدیق ہو گیا — تمام سوالات ان لاک ہو گئے ہیں۔');
+          } else if (res.reason === 'already_used') {
+            toast('یہ کوڈ/لنک پہلے ہی کسی اور ڈیوائس پر استعمال ہو چکا ہے!');
+          } else if (res.reason === 'revoked') {
+            toast('یہ کوڈ ایڈمن کی طرف سے بند کر دیا گیا ہے۔');
           }
-        } else if (state.isUnlocked && state.activeUnlockKey && APPROVED_CODES_URL && APPROVED_CODES_URL.trim().startsWith('https://')) {
-          // Re-verify against GitHub approved list (allows owner to revoke access remotely!)
-          const stillValid = await validateUnlockCode(state.activeUnlockKey);
-          if (!stillValid) {
+        } else if (state.isUnlocked && state.activeUnlockKey && ((GOOGLE_SHEET_API_URL && GOOGLE_SHEET_API_URL.trim().startsWith('https://')) || (APPROVED_CODES_URL && APPROVED_CODES_URL.trim().startsWith('https://')))) {
+          // Re-verify against Google Sheet / GitHub list (supports remote revoke)
+          const res = await validateUnlockCode(state.activeUnlockKey, 'check');
+          if (!res.ok) {
             state.isUnlocked = false;
             state.activeUnlockKey = '';
             await persistProgress();
@@ -2454,8 +2497,8 @@
         msg.textContent = 'تصدیق ہو رہی ہے...';
         msg.classList.remove('hidden');
 
-        const ok = await validateUnlockCode(code);
-        if (ok) {
+        const res = await validateUnlockCode(code, 'verify');
+        if (res.ok) {
           state.isUnlocked = true;
           state.activeUnlockKey = code;
           await persistProgress();
@@ -2467,7 +2510,15 @@
           setTimeout(() => paywallModal.classList.add('hidden'), 1200);
         } else {
           msg.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
-          msg.textContent = 'غلط یا غیر منظور شدہ کوڈ! براہ کرم اوپر سے درخواست بھیج کر درست کوڈ حاصل کریں۔';
+          if (res.reason === 'already_used') {
+            msg.textContent = 'یہ کوڈ پہلے ہی کسی اور ڈیوائس پر استعمال ہو چکا ہے! ایک کوڈ صرف ایک مرتبہ استعمال ہو سکتا ہے۔';
+          } else if (res.reason === 'revoked') {
+            msg.textContent = 'یہ کوڈ ایڈمن کی طرف سے بند کر دیا گیا ہے۔';
+          } else if (res.reason === 'network_error') {
+            msg.textContent = 'انٹرنیٹ کنکشن میں مسئلہ ہے۔ براہ کرم دوبارہ کوشش کریں۔';
+          } else {
+            msg.textContent = 'غلط یا غیر منظور شدہ کوڈ! براہ کرم اوپر سے درخواست بھیج کر درست کوڈ حاصل کریں۔';
+          }
         }
       }
 
