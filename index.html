@@ -495,8 +495,15 @@
       <!-- Question Card -->
       <div id="questionCard" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3.5">
         <div class="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800 pb-3" dir="ltr">
-          <span id="questionIdTag" class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-mono font-semibold text-slate-700 dark:text-slate-300">Q#1</span>
-          <span class="text-[11px] hidden sm:inline">Shortcuts: 1–4 / A–D • Enter: Next • P: Pause • S: Star</span>
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="questionIdTag" class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-mono font-semibold text-slate-700 dark:text-slate-300 shrink-0">Q#1</span>
+            <span class="text-[11px] hidden md:inline truncate">1–4 / A–D • Enter: Next • P: Pause • S: Star • G: AI Search</span>
+          </div>
+          <button id="aiExplainBtn" type="button" title="سوال کا مطلب سمجھیں / Google AI سرچ (ٹائمر رک جائے گا)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs font-bold shadow-sm hover:shadow transition shrink-0" dir="rtl">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <i data-lucide="search" class="w-3.5 h-3.5"></i>
+            <span>AI سمجھیں</span>
+          </button>
         </div>
 
         <h2 id="questionStem" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white"></h2>
@@ -700,6 +707,110 @@
             Export Full Library (.JSON)
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       AI QUESTION SEARCH & EXPLANATION MODAL (URDU / ENGLISH)
+       ========================================================= -->
+  <div id="aiExplainModal" class="hidden fixed inset-0 z-[60] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" dir="rtl">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 id="aiModalTitle" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight">AI سوال کی وضاحت اور سرچ</h3>
+            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+              <span id="aiTimerPausedBadge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-[11px] font-bold">
+                <i data-lucide="pause-circle" class="w-3 h-3"></i>
+                <span id="aiTimerPausedText">ٹائمر رُکا ہوا ہے</span>
+              </span>
+              <span id="aiModeStatusPill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-[11px] font-semibold">
+                فری AI + Google Search
+              </span>
+            </div>
+          </div>
+        </div>
+        <button id="closeAiModalBtn" type="button" title="بند کریں (Esc)" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Language Selector (Urdu / English) -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800">
+        <button id="aiLangUrduBtn" type="button" class="py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-sm">
+          <span>اردو میں سمجھیں</span>
+        </button>
+        <button id="aiLangEnBtn" type="button" class="py-2 px-3 rounded-xl text-xs sm:text-sm font-bold font-en transition flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-300">
+          <span>Explain in English</span>
+        </button>
+      </div>
+
+      <!-- Current Question Preview -->
+      <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3.5 space-y-1.5">
+        <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+          <span id="aiQuestionMeta" class="font-semibold truncate"></span>
+          <span id="aiQuestionStateBadge" class="px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold shrink-0"></span>
+        </div>
+        <div id="aiQuestionPreview" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-relaxed"></div>
+      </div>
+
+      <!-- Live AI Explanation Output -->
+      <div class="rounded-2xl border border-indigo-200 dark:border-indigo-900/70 bg-gradient-to-br from-indigo-50/60 via-white to-violet-50/50 dark:from-indigo-950/30 dark:via-slate-900 dark:to-violet-950/20 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-300">
+            <i data-lucide="bot" class="w-4 h-4"></i>
+            <span id="aiBoxHeading">فوری AI وضاحت (مطلب اور تصور)</span>
+          </div>
+          <button id="aiRefreshBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100/70 dark:hover:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold transition">
+            <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+            <span id="aiRefreshLabel">تازہ کریں</span>
+          </button>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="aiLoadingState" class="flex items-center gap-3 py-4 text-xs sm:text-sm text-indigo-700 dark:text-indigo-300">
+          <span class="w-5 h-5 rounded-full border-2 border-indigo-600 border-t-transparent animate-spin shrink-0"></span>
+          <span id="aiLoadingText">AI اس سوال کا آسان مطلب تیار کر رہا ہے...</span>
+        </div>
+
+        <!-- Result Content -->
+        <div id="aiResultContent" class="hidden text-sm sm:text-[15px] text-slate-800 dark:text-slate-100 leading-relaxed space-y-2"></div>
+        <div id="aiSourceNote" class="hidden text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-indigo-100 dark:border-indigo-900/50"></div>
+      </div>
+
+      <!-- Google Free AI Search & Direct Search Buttons -->
+      <div class="space-y-2">
+        <div id="aiGoogleSectionLabel" class="text-xs font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+          <i data-lucide="globe" class="w-3.5 h-3.5 text-blue-600"></i>
+          <span>مزید تفصیل کے لیے گوگل فری AI سرچ کھولیں:</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a id="googleAiSearchLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span id="googleAiSearchText">گوگل فری AI سرچ کھولیں</span>
+          </a>
+          <a id="googleWebSearchLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2">
+            <i data-lucide="search" class="w-4 h-4 text-emerald-600"></i>
+            <span id="googleWebSearchText">گوگل سرچ (AI Overview)</span>
+          </a>
+        </div>
+        <button id="copyAiPromptBtn" type="button" class="w-full py-2 px-3 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span id="copyAiPromptText">سوال اور وضاحت کا پرامپٹ کاپی کریں (Gemini / ChatGPT کے لیے)</span>
+        </button>
+      </div>
+
+      <!-- Footer Resume Button -->
+      <div class="pt-1 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end">
+        <button id="aiResumeBtn" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
+          <i data-lucide="play" class="w-4 h-4"></i>
+          <span id="aiResumeBtnText">واپس سوال پر جائیں اور ٹائمر جاری رکھیں</span>
+        </button>
       </div>
     </div>
   </div>
@@ -2846,6 +2957,308 @@
         renderDashboard();
       });
 
+      // =========================================================================
+      // AI QUESTION SEARCH & EXPLANATION ENGINE (URDU / ENGLISH + AUTO-PAUSE)
+      // =========================================================================
+      const aiModal = document.getElementById('aiExplainModal');
+      const aiExplainCache = new Map();
+      let aiExplainLang = localStorage.getItem('mcq_ai_lang') || 'ur';
+      let aiPausedByModal = false;
+      let aiAbortCtrl = null;
+
+      function formatAiTextToHtml(rawText, isUrduLang) {
+        const cleaned = String(rawText || '').trim();
+        if (!cleaned) return '';
+        const lines = cleaned.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        let htmlOut = '';
+        let inList = false;
+        const formatInline = (s) => esc(s)
+          .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-slate-900 dark:text-white">$1</strong>')
+          .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">$1</code>');
+
+        for (const line of lines) {
+          const bulletMatch = line.match(/^([-*•]|\d+[.)])\s+(.+)$/);
+          if (bulletMatch) {
+            if (!inList) {
+              htmlOut += `<ul class="list-disc ${isUrduLang ? 'pr-5' : 'pl-5'} space-y-1.5">`;
+              inList = true;
+            }
+            htmlOut += `<li>${formatInline(bulletMatch[2])}</li>`;
+          } else {
+            if (inList) { htmlOut += '</ul>'; inList = false; }
+            htmlOut += `<p>${formatInline(line)}</p>`;
+          }
+        }
+        if (inList) htmlOut += '</ul>';
+        return htmlOut;
+      }
+
+      function buildAiPromptForQuestion(q, lang, revealAnswer) {
+        const opts = (q.options || []).map((o, i) => `${['A', 'B', 'C', 'D'][i]}) ${o}`).join(' | ');
+        if (lang === 'ur') {
+          if (revealAnswer) {
+            const correctText = (q.options && q.options[q.correctIndex]) ? q.options[q.correctIndex] : '';
+            return `اس MCQ سوال کا آسان اردو میں مطلب سمجھائیں اور مختصراً بتائیں کہ درست جواب "${correctText}" کیوں درست ہے (3 سے 4 مختصر نکات میں):\nمضمون: ${q.subject || ''}\nسوال: ${q.question}\nآپشنز: ${opts}`;
+          }
+          return `اس MCQ سوال کا آسان اردو میں مطلب، مشکل الفاظ کی وضاحت اور بنیادی تصور 3 سے 4 مختصر نکات میں سمجھائیں۔ براہ کرم درست آپشن نہ بتائیں تاکہ طالب علم خود جواب چن سکے:\nمضمون: ${q.subject || ''}\nسوال: ${q.question}\nآپشنز: ${opts}`;
+        } else {
+          if (revealAnswer) {
+            const correctText = (q.options && q.options[q.correctIndex]) ? q.options[q.correctIndex] : '';
+            return `Explain the meaning of this MCQ question clearly in simple English and briefly explain why "${correctText}" is the correct answer (in 3-4 short bullet points):\nSubject: ${q.subject || ''}\nQuestion: ${q.question}\nOptions: ${opts}`;
+          }
+          return `Explain the meaning of this MCQ question, any difficult terms, and the core concept clearly in 3-4 short bullet points in simple English. Do NOT reveal which option is correct so the student can choose on their own:\nSubject: ${q.subject || ''}\nQuestion: ${q.question}\nOptions: ${opts}`;
+        }
+      }
+
+      function updateAiModalLanguageUI() {
+        const isUr = aiExplainLang === 'ur';
+        const urBtn = document.getElementById('aiLangUrduBtn');
+        const enBtn = document.getElementById('aiLangEnBtn');
+        const activeCls = 'py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-sm';
+        const idleCls = 'py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+        urBtn.className = isUr ? activeCls : idleCls;
+        enBtn.className = (!isUr ? activeCls : idleCls) + ' font-en';
+
+        document.getElementById('aiModalTitle').textContent = isUr ? 'AI سوال کی وضاحت اور سرچ' : 'AI Question Helper & Search';
+        document.getElementById('aiTimerPausedText').textContent = isUr ? 'ٹائمر رُکا ہوا ہے' : 'Timer Paused';
+        document.getElementById('aiBoxHeading').textContent = isUr ? 'فوری AI وضاحت (مطلب اور تصور)' : 'Instant AI Explanation (Meaning & Concept)';
+        document.getElementById('aiRefreshLabel').textContent = isUr ? 'تازہ کریں' : 'Refresh';
+        document.getElementById('aiLoadingText').textContent = isUr ? 'AI اس سوال کا آسان مطلب تیار کر رہا ہے...' : 'AI is preparing a clear explanation...';
+        document.getElementById('aiGoogleSectionLabel').querySelector('span').textContent = isUr
+          ? 'مزید تفصیل کے لیے گوگل فری AI سرچ کھولیں:'
+          : 'Open Google Free AI Search for deeper details:';
+        document.getElementById('googleAiSearchText').textContent = isUr ? 'گوگل فری AI سرچ کھولیں' : 'Open Google AI Search';
+        document.getElementById('googleWebSearchText').textContent = isUr ? 'گوگل سرچ (AI Overview)' : 'Google Search (AI Overview)';
+        document.getElementById('copyAiPromptText').textContent = isUr
+          ? 'سوال کا پرامپٹ کاپی کریں (Gemini / ChatGPT کے لیے)'
+          : 'Copy Prompt (for Gemini / ChatGPT)';
+        document.getElementById('aiResumeBtnText').textContent = aiPausedByModal
+          ? (isUr ? 'واپس سوال پر جائیں اور ٹائمر جاری رکھیں' : 'Back to Question & Resume Timer')
+          : (isUr ? 'واپس سوال پر جائیں' : 'Back to Question');
+
+        const resEl = document.getElementById('aiResultContent');
+        resEl.setAttribute('dir', isUr ? 'rtl' : 'ltr');
+        resEl.className = `text-sm sm:text-[15px] text-slate-800 dark:text-slate-100 leading-relaxed space-y-2 ${isUr ? 'text-right font-urdu-q' : 'text-left font-en-q'}`;
+      }
+
+      function updateAiGoogleLinks(q) {
+        const isUr = aiExplainLang === 'ur';
+        const reveal = state.quiz.status !== 'ACTIVE';
+        const googleAiPrompt = isUr
+          ? (reveal
+              ? `اس سوال کا آسان اردو میں مطلب اور درست جواب کی وضاحت کریں: ${q.question}`
+              : `اس سوال کا آسان اردو میں مطلب اور بنیادی تصور سمجھائیں: ${q.question}`)
+          : (reveal
+              ? `Explain this MCQ question and its correct answer simply: ${q.question}`
+              : `Explain the meaning and concept of this MCQ simply: ${q.question}`);
+
+        // Google Free AI Mode Search (udm=50) + standard Google Search with AI Overview
+        document.getElementById('googleAiSearchLink').href = 'https://www.google.com/search?udm=50&q=' + encodeURIComponent(googleAiPrompt);
+        document.getElementById('googleWebSearchLink').href = 'https://www.google.com/search?q=' + encodeURIComponent(q.question + (isUr ? ' کا مطلب' : ' meaning explanation'));
+      }
+
+      async function fetchWikipediaHint(q, lang, signal) {
+        const wikiHost = lang === 'ur' ? 'ur.wikipedia.org' : 'en.wikipedia.org';
+        const searchTerm = (q.chapter && q.chapter !== 'General' ? q.chapter : q.question).slice(0, 80);
+        const sUrl = `https://${wikiHost}/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(searchTerm)}&srlimit=1&format=json&origin=*`;
+        const sResp = await fetch(sUrl, { signal });
+        if (!sResp.ok) return null;
+        const sData = await sResp.json();
+        const top = sData?.query?.search?.[0];
+        if (!top || !top.title) return null;
+        const sumUrl = `https://${wikiHost}/api/rest_v1/page/summary/${encodeURIComponent(top.title)}`;
+        const sumResp = await fetch(sumUrl, { signal });
+        if (!sumResp.ok) return null;
+        const sumData = await sumResp.json();
+        if (sumData && sumData.extract) {
+          return { title: sumData.title, extract: sumData.extract };
+        }
+        return null;
+      }
+
+      async function runAiExplanation(forceRefresh = false) {
+        const q = state.quiz.questions[state.quiz.index];
+        if (!q) return;
+        const isUr = aiExplainLang === 'ur';
+        const reveal = state.quiz.status !== 'ACTIVE';
+        const cacheKey = `${q.id}|${aiExplainLang}|${reveal ? 'R' : 'A'}`;
+
+        updateAiModalLanguageUI();
+        updateAiGoogleLinks(q);
+
+        const loadingEl = document.getElementById('aiLoadingState');
+        const resEl = document.getElementById('aiResultContent');
+        const noteEl = document.getElementById('aiSourceNote');
+
+        if (!forceRefresh && aiExplainCache.has(cacheKey)) {
+          const cached = aiExplainCache.get(cacheKey);
+          loadingEl.classList.add('hidden');
+          resEl.innerHTML = cached.html;
+          resEl.classList.remove('hidden');
+          noteEl.textContent = cached.note;
+          noteEl.classList.remove('hidden');
+          return;
+        }
+
+        if (aiAbortCtrl) aiAbortCtrl.abort();
+        aiAbortCtrl = new AbortController();
+        const timeoutId = setTimeout(() => aiAbortCtrl && aiAbortCtrl.abort(), 14000);
+
+        loadingEl.classList.remove('hidden');
+        resEl.classList.add('hidden');
+        noteEl.classList.add('hidden');
+
+        const prompt = buildAiPromptForQuestion(q, aiExplainLang, reveal);
+
+        try {
+          // Tier 1: Free Live AI Explanation (no API key required)
+          const resp = await fetch('https://text.pollinations.ai/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              messages: [
+                {
+                  role: 'system',
+                  content: isUr
+                    ? 'آپ ایک ماہر پاکستانی استاد ہیں۔ آپ طالب علم کو MCQ سوال کا مطلب انتہائی سادہ، واضح اور درست اردو میں سمجھاتے ہیں۔ غیر ضروری لمبی تمہید کے بغیر 3 سے 4 مختصر نکات لکھیں۔'
+                    : 'You are an expert tutor. Explain the MCQ question meaning and concept clearly in simple, concise English using 3-4 short bullet points without filler.'
+                },
+                { role: 'user', content: prompt }
+              ],
+              model: 'openai',
+              private: true
+            }),
+            signal: aiAbortCtrl.signal
+          });
+
+          clearTimeout(timeoutId);
+          if (!resp.ok) throw new Error('AI HTTP ' + resp.status);
+          const aiText = (await resp.text()).trim();
+          if (!aiText || aiText.length < 15) throw new Error('Empty AI response');
+
+          const rendered = formatAiTextToHtml(aiText, isUr);
+          const noteText = isUr
+            ? 'فری لائیو AI وضاحت • مزید تفصیل کے لیے نیچے گوگل فری AI سرچ بھی استعمال کر سکتے ہیں۔'
+            : 'Free Live AI Explanation • You can also tap Google AI Search below for more details.';
+
+          aiExplainCache.set(cacheKey, { html: rendered, note: noteText });
+          loadingEl.classList.add('hidden');
+          resEl.innerHTML = rendered;
+          resEl.classList.remove('hidden');
+          noteEl.textContent = noteText;
+          noteEl.classList.remove('hidden');
+          return;
+        } catch (err) {
+          clearTimeout(timeoutId);
+          if (err && err.name === 'AbortError' && aiModal.classList.contains('hidden')) return;
+
+          // Tier 2: Built-in explanation + Free Wikipedia concept fallback + Google AI Search prompt
+          let fallbackParts = [];
+          if (reveal && q.explanation) {
+            fallbackParts.push(isUr ? `**کتاب/سوال کی وضاحت:** ${q.explanation}` : `**Built-in Explanation:** ${q.explanation}`);
+          }
+          try {
+            const wikiCtrl = new AbortController();
+            const wTimer = setTimeout(() => wikiCtrl.abort(), 5000);
+            const wiki = await fetchWikipediaHint(q, aiExplainLang, wikiCtrl.signal);
+            clearTimeout(wTimer);
+            if (wiki) {
+              fallbackParts.push(`**${wiki.title}:** ${wiki.extract}`);
+            }
+          } catch (we) {}
+
+          if (fallbackParts.length === 0) {
+            fallbackParts.push(
+              isUr
+                ? `اس وقت لائیو AI سرور مصروف ہے یا انٹرنیٹ سست ہے۔ نیچے دیے گئے **"گوگل فری AI سرچ کھولیں"** بٹن پر کلک کریں—یہ سوال خودکار طریقے سے گوگل کے فری AI سرچ انجن میں اردو وضاحت کے ساتھ کھل جائے گا۔`
+                : `The live AI server is currently busy or offline. Tap **"Open Google AI Search"** below to instantly open this question in Google's free AI Search with a full explanation.`
+            );
+          }
+
+          const rendered = formatAiTextToHtml(fallbackParts.join('\n\n'), isUr);
+          const noteText = isUr
+            ? 'فوری متبادل خلاصہ • مکمل تفصیلی جواب کے لیے نیچے گوگل فری AI سرچ پر کلک کریں۔'
+            : 'Quick fallback summary • Tap Google AI Search below for a complete AI breakdown.';
+
+          loadingEl.classList.add('hidden');
+          resEl.innerHTML = rendered;
+          resEl.classList.remove('hidden');
+          noteEl.textContent = noteText;
+          noteEl.classList.remove('hidden');
+        }
+      }
+
+      function openAiExplainModal() {
+        if (state.quiz.status !== 'ACTIVE' && state.quiz.status !== 'ANSWERED' && state.quiz.status !== 'TIME_UP') return;
+        const q = state.quiz.questions[state.quiz.index];
+        if (!q) return;
+
+        // Immediately pause the countdown timer if running!
+        aiPausedByModal = false;
+        if (state.quiz.status === 'ACTIVE' && state.prefs.duration > 0 && !state.quiz.paused) {
+          togglePause();
+          aiPausedByModal = true;
+        }
+
+        // Show/hide paused pill
+        document.getElementById('aiTimerPausedBadge').classList.toggle('hidden', !aiPausedByModal);
+
+        // Populate question preview
+        const isQrtl = q.dir === 'rtl' || /[؀-ۿ]/.test(q.question);
+        const prevEl = document.getElementById('aiQuestionPreview');
+        prevEl.textContent = q.question;
+        prevEl.setAttribute('dir', isQrtl ? 'rtl' : 'ltr');
+        prevEl.className = `text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-relaxed ${isQrtl ? 'text-right font-urdu-q' : 'text-left font-en-q'}`;
+
+        document.getElementById('aiQuestionMeta').textContent = `${q.subject || 'General'}${q.chapter ? ' • ' + q.chapter : ''}`;
+        document.getElementById('aiQuestionStateBadge').textContent = state.quiz.status === 'ACTIVE'
+          ? (aiExplainLang === 'ur' ? 'جواب باقی ہے' : 'Unanswered')
+          : (aiExplainLang === 'ur' ? 'جواب مکمل' : 'Answered');
+
+        aiModal.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+        runAiExplanation(false);
+      }
+
+      function closeAiExplainModal() {
+        if (aiAbortCtrl) { aiAbortCtrl.abort(); aiAbortCtrl = null; }
+        aiModal.classList.add('hidden');
+        // Smoothly resume timer ONLY if this modal paused it
+        if (aiPausedByModal && state.quiz.status === 'ACTIVE' && state.quiz.paused) {
+          togglePause();
+        }
+        aiPausedByModal = false;
+      }
+
+      document.getElementById('aiExplainBtn').addEventListener('click', openAiExplainModal);
+      document.getElementById('closeAiModalBtn').addEventListener('click', closeAiExplainModal);
+      document.getElementById('aiResumeBtn').addEventListener('click', closeAiExplainModal);
+      aiModal.addEventListener('click', (e) => { if (e.target === aiModal) closeAiExplainModal(); });
+      document.getElementById('aiLangUrduBtn').addEventListener('click', () => {
+        if (aiExplainLang === 'ur') return;
+        aiExplainLang = 'ur';
+        try { localStorage.setItem('mcq_ai_lang', 'ur'); } catch (e) {}
+        runAiExplanation(false);
+      });
+      document.getElementById('aiLangEnBtn').addEventListener('click', () => {
+        if (aiExplainLang === 'en') return;
+        aiExplainLang = 'en';
+        try { localStorage.setItem('mcq_ai_lang', 'en'); } catch (e) {}
+        runAiExplanation(false);
+      });
+      document.getElementById('aiRefreshBtn').addEventListener('click', () => runAiExplanation(true));
+      document.getElementById('copyAiPromptBtn').addEventListener('click', async () => {
+        const q = state.quiz.questions[state.quiz.index];
+        if (!q) return;
+        const text = buildAiPromptForQuestion(q, aiExplainLang, state.quiz.status !== 'ACTIVE');
+        try {
+          await navigator.clipboard.writeText(text);
+          toast(aiExplainLang === 'ur' ? 'سوال کا پرامپٹ کاپی ہو گیا!' : 'Prompt copied to clipboard!');
+        } catch (e) {
+          toast(aiExplainLang === 'ur' ? 'کاپی نہیں ہو سکا، براہ کرم گوگل AI سرچ استعمال کریں۔' : 'Copy failed; please use Google AI Search.');
+        }
+      });
+
       // Quiz Controls
       document.getElementById('pauseBtn').addEventListener('click', togglePause);
       document.getElementById('bookmarkBtn').addEventListener('click', toggleCurrentBookmark);
@@ -3004,9 +3417,14 @@
 
       // Keyboard Shortcuts
       document.addEventListener('keydown', (e) => {
+        if (!aiModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeAiExplainModal();
+          return;
+        }
         if (!modal.classList.contains('hidden')) return;
         if (state.quiz.status !== 'ACTIVE' && state.quiz.status !== 'ANSWERED' && state.quiz.status !== 'TIME_UP') return;
         const k = e.key.toLowerCase();
+        if (k === 'g') { openAiExplainModal(); return; }
         if (k === 's') { toggleCurrentBookmark(); return; }
         if (state.quiz.status === 'ACTIVE') {
           if (k === '1' || k === 'a') handleSelect(0);
