@@ -1,0 +1,27 @@
+{
+  "name": "MCQ Master Pro — دو لسانی تیاری اسٹوڈیو",
+  "short_name": "MCQ Master",
+  "description": "پروفیشنل دو لسانی (اردو/انگلش) MCQs پریکٹس اور ٹیسٹ تیاری ایپ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#064e3b",
+  "theme_color": "#059669",
+  "lang": "ur",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

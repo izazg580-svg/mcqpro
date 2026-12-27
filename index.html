@@ -4,7 +4,86 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MCQ Master Pro — پروفیشنل دو لسانی MCQs تیاری اسٹوڈیو</title>
+  <meta name="theme-color" content="#059669" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MCQ Master" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23064e3b%27%2F%3E%3Cstop%20offset%3D%2755%25%27%20stop-color%3D%27%23059669%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%230d9488%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%2715%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Cpath%20d%3D%27M12%2036%20C19%2033%2C27%2034%2C31%2037%20L31%2051%20C26%2048%2C19%2047%2C12%2050%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M52%2036%20C45%2033%2C37%2034%2C33%2037%20L33%2051%20C38%2048%2C45%2047%2C52%2050%20Z%27%20fill%3D%27%23ecfdf5%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2722%27%20r%3D%2711%27%20fill%3D%27%23fbbf24%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2722%27%20r%3D%278.5%27%20fill%3D%27%23065f46%27%2F%3E%3Cpath%20d%3D%27M27.5%2022.3%20L30.8%2025.5%20L37%2018.5%27%20fill%3D%27none%27%20stroke%3D%27%23fef3c7%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- PWA INSTALL GUIDE MODAL (Fallback for iOS / Manual Install) -->
+  <div id="installGuideModal" class="hidden fixed inset-0 z-[55] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
+            <i data-lucide="smartphone" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">ہوم اسکرین پر ایپ انسٹال کریں</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">موبائل یا لیپ ٹاپ پر ایک کلک شارٹ کٹ</p>
+          </div>
+        </div>
+        <button id="closeInstallGuideBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-3 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="font-bold text-emerald-700 dark:text-emerald-400 mb-1">اینڈرائیڈ (Chrome):</div>
+          <div>اوپر دائیں جانب تین نقطوں (<strong>⋮</strong>) پر کلک کریں اور <strong>Install app</strong> یا <strong>Add to Home screen</strong> منتخب کریں۔</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="font-bold text-indigo-700 dark:text-indigo-400 mb-1">آئی فون (Safari):</div>
+          <div>نیچے <strong>Share (↑)</strong> بٹن پر کلک کریں اور <strong>Add to Home Screen</strong> منتخب کر کے <strong>Add</strong> دبا دیں۔</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="font-bold text-amber-700 dark:text-amber-400 mb-1">لیپ ٹاپ / کمپیوٹر (Chrome / Edge):</div>
+          <div>اوپر ایڈریس بار کے کونے میں موجود <strong>Install (⊕)</strong> آئیکن یا مینو (<strong>⋮</strong>) → <strong>Cast, save, and share → Install page as app</strong> پر کلک کریں۔</div>
+        </div>
+      </div>
+      <button id="okInstallGuideBtn" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+        سمجھ گیا
+      </button>
+    </div>
+  </div>
+
+  <!-- MANDATORY EMAIL LOGIN MODAL -->
+  <div id="emailLoginModal" class="hidden fixed inset-0 z-[60] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5">
+      <div class="text-center space-y-2">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow-lg">
+          <i data-lucide="mail-check" class="w-7 h-7"></i>
+        </div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">ای میل کے ذریعے لاگ اِن کریں</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+          جاری رکھنے کے لیے اپنا نام اور گوگل ای میل (Gmail) درج کریں۔ آپ کے 25 مفت سوالات اور پرو ان لاک کوڈ آپ کے اسی ای میل پر محفوظ رہیں گے۔
+        </p>
+      </div>
+      <form id="emailLoginForm" class="space-y-3.5" novalidate>
+        <div>
+          <label for="loginNameInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">آپ کا پورا نام</label>
+          <input id="loginNameInput" type="text" required placeholder="مثلاً بلال احمد" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none" dir="auto" />
+        </div>
+        <div>
+          <label for="loginEmailInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">آپ کا ای میل ایڈریس (Gmail / Email)</label>
+          <input id="loginEmailInput" type="email" required placeholder="example@gmail.com" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-en text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none" dir="ltr" />
+        </div>
+        <div id="emailLoginErr" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400"></div>
+        <button type="submit" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md transition flex items-center justify-center gap-2">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>لاگ اِن کریں اور شروع کریں</span>
+        </button>
+      </form>
+      <div class="text-center text-[11px] text-slate-400 dark:text-slate-500 border-t border-slate-100 dark:border-slate-800 pt-3">
+        25 سوالات بالکل مفت ٹرائل • لائف ٹائم پرو ورژن صرف <strong class="text-emerald-600 dark:text-emerald-400">700 روپے</strong> میں
+      </div>
+    </div>
+  </div>
+
   <!-- 25-MCQ TRIAL LOCK & OWNER APPROVAL UNLOCK MODAL -->
   <div id="paywallModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5">
@@ -21,6 +100,19 @@
         <button id="closePaywallBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
+      </div>
+
+      <!-- Lifetime Pro Pricing Offer Banner -->
+      <div class="rounded-2xl bg-gradient-to-l from-emerald-600 via-teal-600 to-emerald-700 text-white p-4 shadow-md flex items-center justify-between gap-3">
+        <div class="space-y-0.5">
+          <div class="text-[11px] font-bold tracking-wide text-emerald-100">لائف ٹائم پرو آفر • Lifetime Pro</div>
+          <div class="text-sm sm:text-base font-extrabold leading-snug">صرف 700 روپے میں لائف ٹائم کے لیے پرو ورژن حاصل کریں!</div>
+          <div class="text-[11px] text-emerald-50/90">ایک مرتبہ ادائیگی — تمام مضامین اور ہزاروں MCQs ہمیشہ کے لیے ان لاک</div>
+        </div>
+        <div class="shrink-0 rounded-2xl bg-white/15 border border-white/25 px-3 py-2 text-center backdrop-blur-sm">
+          <div class="text-lg sm:text-xl font-extrabold font-en leading-none">Rs. 700</div>
+          <div class="text-[10px] font-bold text-amber-200 mt-0.5">لائف ٹائم</div>
+        </div>
       </div>
 
       <!-- Step 1: Request Permission via WhatsApp or Email -->
@@ -179,6 +271,10 @@
       </button>
 
       <div class="flex items-center gap-2">
+        <button id="userEmailPill" type="button" title="لاگ اِن شدہ ای میل (اکاؤنٹ تبدیل کرنے کے لیے کلک کریں)" class="hidden sm:flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-en font-semibold max-w-[175px] truncate transition" dir="ltr">
+          <i data-lucide="user-check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
+          <span id="userEmailPillText" class="truncate"></span>
+        </button>
         <button id="trialStatusBtn" type="button" title="فری ٹرائل / پرو ان لاک اسٹیٹس" class="px-3 py-2 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 text-amber-800 dark:text-amber-200 text-xs font-bold transition flex items-center gap-1.5">
           <i id="trialStatusIcon" data-lucide="lock" class="w-3.5 h-3.5"></i>
           <span id="trialStatusText">ٹرائل: 25 باقی</span>
@@ -188,6 +284,11 @@
         </button>
         <button id="soundToggleBtn" type="button" title="آواز آن/آف" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
           <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+        <button id="installAppBtn" type="button" title="موبائل یا لیپ ٹاپ پر ایپ انسٹال کریں" class="px-3 py-2 rounded-xl border border-teal-300 dark:border-teal-700 bg-teal-50 dark:bg-teal-950/50 hover:bg-teal-100 dark:hover:bg-teal-900/60 text-teal-800 dark:text-teal-200 text-xs font-bold transition flex items-center gap-1.5">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span class="hidden md:inline">ایپ انسٹال کریں</span>
+          <span class="md:hidden">انسٹال</span>
         </button>
         <button id="openDataModalBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-sm">
           <i data-lucide="folder-up" class="w-4 h-4"></i>
@@ -717,6 +818,8 @@
       bank: DEMO_MCQS.map(x => ({ ...x, isMaster: true })),
       masterSource: 'built-in', // 'github' | 'cache' | 'built-in'
       customSubjects: [], // [{ name, label }]
+      userProfile: null,
+      pendingMagicKey: '',
       trialUsed: 0,
       isUnlocked: false,
       activeUnlockKey: '',
@@ -922,6 +1025,58 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    function loadUserProfile() {
+      try {
+        const raw = localStorage.getItem('mcq_user_profile_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.email && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(parsed.email)) {
+            return { name: String(parsed.name || '').trim(), email: String(parsed.email).trim().toLowerCase() };
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function saveUserProfile(name, email) {
+      const profile = { name: String(name || '').trim(), email: String(email || '').trim().toLowerCase() };
+      state.userProfile = profile;
+      try { localStorage.setItem('mcq_user_profile_v1', JSON.stringify(profile)); } catch (e) {}
+      updateUserEmailUI();
+      return profile;
+    }
+
+    function updateUserEmailUI() {
+      const pill = document.getElementById('userEmailPill');
+      const txt = document.getElementById('userEmailPillText');
+      if (!pill || !txt) return;
+      if (state.userProfile && state.userProfile.email) {
+        txt.textContent = state.userProfile.email;
+        pill.classList.remove('hidden');
+        pill.classList.add('sm:flex');
+      } else {
+        pill.classList.add('hidden');
+      }
+    }
+
+    function showEmailLoginModal() {
+      const m = document.getElementById('emailLoginModal');
+      if (!m) return;
+      if (state.userProfile) {
+        document.getElementById('loginNameInput').value = state.userProfile.name || '';
+        document.getElementById('loginEmailInput').value = state.userProfile.email || '';
+      }
+      document.getElementById('emailLoginErr').classList.add('hidden');
+      if (state.userProfile) {
+        const nameEl = document.getElementById('reqUserName');
+        const contactEl = document.getElementById('reqUserContact');
+        if (nameEl && !nameEl.value.trim()) nameEl.value = state.userProfile.name || '';
+        if (contactEl && !contactEl.value.trim()) contactEl.value = state.userProfile.email || '';
+      }
+      m.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
     function getDeviceId() {
       try {
         let id = localStorage.getItem('mcq_device_id_v1');
@@ -953,7 +1108,8 @@
       if (sheetUrl && sheetUrl.startsWith('https://')) {
         try {
           const sep = sheetUrl.includes('?') ? '&' : '?';
-          const reqUrl = `${sheetUrl}${sep}action=${encodeURIComponent(mode)}&code=${encodeURIComponent(code)}&deviceId=${encodeURIComponent(getDeviceId())}&t=${Date.now()}`;
+          const userEmail = (state.userProfile && state.userProfile.email) ? state.userProfile.email : '';
+          const reqUrl = `${sheetUrl}${sep}action=${encodeURIComponent(mode)}&code=${encodeURIComponent(code)}&email=${encodeURIComponent(userEmail)}&deviceId=${encodeURIComponent(getDeviceId())}&t=${Date.now()}`;
           const resp = await fetch(reqUrl, { cache: 'no-store' });
           if (resp.ok) {
             const data = await resp.json();
@@ -1013,6 +1169,8 @@
       loadPrefs();
       applyTheme();
       syncControlsWithPrefs();
+      state.userProfile = loadUserProfile();
+      updateUserEmailUI();
 
       // 1. Load visitor's personal uploads from IndexedDB
       const savedPersonal = await dbGet('personalBank');
@@ -1059,7 +1217,9 @@
         if (!magicKey && window.location.hash && window.location.hash.includes('key=')) {
           magicKey = new URLSearchParams(window.location.hash.replace(/^#/, '')).get('key') || '';
         }
-        if (magicKey) {
+        if (magicKey && !state.userProfile) {
+          state.pendingMagicKey = magicKey;
+        } else if (magicKey) {
           const res = await validateUnlockCode(magicKey, 'verify');
           if (res.ok) {
             state.isUnlocked = true;
@@ -1082,6 +1242,7 @@
         }
       } catch (e) {}
       updateTrialStatusUI();
+      if (!state.userProfile) showEmailLoginModal();
 
       // 2. Render immediately with cached/built-in master, then live-sync GitHub Master JSON
       const cachedMaster = await dbGet('masterCache');
@@ -2457,10 +2618,55 @@
       paywallModal.addEventListener('click', (e) => { if (e.target === paywallModal) paywallModal.classList.add('hidden'); });
 
       function buildRequestMessage() {
-        const uName = (document.getElementById('reqUserName').value || '').trim() || 'Student';
-        const uContact = (document.getElementById('reqUserContact').value || '').trim() || 'Not provided';
-        return `السلام علیکم! میں MCQ Master Pro کی مکمل رسائی (Pro Access) حاصل کرنا چاہتا ہوں۔\nنام: ${uName}\nرابطہ/ای میل: ${uContact}`;
+        const uName = (document.getElementById('reqUserName').value || '').trim() || (state.userProfile && state.userProfile.name) || 'Student';
+        const uContact = (document.getElementById('reqUserContact').value || '').trim() || (state.userProfile && state.userProfile.email) || 'Not provided';
+        const loginMail = (state.userProfile && state.userProfile.email) ? state.userProfile.email : uContact;
+        return `السلام علیکم! میں صرف 700 روپے میں MCQ Master Pro کا لائف ٹائم پرو ورژن (Lifetime Pro Access) حاصل کرنا چاہتا ہوں۔\nنام: ${uName}\nلاگ اِن ای میل: ${loginMail}\nرابطہ: ${uContact}`;
       }
+
+      document.getElementById('userEmailPill').addEventListener('click', () => {
+        showEmailLoginModal();
+      });
+
+      document.getElementById('emailLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nameVal = (document.getElementById('loginNameInput').value || '').trim();
+        const emailVal = (document.getElementById('loginEmailInput').value || '').trim().toLowerCase();
+        const errEl = document.getElementById('emailLoginErr');
+
+        if (!nameVal || nameVal.length < 2) {
+          errEl.textContent = 'براہ کرم اپنا صحیح نام درج کریں۔';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+          errEl.textContent = 'براہ کرم درست ای میل ایڈریس درج کریں (مثلاً example@gmail.com)۔';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+        saveUserProfile(nameVal, emailVal);
+        document.getElementById('emailLoginModal').classList.add('hidden');
+        toast(`خوش آمدید ${nameVal}! (${emailVal})`);
+
+        // If user arrived via a magic link before logging in, verify it now with their email
+        if (state.pendingMagicKey) {
+          const mk = state.pendingMagicKey;
+          state.pendingMagicKey = '';
+          const res = await validateUnlockCode(mk, 'verify');
+          if (res.ok) {
+            state.isUnlocked = true;
+            state.activeUnlockKey = mk;
+            await persistProgress();
+            updateTrialStatusUI();
+            toast('مبارک ہو! آپ کا پرو کوڈ آپ کے ای میل پر ایکٹیو ہو گیا ہے۔');
+          } else if (res.reason === 'already_used') {
+            toast('یہ کوڈ پہلے ہی کسی اور ای میل یا ڈیوائس پر استعمال ہو چکا ہے!');
+          } else if (res.reason === 'revoked') {
+            toast('یہ کوڈ ایڈمن کی طرف سے بند کر دیا گیا ہے۔');
+          }
+        }
+      });
 
       document.getElementById('sendWhatsAppReqBtn').addEventListener('click', () => {
         const num = (OWNER_WHATSAPP || '').replace(/[^0-9]/g, '');
@@ -2764,6 +2970,52 @@
           if (k === 'enter' || k === ' ') { e.preventDefault(); goNext(); }
         }
       });
+
+      // =========================================================================
+      // PWA SERVICE WORKER & ONE-CLICK HOME SCREEN INSTALL HANDLER
+      // =========================================================================
+      let deferredInstallPrompt = null;
+      const installBtn = document.getElementById('installAppBtn');
+      const guideModal = document.getElementById('installGuideModal');
+      const closeGuide = () => guideModal && guideModal.classList.add('hidden');
+      document.getElementById('closeInstallGuideBtn')?.addEventListener('click', closeGuide);
+      document.getElementById('okInstallGuideBtn')?.addEventListener('click', closeGuide);
+      guideModal?.addEventListener('click', (e) => { if (e.target === guideModal) closeGuide(); });
+
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone && installBtn) {
+        installBtn.classList.add('hidden');
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (installBtn) installBtn.classList.remove('hidden');
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        if (installBtn) installBtn.classList.add('hidden');
+        toast('مبارک ہو! MCQ Master Pro آپ کی ہوم اسکرین پر انسٹال ہو گیا ہے۔');
+      });
+
+      installBtn?.addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const { outcome } = await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          if (outcome === 'accepted') {
+            installBtn.classList.add('hidden');
+          }
+        } else if (guideModal) {
+          guideModal.classList.remove('hidden');
+          if (window.lucide) lucide.createIcons();
+        }
+      });
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
     });
   </script>
 </body>
