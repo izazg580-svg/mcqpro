@@ -280,7 +280,11 @@
         </div>
       </button>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+        <div id="visitorCountPill" title="کل وزٹرز (Total Visitors)" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:py-2 rounded-xl border border-emerald-200 dark:border-emerald-800/80 bg-emerald-50/80 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 text-xs font-en font-bold shrink-0" dir="ltr">
+          <i data-lucide="eye" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
+          <span id="visitorCountNum">--</span>
+        </div>
         <button id="userEmailPill" type="button" title="لاگ اِن شدہ ای میل (اکاؤنٹ تبدیل کرنے کے لیے کلک کریں)" class="hidden items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-en font-semibold max-w-[165px] truncate transition" dir="ltr">
           <i data-lucide="user-check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
           <span id="userEmailPillText" class="truncate"></span>
@@ -1237,7 +1241,48 @@
       state.userProfile = profile;
       try { localStorage.setItem('mcq_user_profile_v1', JSON.stringify(profile)); } catch (e) {}
       updateUserEmailUI();
+      syncVisitorCounter(profile.email);
       return profile;
+    }
+
+    async function syncVisitorCounter(emailOverride = '') {
+      const numEl = document.getElementById('visitorCountNum');
+      if (!numEl) return;
+
+      // Show last known count immediately while live fetch runs
+      try {
+        const cached = localStorage.getItem('mcq_last_visitor_count');
+        if (cached && !isNaN(Number(cached)) && Number(cached) > 0) {
+          numEl.textContent = Number(cached).toLocaleString();
+        }
+      } catch (e) {}
+
+      const gsUrl = (typeof GOOGLE_SHEET_API_URL === 'string' ? GOOGLE_SHEET_API_URL : '').trim();
+      if (!gsUrl || !gsUrl.startsWith('https://')) return;
+
+      let shouldCount = '1';
+      try {
+        if (sessionStorage.getItem('mcq_visit_counted_v1') === '1') {
+          shouldCount = '0';
+        }
+      } catch (e) {}
+
+      const email = String(emailOverride || (state.userProfile && state.userProfile.email) || '').trim().toLowerCase();
+      const deviceId = typeof getDeviceId === 'function' ? getDeviceId() : 'web';
+
+      try {
+        const url = `${gsUrl}?action=visit&count_visit=${shouldCount}&email=${encodeURIComponent(email)}&device=${encodeURIComponent(deviceId)}&t=${Date.now()}`;
+        const resp = await fetch(url, { cache: 'no-store' });
+        if (!resp.ok) return;
+        const data = await resp.json();
+        if (data && data.ok && typeof data.totalVisitors === 'number') {
+          numEl.textContent = data.totalVisitors.toLocaleString();
+          try {
+            localStorage.setItem('mcq_last_visitor_count', String(data.totalVisitors));
+            sessionStorage.setItem('mcq_visit_counted_v1', '1');
+          } catch (e) {}
+        }
+      } catch (e) {}
     }
 
     function updateUserEmailUI() {
@@ -1385,6 +1430,7 @@
       syncControlsWithPrefs();
       state.userProfile = loadUserProfile();
       updateUserEmailUI();
+      syncVisitorCounter();
 
       // 1. Load visitor's personal uploads from IndexedDB
       const savedPersonal = await dbGet('personalBank');
