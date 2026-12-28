@@ -119,44 +119,23 @@
         inset 0 1px 0 rgba(167, 243, 208, 0.28);
     }
   </style>
+  <script>
+    // Early capture of beforeinstallprompt so Chrome/Edge never drop the 1-click install trigger
+    window.__deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      window.__deferredInstallPrompt = e;
+      if (typeof window.onInstallPromptReady === 'function') {
+        window.onInstallPromptReady();
+      }
+    });
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
-  <!-- PWA INSTALL GUIDE MODAL (Fallback for iOS / Manual Install) -->
-  <div id="installGuideModal" class="hidden fixed inset-0 z-[55] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
-      <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
-            <i data-lucide="smartphone" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">ہوم اسکرین پر ایپ انسٹال کریں</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">موبائل یا لیپ ٹاپ پر ایک کلک شارٹ کٹ</p>
-          </div>
-        </div>
-        <button id="closeInstallGuideBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div class="space-y-3 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-          <div class="font-bold text-emerald-700 dark:text-emerald-400 mb-1">اینڈرائیڈ (Chrome):</div>
-          <div>اوپر دائیں جانب تین نقطوں (<strong>⋮</strong>) پر کلک کریں اور <strong>Install app</strong> یا <strong>Add to Home screen</strong> منتخب کریں۔</div>
-        </div>
-        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-          <div class="font-bold text-indigo-700 dark:text-indigo-400 mb-1">آئی فون (Safari):</div>
-          <div>نیچے <strong>Share (↑)</strong> بٹن پر کلک کریں اور <strong>Add to Home Screen</strong> منتخب کر کے <strong>Add</strong> دبا دیں۔</div>
-        </div>
-        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-          <div class="font-bold text-amber-700 dark:text-amber-400 mb-1">لیپ ٹاپ / کمپیوٹر (Chrome / Edge):</div>
-          <div>اوپر ایڈریس بار کے کونے میں موجود <strong>Install (⊕)</strong> آئیکن یا مینو (<strong>⋮</strong>) → <strong>Cast, save, and share → Install page as app</strong> پر کلک کریں۔</div>
-        </div>
-      </div>
-      <button id="okInstallGuideBtn" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-        سمجھ گیا
-      </button>
-    </div>
-  </div>
+
 
   <!-- MANDATORY EMAIL LOGIN MODAL -->
   <div id="emailLoginModal" class="hidden fixed inset-0 z-[60] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
@@ -3888,16 +3867,9 @@
       });
 
       // =========================================================================
-      // PWA SERVICE WORKER & ONE-CLICK HOME SCREEN INSTALL HANDLER
+      // PWA DIRECT ONE-CLICK HOME SCREEN INSTALL HANDLER (No Fallback Guide Modal)
       // =========================================================================
-      let deferredInstallPrompt = null;
       const installBtn = document.getElementById('installAppBtn');
-      const guideModal = document.getElementById('installGuideModal');
-      const closeGuide = () => guideModal && guideModal.classList.add('hidden');
-      document.getElementById('closeInstallGuideBtn')?.addEventListener('click', closeGuide);
-      document.getElementById('okInstallGuideBtn')?.addEventListener('click', closeGuide);
-      guideModal?.addEventListener('click', (e) => { if (e.target === guideModal) closeGuide(); });
-
       const installPopout = document.getElementById('installPopout');
       const installPopoutActionBtn = document.getElementById('installPopoutActionBtn');
       const installPopoutCloseBtn = document.getElementById('installPopoutCloseBtn');
@@ -3914,38 +3886,43 @@
         try { localStorage.setItem(INSTALLED_STORAGE_KEY, '1'); } catch (e) {}
       };
 
-      if (isAppMarkedInstalled() && installBtn) {
-        installBtn.classList.add('hidden');
-      }
-
       const hideInstallPopout = () => {
         installPopout?.classList.add('hidden');
       };
 
+      if (isAppMarkedInstalled()) {
+        installBtn?.classList.add('hidden');
+        hideInstallPopout();
+      }
+
+      // Show the glassy popout ONLY when the app is not installed and the browser supports instant 1-click install
       window.showInstallPopoutIfEligible = () => {
         if (isAppMarkedInstalled() || installPopoutDismissed || !installPopout) return;
+        if (!window.__deferredInstallPrompt) return;
+        installBtn?.classList.remove('hidden');
         installPopout.classList.remove('hidden');
         if (window.lucide) lucide.createIcons();
       };
 
       const triggerAppInstall = async () => {
-        if (deferredInstallPrompt) {
-          deferredInstallPrompt.prompt();
-          const { outcome } = await deferredInstallPrompt.userChoice;
-          deferredInstallPrompt = null;
+        const promptEvent = window.__deferredInstallPrompt;
+        if (!promptEvent) return;
+        try {
+          await promptEvent.prompt();
+          const { outcome } = await promptEvent.userChoice;
+          window.__deferredInstallPrompt = null;
           if (outcome === 'accepted') {
             markAppInstalled();
             installBtn?.classList.add('hidden');
             hideInstallPopout();
           }
-        } else if (guideModal) {
-          guideModal.classList.remove('hidden');
-          if (window.lucide) lucide.createIcons();
+        } catch (e) {
+          window.__deferredInstallPrompt = null;
         }
       };
 
       installPopoutCloseBtn?.addEventListener('click', () => {
-        // Closes only for the current open session; if not installed, it reappears next time the app is opened
+        // Closes only for the current open session; if not installed, reappears next time the app is opened
         installPopoutDismissed = true;
         hideInstallPopout();
       });
@@ -3953,33 +3930,24 @@
       installPopoutActionBtn?.addEventListener('click', triggerAppInstall);
       installBtn?.addEventListener('click', triggerAppInstall);
 
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-        if (isAppMarkedInstalled()) return;
-        if (installBtn) installBtn.classList.remove('hidden');
-        if (!installPopoutDismissed) {
-          window.showInstallPopoutIfEligible();
-        }
-      });
+      window.onInstallPromptReady = () => {
+        if (isAppMarkedInstalled() || installPopoutDismissed) return;
+        window.showInstallPopoutIfEligible();
+      };
 
       window.addEventListener('appinstalled', () => {
-        deferredInstallPrompt = null;
+        window.__deferredInstallPrompt = null;
         markAppInstalled();
         installBtn?.classList.add('hidden');
         hideInstallPopout();
         toast(state.uiLang === 'en'
-          ? 'MCQ Master Pro has been installed on your home screen!'
-          : 'مبارک ہو! MCQ Master Pro آپ کی ہوم اسکرین پر انسٹال ہو گیا ہے۔');
+          ? 'MCQ Master Pro has been installed!'
+          : 'مبارک ہو! MCQ Master Pro انسٹال ہو گیا ہے۔');
       });
 
-      // On every fresh open/reopen (before or after login), show the glassy popout until installed
-      if (!isAppMarkedInstalled()) {
+      // If browser already captured the install prompt before DOM finished loading, show popout immediately
+      if (!isAppMarkedInstalled() && window.__deferredInstallPrompt) {
         window.showInstallPopoutIfEligible();
-      }
-
-      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
     });
   </script>
