@@ -759,12 +759,29 @@
         <div id="aiQuestionPreview" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-relaxed"></div>
       </div>
 
-      <!-- Live AI Explanation Output -->
+      <!-- Section 1: Exact Instant Translation (Google Translate Engine) -->
+      <div id="aiTransCard" class="rounded-2xl border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/60 dark:bg-emerald-950/25 p-3.5 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-300">
+            <i data-lucide="languages" class="w-4 h-4"></i>
+            <span id="aiTransHeading">1. سوال کا آسان ترجمہ</span>
+          </div>
+          <span id="aiTransBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300">فوری ترجمہ</span>
+        </div>
+        <div id="aiTransLoading" class="flex items-center gap-2 py-1 text-xs text-emerald-700 dark:text-emerald-300">
+          <span class="w-3.5 h-3.5 rounded-full border-2 border-emerald-600 border-t-transparent animate-spin shrink-0"></span>
+          <span id="aiTransLoadingText">سوال کا ترجمہ ہو رہا ہے...</span>
+        </div>
+        <div id="aiTransContent" class="hidden text-sm sm:text-[15px] font-bold text-slate-900 dark:text-white leading-relaxed"></div>
+        <div id="aiTransOptions" class="hidden pt-1.5 border-t border-emerald-200/70 dark:border-emerald-800/60 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-700 dark:text-slate-200"></div>
+      </div>
+
+      <!-- Section 2: Live AI Short & Easy Topic Explanation -->
       <div class="rounded-2xl border border-indigo-200 dark:border-indigo-900/70 bg-gradient-to-br from-indigo-50/60 via-white to-violet-50/50 dark:from-indigo-950/30 dark:via-slate-900 dark:to-violet-950/20 p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-300">
             <i data-lucide="bot" class="w-4 h-4"></i>
-            <span id="aiBoxHeading">فوری AI وضاحت (مطلب اور تصور)</span>
+            <span id="aiBoxHeading">2. ٹاپک کی آسان اور مختصر وضاحت</span>
           </div>
           <button id="aiRefreshBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100/70 dark:hover:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold transition">
             <i data-lucide="refresh-cw" class="w-3 h-3"></i>
@@ -773,7 +790,7 @@
         </div>
 
         <!-- Loading Spinner -->
-        <div id="aiLoadingState" class="flex items-center gap-3 py-4 text-xs sm:text-sm text-indigo-700 dark:text-indigo-300">
+        <div id="aiLoadingState" class="flex items-center gap-3 py-3 text-xs sm:text-sm text-indigo-700 dark:text-indigo-300">
           <span class="w-5 h-5 rounded-full border-2 border-indigo-600 border-t-transparent animate-spin shrink-0"></span>
           <span id="aiLoadingText">AI اس سوال کا آسان مطلب تیار کر رہا ہے...</span>
         </div>
@@ -823,7 +840,9 @@
     // جب تک یہ خالی ('') ہے، ایپ بلٹ اِن نمونہ سوالات دکھائے گی۔
     const MASTER_JSON_URL = 'https://raw.githubusercontent.com/izazg580-svg/mcqpro/main/master-mcqs.json';
     const MASTER_JSON_CDN_FALLBACK = 'https://cdn.jsdelivr.net/gh/izazg580-svg/mcqpro@main/master-mcqs.json';
-    const MASTER_JSON_VERSION = '20261227-17140';
+    const MASTER_CHUNK_FILES = ['mcqs-1.json', 'mcqs-2.json', 'mcqs-3.json', 'mcqs-4.json', 'mcqs-5.json'];
+    const MASTER_RAW_BASE = 'https://raw.githubusercontent.com/izazg580-svg/mcqpro/main/';
+    const MASTER_JSON_VERSION = '20261228-17140';
 
     // =========================================================================
     // 0.5. 25-MCQ FREE TRIAL & OWNER APPROVAL ACCESS CONTROL
@@ -1069,7 +1088,51 @@
       await dbPut('personalBank', state.personalBank);
     }
 
+    async function fetchChunkedMasterBank(basePrefix, cacheBust) {
+      if (!Array.isArray(MASTER_CHUNK_FILES) || MASTER_CHUNK_FILES.length === 0) return null;
+      const results = await Promise.all(
+        MASTER_CHUNK_FILES.map(async (fname) => {
+          const resp = await fetch(basePrefix + fname + '?v=' + encodeURIComponent(cacheBust), { cache: 'no-store' });
+          if (!resp.ok) throw new Error('Chunk HTTP ' + resp.status);
+          const arr = await resp.json();
+          if (!Array.isArray(arr) || arr.length === 0) throw new Error('Empty chunk');
+          return arr;
+        })
+      );
+      return results.flat();
+    }
+
     async function fetchMasterBankFromGitHub() {
+      // 1. Try fast parallel 5-part chunked files first (under 1 MB each — instant upload & fast mobile load!)
+      const chunkBases = [];
+      if (location.protocol === 'https:' || location.protocol === 'http:') {
+        chunkBases.push({ base: './', v: MASTER_JSON_VERSION });
+      }
+      if (typeof MASTER_RAW_BASE === 'string' && MASTER_RAW_BASE.startsWith('https://')) {
+        chunkBases.push({ base: MASTER_RAW_BASE, v: String(Date.now()) });
+      }
+      for (const cb of chunkBases) {
+        try {
+          const combined = await fetchChunkedMasterBank(cb.base, cb.v);
+          if (combined && combined.length > 0) {
+            const normalized = [];
+            combined.forEach((raw, idx) => {
+              const item = normalizeImportedJsonItem(raw, idx);
+              if (item) normalized.push({ ...item, isMaster: true });
+            });
+            if (normalized.length > 0) {
+              state.masterBank = normalized;
+              state.masterSource = 'github';
+              await dbPut('masterCache', normalized);
+              return true;
+            }
+          }
+        } catch (e) {
+          // Chunks not uploaded yet or unreachable -> try next source / legacy single file
+        }
+      }
+
+      // 2. Fallback to legacy single master-mcqs.json (ensures zero downtime while uploading chunks)
       const candidates = [];
       if (location.protocol === 'https:' || location.protocol === 'http:') {
         candidates.push({ url: './master-mcqs.json?v=' + encodeURIComponent(MASTER_JSON_VERSION), cache: 'no-store' });
@@ -1083,7 +1146,6 @@
       if (cdnUrl && cdnUrl.startsWith('https://') && cdnUrl !== rawUrl) {
         candidates.push({ url: cdnUrl, cache: 'no-store' });
       }
-      if (candidates.length === 0) return false;
 
       for (const cand of candidates) {
         try {
@@ -1107,7 +1169,7 @@
         }
       }
 
-      // Offline or all live sources unreachable -> fallback to cached master bank in IndexedDB
+      // 3. Offline fallback -> cached master bank in IndexedDB
       const cached = await dbGet('masterCache');
       if (Array.isArray(cached) && cached.length > 0) {
         state.masterBank = cached.map(x => ({ ...x, isMaster: true }));
@@ -3014,11 +3076,14 @@
 
         document.getElementById('aiModalTitle').textContent = isUr ? 'AI سوال کی وضاحت اور سرچ' : 'AI Question Helper & Search';
         document.getElementById('aiTimerPausedText').textContent = isUr ? 'ٹائمر رُکا ہوا ہے' : 'Timer Paused';
-        document.getElementById('aiBoxHeading').textContent = isUr ? 'آسان ترجمہ + مختصر ٹاپک وضاحت' : 'Simple Translation + Easy Topic Guide';
+        document.getElementById('aiTransHeading').textContent = isUr ? '1. سوال کا آسان اردو ترجمہ' : '1. Simple English Translation';
+        document.getElementById('aiTransBadge').textContent = isUr ? 'گوگل ترجمہ' : 'Google Translate';
+        document.getElementById('aiTransLoadingText').textContent = isUr ? 'سوال کا ترجمہ ہو رہا ہے...' : 'Translating question...';
+        document.getElementById('aiBoxHeading').textContent = isUr ? '2. ٹاپک کی آسان اور مختصر وضاحت' : '2. Short & Easy Topic Explanation';
         const stBadge = document.getElementById('aiQuestionStateBadge');
         if (stBadge) stBadge.textContent = state.quiz.status === 'ACTIVE' ? (isUr ? 'جواب باقی ہے' : 'Unanswered') : (isUr ? 'جواب مکمل' : 'Answered');
         document.getElementById('aiRefreshLabel').textContent = isUr ? 'تازہ کریں' : 'Refresh';
-        document.getElementById('aiLoadingText').textContent = isUr ? 'AI اس سوال کا آسان مطلب تیار کر رہا ہے...' : 'AI is preparing a clear explanation...';
+        document.getElementById('aiLoadingText').textContent = isUr ? 'AI اس سوال کے ٹاپک کی آسان وضاحت تیار کر رہا ہے...' : 'AI is preparing a short, easy explanation...';
         document.getElementById('aiGoogleSectionLabel').querySelector('span').textContent = isUr
           ? 'مزید تفصیل کے لیے گوگل فری AI سرچ کھولیں:'
           : 'Open Google Free AI Search for deeper details:';
@@ -3031,6 +3096,12 @@
           ? (isUr ? 'واپس سوال پر جائیں اور ٹائمر جاری رکھیں' : 'Back to Question & Resume Timer')
           : (isUr ? 'واپس سوال پر جائیں' : 'Back to Question');
 
+        const transEl = document.getElementById('aiTransContent');
+        transEl.setAttribute('dir', isUr ? 'rtl' : 'ltr');
+        transEl.className = `text-sm sm:text-[15px] font-bold text-slate-900 dark:text-white leading-relaxed ${isUr ? 'text-right font-urdu-q' : 'text-left font-en-q'}`;
+        const transOpts = document.getElementById('aiTransOptions');
+        transOpts.setAttribute('dir', isUr ? 'rtl' : 'ltr');
+
         const resEl = document.getElementById('aiResultContent');
         resEl.setAttribute('dir', isUr ? 'rtl' : 'ltr');
         resEl.className = `text-sm sm:text-[15px] text-slate-800 dark:text-slate-100 leading-relaxed space-y-2 ${isUr ? 'text-right font-urdu-q' : 'text-left font-en-q'}`;
@@ -3039,35 +3110,163 @@
       function updateAiGoogleLinks(q) {
         const isUr = aiExplainLang === 'ur';
         const reveal = state.quiz.status !== 'ACTIVE';
+        const optsShort = (q.options || []).map((o, i) => `${['A', 'B', 'C', 'D'][i]}) ${o}`).join(' | ');
         const googleAiPrompt = isUr
           ? (reveal
-              ? `پہلے اس سوال کا آسان اردو میں ترجمہ کریں، پھر اس ٹاپک کو انتہائی آسان، عام فہم اور مختصر انداز میں سمجھائیں اور درست جواب کی وجہ بتائیں: ${q.question}`
-              : `پہلے اس سوال کا آسان اردو میں ترجمہ کریں، پھر اس ٹاپک کو انتہائی آسان، عام فہم اور مختصر انداز میں سمجھائیں: ${q.question}`)
+              ? `پہلے اس سوال کا آسان اردو میں ترجمہ کریں، پھر اس ٹاپک کو انتہائی آسان، عام فہم اور مختصر انداز میں سمجھائیں اور درست جواب کی وجہ بتائیں: ${q.question} (${optsShort})`
+              : `پہلے اس سوال کا آسان اردو میں ترجمہ کریں، پھر اس ٹاپک کو انتہائی آسان، عام فہم اور مختصر انداز میں سمجھائیں: ${q.question} (${optsShort})`)
           : (reveal
-              ? `First translate/rephrase this question into very simple English, then explain the topic briefly in an easy beginner-friendly way and why the answer is right: ${q.question}`
-              : `First translate/rephrase this question into very simple English, then explain the topic briefly in an easy beginner-friendly way: ${q.question}`);
+              ? `First translate/rephrase this question into very simple English, then explain the topic briefly in an easy beginner-friendly way and why the answer is right: ${q.question} (${optsShort})`
+              : `First translate/rephrase this question into very simple English, then explain the topic briefly in an easy beginner-friendly way: ${q.question} (${optsShort})`);
 
         // Google Free AI Mode Search (udm=50) + standard Google Search with AI Overview
         document.getElementById('googleAiSearchLink').href = 'https://www.google.com/search?udm=50&q=' + encodeURIComponent(googleAiPrompt);
-        document.getElementById('googleWebSearchLink').href = 'https://www.google.com/search?q=' + encodeURIComponent(q.question + (isUr ? ' کا مطلب' : ' meaning explanation'));
+        document.getElementById('googleWebSearchLink').href = 'https://www.google.com/search?q=' + encodeURIComponent(q.question + (isUr ? ' کا مطلب اور وضاحت' : ' meaning and explanation'));
       }
 
-      async function fetchWikipediaHint(q, lang, signal) {
-        const wikiHost = lang === 'ur' ? 'ur.wikipedia.org' : 'en.wikipedia.org';
-        const searchTerm = (q.chapter && q.chapter !== 'General' ? q.chapter : q.question).slice(0, 80);
-        const sUrl = `https://${wikiHost}/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(searchTerm)}&srlimit=1&format=json&origin=*`;
-        const sResp = await fetch(sUrl, { signal });
-        if (!sResp.ok) return null;
-        const sData = await sResp.json();
-        const top = sData?.query?.search?.[0];
-        if (!top || !top.title) return null;
-        const sumUrl = `https://${wikiHost}/api/rest_v1/page/summary/${encodeURIComponent(top.title)}`;
-        const sumResp = await fetch(sumUrl, { signal });
-        if (!sumResp.ok) return null;
-        const sumData = await sumResp.json();
-        if (sumData && sumData.extract) {
-          return { title: sumData.title, extract: sumData.extract };
+      async function translateExactText(text, targetLang, signal) {
+        const clean = String(text || '').trim();
+        if (!clean) return '';
+        // Primary: Google Translate public GTX endpoint (fast, accurate, CORS-enabled)
+        try {
+          const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(clean)}`;
+          const resp = await fetch(gUrl, { signal });
+          if (resp.ok) {
+            const data = await resp.json();
+            if (Array.isArray(data) && Array.isArray(data[0])) {
+              const translated = data[0].map(part => (Array.isArray(part) ? part[0] : '')).join('').trim();
+              if (translated) return translated;
+            }
+          }
+        } catch (e) {}
+
+        // Backup: MyMemory Free Translation API
+        try {
+          const isSrcUrdu = /[\u0600-\u06FF]/.test(clean);
+          const pair = isSrcUrdu ? (targetLang === 'en' ? 'ur|en' : 'ur|ur') : (targetLang === 'ur' ? 'en|ur' : 'en|en');
+          if (pair === 'ur|ur' || pair === 'en|en') return clean;
+          const mUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=${pair}`;
+          const mResp = await fetch(mUrl, { signal });
+          if (mResp.ok) {
+            const mData = await mResp.json();
+            const t = mData?.responseData?.translatedText;
+            if (t && !/MYMEMORY WARNING/i.test(t)) return String(t).trim();
+          }
+        } catch (e) {}
+        return '';
+      }
+
+      async function runExactTranslation(q, lang, signal) {
+        const isUr = lang === 'ur';
+        const transCard = document.getElementById('aiTransCard');
+        const transLoading = document.getElementById('aiTransLoading');
+        const transContent = document.getElementById('aiTransContent');
+        const transOpts = document.getElementById('aiTransOptions');
+
+        const isQuestionUrdu = /[\u0600-\u06FF]/.test(q.question || '');
+        // If question is already in the selected language, still show it cleanly if Urdu->Urdu or En->En, or translate if different language
+        const needsTranslation = (isUr && !isQuestionUrdu) || (!isUr && isQuestionUrdu);
+
+        if (!needsTranslation) {
+          transCard.classList.add('hidden');
+          return;
         }
+
+        transCard.classList.remove('hidden');
+        transLoading.classList.remove('hidden');
+        transContent.classList.add('hidden');
+        transOpts.classList.add('hidden');
+
+        const tCacheKey = `TR|${q.id}|${lang}`;
+        if (aiExplainCache.has(tCacheKey)) {
+          const cached = aiExplainCache.get(tCacheKey);
+          transLoading.classList.add('hidden');
+          transContent.textContent = cached.qTrans;
+          transContent.classList.remove('hidden');
+          if (cached.optHtml) {
+            transOpts.innerHTML = cached.optHtml;
+            transOpts.classList.remove('hidden');
+          }
+          return;
+        }
+
+        // Translate question + all 4 options in ONE single fast request separated by newline
+        const letters = ['A', 'B', 'C', 'D'];
+        const joined = [q.question, ...(q.options || []).map(o => String(o || ''))].join('\n');
+        const translatedBlock = await translateExactText(joined, lang, signal);
+        if (!translatedBlock) {
+          transLoading.classList.add('hidden');
+          transContent.textContent = isUr ? 'انٹرنیٹ سست ہونے کی وجہ سے ترجمہ لوڈ نہیں ہو سکا۔' : 'Could not load translation right now.';
+          transContent.classList.remove('hidden');
+          return;
+        }
+
+        const lines = translatedBlock.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        const qTrans = lines[0] || translatedBlock;
+        let optHtml = '';
+        if (lines.length >= 5) {
+          optHtml = lines.slice(1, 5).map((optT, i) =>
+            `<div class="px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-900/60 border border-emerald-100 dark:border-emerald-900/50 ${isUr ? 'text-right font-urdu-q' : 'text-left font-en-q'}"><span class="font-en font-bold text-emerald-700 dark:text-emerald-400">${letters[i]})</span> ${esc(optT)}</div>`
+          ).join('');
+        }
+
+        aiExplainCache.set(tCacheKey, { qTrans, optHtml });
+        transLoading.classList.add('hidden');
+        transContent.textContent = qTrans;
+        transContent.classList.remove('hidden');
+        if (optHtml) {
+          transOpts.innerHTML = optHtml;
+          transOpts.classList.remove('hidden');
+        }
+      }
+
+      function isValidAiResponse(text) {
+        if (!text) return false;
+        const t = String(text).trim();
+        if (t.length < 20) return false;
+        if (/^<!doctype|^<html|502 Bad Gateway|503 Service|429 Too Many|Error:|cloudflare/i.test(t)) return false;
+        return true;
+      }
+
+      async function fetchLiveAiExplanation(q, lang, reveal, signal) {
+        const isUr = lang === 'ur';
+        const prompt = buildAiPromptForQuestion(q, lang, reveal);
+
+        // Tier 1: User's Google Apps Script Gemini AI Endpoint (100% Free Gemini API, fastest & most accurate)
+        const gsUrl = (typeof GOOGLE_SHEET_API_URL === 'string' ? GOOGLE_SHEET_API_URL : '').trim();
+        if (gsUrl && gsUrl.startsWith('https://')) {
+          try {
+            const gCtrl = new AbortController();
+            const gTimer = setTimeout(() => gCtrl.abort(), 9000);
+            const onAbort = () => gCtrl.abort();
+            signal?.addEventListener('abort', onAbort, { once: true });
+            const url = `${gsUrl}?action=explain&lang=${encodeURIComponent(lang)}&reveal=${reveal ? '1' : '0'}&subject=${encodeURIComponent(q.subject || '')}&chapter=${encodeURIComponent(q.chapter || '')}&q=${encodeURIComponent(q.question || '')}&opts=${encodeURIComponent((q.options || []).join(' || '))}&ans=${encodeURIComponent(reveal && q.options ? (q.options[q.correctIndex] || '') : '')}`;
+            const resp = await fetch(url, { cache: 'no-store', signal: gCtrl.signal });
+            clearTimeout(gTimer);
+            if (resp.ok) {
+              const data = await resp.json();
+              if (data && data.ok && isValidAiResponse(data.explanation)) {
+                return { text: data.explanation.trim(), source: 'gemini' };
+              }
+            }
+          } catch (e) {}
+        }
+
+        // Tier 2: Free CORS-safe Pollinations GET (avoids strict OPTIONS preflight failure!)
+        try {
+          const sys = isUr
+            ? 'آپ ایک ماہر پاکستانی استاد ہیں۔ سوال کا آسان اردو ترجمہ اور ٹاپک کی مختصر عام فہم وضاحت (3 نکات) لکھیں۔'
+            : 'You are a friendly tutor. Give a simple English meaning and a short, easy 3-bullet topic explanation.';
+          const pUrl = `https://text.pollinations.ai/${encodeURIComponent(prompt)}?system=${encodeURIComponent(sys)}&model=openai`;
+          const resp = await fetch(pUrl, { signal });
+          if (resp.ok) {
+            const aiText = (await resp.text()).trim();
+            if (isValidAiResponse(aiText)) {
+              return { text: aiText, source: 'live_ai' };
+            }
+          }
+        } catch (e) {}
+
         return null;
       }
 
@@ -3076,7 +3275,7 @@
         if (!q) return;
         const isUr = aiExplainLang === 'ur';
         const reveal = state.quiz.status !== 'ACTIVE';
-        const cacheKey = `${q.id}|${aiExplainLang}|${reveal ? 'R' : 'A'}`;
+        const cacheKey = `AI|${q.id}|${aiExplainLang}|${reveal ? 'R' : 'A'}`;
 
         updateAiModalLanguageUI();
         updateAiGoogleLinks(q);
@@ -3084,6 +3283,13 @@
         const loadingEl = document.getElementById('aiLoadingState');
         const resEl = document.getElementById('aiResultContent');
         const noteEl = document.getElementById('aiSourceNote');
+
+        if (aiAbortCtrl) aiAbortCtrl.abort();
+        aiAbortCtrl = new AbortController();
+        const signal = aiAbortCtrl.signal;
+
+        // Run exact Google Translation in parallel right away (takes ~0.3s, 100% accurate!)
+        runExactTranslation(q, aiExplainLang, signal);
 
         if (!forceRefresh && aiExplainCache.has(cacheKey)) {
           const cached = aiExplainCache.get(cacheKey);
@@ -3095,92 +3301,54 @@
           return;
         }
 
-        if (aiAbortCtrl) aiAbortCtrl.abort();
-        aiAbortCtrl = new AbortController();
         const timeoutId = setTimeout(() => aiAbortCtrl && aiAbortCtrl.abort(), 14000);
-
         loadingEl.classList.remove('hidden');
         resEl.classList.add('hidden');
         noteEl.classList.add('hidden');
 
-        const prompt = buildAiPromptForQuestion(q, aiExplainLang, reveal);
-
         try {
-          // Tier 1: Free Live AI Explanation (no API key required)
-          const resp = await fetch('https://text.pollinations.ai/', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              messages: [
-                {
-                  role: 'system',
-                  content: isUr
-                    ? 'آپ ایک انتہائی شفیق اور ماہر استاد ہیں۔ ہر سوال کے جواب میں: (1) پہلے سوال کا بالکل آسان اور سادہ اردو میں ترجمہ لکھیں، (2) پھر اس ٹاپک کو انتہائی عام فہم، مختصر اور دلچسپ انداز میں سمجھائیں تاکہ عام طالب علم کو فوراً سمجھ آ جائے۔ مشکل الفاظ اور لمبی تقریر سے پرہیز کریں۔'
-                    : 'You are a friendly, expert tutor. For every question: (1) first translate or rephrase the question into very simple everyday English, (2) then explain the topic briefly in a super clear, beginner-friendly way so any student understands immediately. Avoid jargon and long paragraphs.'
-                },
-                { role: 'user', content: prompt }
-              ],
-              model: 'openai',
-              private: true
-            }),
-            signal: aiAbortCtrl.signal
-          });
-
+          const aiRes = await fetchLiveAiExplanation(q, aiExplainLang, reveal, signal);
           clearTimeout(timeoutId);
-          if (!resp.ok) throw new Error('AI HTTP ' + resp.status);
-          const aiText = (await resp.text()).trim();
-          if (!aiText || aiText.length < 15) throw new Error('Empty AI response');
 
-          const rendered = formatAiTextToHtml(aiText, isUr);
-          const noteText = isUr
-            ? 'فری لائیو AI وضاحت • مزید تفصیل کے لیے نیچے گوگل فری AI سرچ بھی استعمال کر سکتے ہیں۔'
-            : 'Free Live AI Explanation • You can also tap Google AI Search below for more details.';
+          if (aiRes && aiRes.text) {
+            const rendered = formatAiTextToHtml(aiRes.text, isUr);
+            const noteText = aiRes.source === 'gemini'
+              ? (isUr ? 'Google Gemini AI وضاحت • مزید تفصیل کے لیے نیچے گوگل AI سرچ بھی کھول سکتے ہیں۔' : 'Powered by Google Gemini AI • Tap Google AI Search below for more.')
+              : (isUr ? 'فری لائیو AI وضاحت • مزید تفصیل کے لیے نیچے گوگل فری AI سرچ بھی استعمال کر سکتے ہیں۔' : 'Free Live AI Explanation • You can also tap Google AI Search below.');
 
-          aiExplainCache.set(cacheKey, { html: rendered, note: noteText });
-          loadingEl.classList.add('hidden');
-          resEl.innerHTML = rendered;
-          resEl.classList.remove('hidden');
-          noteEl.textContent = noteText;
-          noteEl.classList.remove('hidden');
-          return;
+            aiExplainCache.set(cacheKey, { html: rendered, note: noteText });
+            loadingEl.classList.add('hidden');
+            resEl.innerHTML = rendered;
+            resEl.classList.remove('hidden');
+            noteEl.textContent = noteText;
+            noteEl.classList.remove('hidden');
+            return;
+          }
         } catch (err) {
           clearTimeout(timeoutId);
           if (err && err.name === 'AbortError' && aiModal.classList.contains('hidden')) return;
-
-          // Tier 2: Built-in explanation + Free Wikipedia concept fallback + Google AI Search prompt
-          let fallbackParts = [];
-          if (reveal && q.explanation) {
-            fallbackParts.push(isUr ? `**کتاب/سوال کی وضاحت:** ${q.explanation}` : `**Built-in Explanation:** ${q.explanation}`);
-          }
-          try {
-            const wikiCtrl = new AbortController();
-            const wTimer = setTimeout(() => wikiCtrl.abort(), 5000);
-            const wiki = await fetchWikipediaHint(q, aiExplainLang, wikiCtrl.signal);
-            clearTimeout(wTimer);
-            if (wiki) {
-              fallbackParts.push(`**${wiki.title}:** ${wiki.extract}`);
-            }
-          } catch (we) {}
-
-          if (fallbackParts.length === 0) {
-            fallbackParts.push(
-              isUr
-                ? `اس وقت لائیو AI سرور مصروف ہے یا انٹرنیٹ سست ہے۔ نیچے دیے گئے **"گوگل فری AI سرچ کھولیں"** بٹن پر کلک کریں—یہ سوال خودکار طریقے سے گوگل کے فری AI سرچ انجن میں اردو وضاحت کے ساتھ کھل جائے گا۔`
-                : `The live AI server is currently busy or offline. Tap **"Open Google AI Search"** below to instantly open this question in Google's free AI Search with a full explanation.`
-            );
-          }
-
-          const rendered = formatAiTextToHtml(fallbackParts.join('\n\n'), isUr);
-          const noteText = isUr
-            ? 'فوری متبادل خلاصہ • مکمل تفصیلی جواب کے لیے نیچے گوگل فری AI سرچ پر کلک کریں۔'
-            : 'Quick fallback summary • Tap Google AI Search below for a complete AI breakdown.';
-
-          loadingEl.classList.add('hidden');
-          resEl.innerHTML = rendered;
-          resEl.classList.remove('hidden');
-          noteEl.textContent = noteText;
-          noteEl.classList.remove('hidden');
         }
+
+        // Clean, honest fallback — NEVER show unrelated Wikipedia articles!
+        const fallbackLines = [];
+        if (reveal && q.explanation) {
+          fallbackLines.push(isUr ? `**سوال کی وضاحت:** ${q.explanation}` : `**Question Explanation:** ${q.explanation}`);
+        }
+        fallbackLines.push(
+          isUr
+            ? `اس سوال کا درست ترجمہ اوپر دکھایا جا چکا ہے۔ تفصیلی اور مکمل AI وضاحت کے لیے نیچے نیلے بٹن **"گوگل فری AI سرچ کھولیں"** پر کلک کریں—یہی سوال فوراً گوگل کے فری AI سرچ میں اردو وضاحت کے ساتھ کھل جائے گا۔`
+            : `The exact translation is shown above. For a full AI explanation of this exact question, tap **"Open Google AI Search"** below to open it directly in Google's free AI Search.`
+        );
+        const rendered = formatAiTextToHtml(fallbackLines.join('\n\n'), isUr);
+        const noteText = isUr
+          ? 'نوٹ: مفت پبلک AI سرور اس وقت مصروف ہے—براہِ راست گوگل فری AI سرچ بٹن 100% درست کام کرتا ہے۔'
+          : 'Note: The free public AI server is currently busy—the Google AI Search button below always works directly.';
+
+        loadingEl.classList.add('hidden');
+        resEl.innerHTML = rendered;
+        resEl.classList.remove('hidden');
+        noteEl.textContent = noteText;
+        noteEl.classList.remove('hidden');
       }
 
       function openAiExplainModal() {
