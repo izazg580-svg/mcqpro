@@ -302,14 +302,10 @@
         <button id="soundToggleBtn" type="button" title="آواز آن/آف" class="p-1.5 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition shrink-0">
           <i id="soundIcon" data-lucide="volume-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
         </button>
-        <button id="installAppBtn" type="button" title="موبائل یا لیپ ٹاپ پر ایپ انسٹال کریں" class="hidden sm:flex px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl whitespace-nowrap border border-teal-300 dark:border-teal-700 bg-teal-50 dark:bg-teal-950/50 hover:bg-teal-100 dark:hover:bg-teal-900/60 text-teal-800 dark:text-teal-200 text-xs font-bold transition items-center gap-1.5 shrink-0">
+        <button id="installAppBtn" type="button" title="موبائل یا لیپ ٹاپ پر ایپ انسٹال کریں" style="display:none;" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl whitespace-nowrap border border-teal-300 dark:border-teal-700 bg-teal-50 dark:bg-teal-950/50 hover:bg-teal-100 dark:hover:bg-teal-900/60 text-teal-800 dark:text-teal-200 text-xs font-bold transition items-center gap-1.5 shrink-0">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           <span id="installAppLabelFull" class="hidden md:inline">ایپ انسٹال کریں</span>
           <span id="installAppLabelShort" class="md:hidden">انسٹال</span>
-        </button>
-        <button id="openDataModalBtn" type="button" title="PDF / JSON اپلوڈ" class="p-1.5 sm:px-3.5 sm:py-2 rounded-xl whitespace-nowrap bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow-sm shrink-0">
-          <i data-lucide="folder-up" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
-          <span id="openDataModalLabel" class="hidden sm:inline">PDF / JSON مینیجر</span>
         </button>
       </div>
     </div>
@@ -3800,7 +3796,7 @@
       document.getElementById('saveNewSubjectBtn').addEventListener('click', saveCustomSubject);
       newSubjNameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') saveCustomSubject(); });
 
-      document.getElementById('openDataModalBtn').addEventListener('click', openDataModal);
+      document.getElementById('openDataModalBtn')?.addEventListener('click', openDataModal);
       document.getElementById('heroUploadBtn').addEventListener('click', openDataModal);
       document.getElementById('closeDataModalBtn').addEventListener('click', () => { state.importCancelled = true; modal.classList.add('hidden'); });
       document.getElementById('cancelImportBtn').addEventListener('click', () => { state.importCancelled = true; });
@@ -3886,12 +3882,14 @@
         try { localStorage.setItem(INSTALLED_STORAGE_KEY, '1'); } catch (e) {}
       };
 
+      const hideInstallBtn = () => { if (installBtn) { installBtn.style.display = 'none'; installBtn.classList.add('hidden'); } };
+      const showInstallBtn = () => { if (installBtn) { installBtn.classList.remove('hidden'); installBtn.style.display = 'inline-flex'; } };
       const hideInstallPopout = () => {
         installPopout?.classList.add('hidden');
       };
 
       if (isAppMarkedInstalled()) {
-        installBtn?.classList.add('hidden');
+        hideInstallBtn();
         hideInstallPopout();
       }
 
@@ -3899,7 +3897,7 @@
       window.showInstallPopoutIfEligible = () => {
         if (isAppMarkedInstalled() || installPopoutDismissed || !installPopout) return;
         if (!window.__deferredInstallPrompt) return;
-        installBtn?.classList.remove('hidden');
+        showInstallBtn();
         installPopout.classList.remove('hidden');
         if (window.lucide) lucide.createIcons();
       };
@@ -3913,7 +3911,7 @@
           window.__deferredInstallPrompt = null;
           if (outcome === 'accepted') {
             markAppInstalled();
-            installBtn?.classList.add('hidden');
+            hideInstallBtn();
             hideInstallPopout();
           }
         } catch (e) {
@@ -3938,7 +3936,7 @@
       window.addEventListener('appinstalled', () => {
         window.__deferredInstallPrompt = null;
         markAppInstalled();
-        installBtn?.classList.add('hidden');
+        hideInstallBtn();
         hideInstallPopout();
         toast(state.uiLang === 'en'
           ? 'MCQ Master Pro has been installed!'
