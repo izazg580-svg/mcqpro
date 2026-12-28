@@ -1263,11 +1263,12 @@
         }
       } catch (e) {}
 
+      const name = String((state.userProfile && state.userProfile.name) || '').trim();
       const email = String(emailOverride || (state.userProfile && state.userProfile.email) || '').trim().toLowerCase();
       const deviceId = typeof getDeviceId === 'function' ? getDeviceId() : 'web';
 
       try {
-        const url = `${gsUrl}?action=visit&count_visit=${shouldCount}&email=${encodeURIComponent(email)}&device=${encodeURIComponent(deviceId)}&t=${Date.now()}`;
+        const url = `${gsUrl}?action=visit&count_visit=${shouldCount}&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&device=${encodeURIComponent(deviceId)}&t=${Date.now()}`;
         const resp = await fetch(url, { cache: 'no-store' });
         if (!resp.ok) return;
         const data = await resp.json();
