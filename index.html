@@ -3921,6 +3921,7 @@ badge.textContent = `${isEn ? activeCfg.en : activeCfg.ur} • ${activeCfg.minut
 }
 window.renderPapersDashboard = function renderPapersDashboard() {
 const isEn = state.uiLang === 'en';
+const activeCfg = PAPER_MODES[state.selectedPaperMode || 'normal'] || PAPER_MODES.normal;
 const ps = state.paperStats || { generatedCount: 0, passedCount: 0, totalCorrect: 0, totalAnswered: 0, bestByPaper: {}, failedPapers: [] };
 const failed = Array.isArray(ps.failedPapers) ? ps.failedPapers : [];
 const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
