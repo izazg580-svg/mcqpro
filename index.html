@@ -1269,7 +1269,148 @@
       return false;
     }
 
-    async function persistProgress() {
+    let cloudSyncTimer = null;
+    let lastCloudPullAt = 0;
+
+    function buildCloudProgressPayload(emailOverride = '') {
+      const email = String(emailOverride || (state.userProfile && state.userProfile.email) || '').trim().toLowerCase();
+      if (!email) return null;
+      return {
+        action: 'save_progress',
+        email,
+        deviceId: typeof getDeviceId === 'function' ? getDeviceId() : 'DEV-LOCAL',
+        progress: {
+          completedIds: Array.from(state.completedIds),
+          wrongIds: Array.from(state.wrongIds),
+          bookmarkIds: Array.from(state.bookmarkIds),
+          stats: state.stats,
+          trialUsed: state.trialUsed,
+          updatedAt: Date.now()
+        }
+      };
+    }
+
+    async function pushProgressToCloud(emailOverride = '') {
+      const gsUrl = (typeof GOOGLE_SHEET_API_URL === 'string' ? GOOGLE_SHEET_API_URL : '').trim();
+      if (!gsUrl || !gsUrl.startsWith('https://')) return false;
+      const body = buildCloudProgressPayload(emailOverride);
+      if (!body) return false;
+      try {
+        await fetch(gsUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(body),
+          keepalive: true
+        });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function scheduleCloudProgressSync(immediate = false) {
+      if (!state.userProfile || !state.userProfile.email) return;
+      if (cloudSyncTimer) {
+        clearTimeout(cloudSyncTimer);
+        cloudSyncTimer = null;
+      }
+      if (immediate) {
+        pushProgressToCloud();
+        return;
+      }
+      cloudSyncTimer = setTimeout(() => {
+        cloudSyncTimer = null;
+        pushProgressToCloud();
+      }, 1800);
+    }
+
+    async function pullProgressFromCloud(emailOverride = '', force = false) {
+      const gsUrl = (typeof GOOGLE_SHEET_API_URL === 'string' ? GOOGLE_SHEET_API_URL : '').trim();
+      const email = String(emailOverride || (state.userProfile && state.userProfile.email) || '').trim().toLowerCase();
+      if (!gsUrl || !gsUrl.startsWith('https://') || !email) return false;
+      const now = Date.now();
+      if (!force && (now - lastCloudPullAt) < 20000) return false;
+      lastCloudPullAt = now;
+
+      try {
+        const sep = gsUrl.includes('?') ? '&' : '?';
+        const url = `${gsUrl}${sep}action=get_progress&email=${encodeURIComponent(email)}&t=${now}`;
+        const resp = await fetch(url, { cache: 'no-store' });
+        if (!resp.ok) return false;
+        const data = await resp.json();
+        if (!data || !data.ok || !data.progress) return false;
+
+        const cp = data.progress;
+        let changed = false;
+
+        const mergeSet = (targetSet, incoming) => {
+          if (!Array.isArray(incoming)) return;
+          for (const rawId of incoming) {
+            const id = String(rawId);
+            if (!targetSet.has(id)) {
+              targetSet.add(id);
+              changed = true;
+            }
+          }
+        };
+
+        const prevLocalCount = state.completedIds.size + state.wrongIds.size + state.bookmarkIds.size;
+        mergeSet(state.completedIds, cp.completedIds);
+        mergeSet(state.wrongIds, cp.wrongIds);
+        mergeSet(state.bookmarkIds, cp.bookmarkIds);
+
+        if (typeof cp.trialUsed === 'number' && cp.trialUsed > state.trialUsed) {
+          state.trialUsed = cp.trialUsed;
+          changed = true;
+        }
+
+        if (cp.stats && typeof cp.stats === 'object') {
+          if (!state.stats) state.stats = { totalAnswered: 0, totalCorrect: 0, bestBySubject: {} };
+          if (typeof cp.stats.totalAnswered === 'number' && cp.stats.totalAnswered > (state.stats.totalAnswered || 0)) {
+            state.stats.totalAnswered = cp.stats.totalAnswered;
+            state.stats.totalCorrect = Math.max(state.stats.totalCorrect || 0, cp.stats.totalCorrect || 0);
+            changed = true;
+          }
+          if (cp.stats.bestBySubject && typeof cp.stats.bestBySubject === 'object') {
+            state.stats.bestBySubject = state.stats.bestBySubject || {};
+            for (const [subj, score] of Object.entries(cp.stats.bestBySubject)) {
+              if (typeof score === 'number' && (state.stats.bestBySubject[subj] === undefined || score > state.stats.bestBySubject[subj])) {
+                state.stats.bestBySubject[subj] = score;
+                changed = true;
+              }
+            }
+          }
+        }
+
+        if (changed) {
+          await persistProgress(true); // skip immediate echo push
+          updateTrialStatusUI();
+          if (document.getElementById('viewHome') && !document.getElementById('viewHome').classList.contains('hidden')) {
+            renderDashboard();
+          }
+          // If local device also had extra solved items not yet in cloud, push the merged union back
+          const cloudCount = (Array.isArray(cp.completedIds) ? cp.completedIds.length : 0)
+            + (Array.isArray(cp.wrongIds) ? cp.wrongIds.length : 0)
+            + (Array.isArray(cp.bookmarkIds) ? cp.bookmarkIds.length : 0);
+          if (prevLocalCount > cloudCount) {
+            scheduleCloudProgressSync(true);
+          }
+        } else {
+          // Ensure cloud gets local progress if cloud was empty/behind
+          const cloudCount = (Array.isArray(cp.completedIds) ? cp.completedIds.length : 0)
+            + (Array.isArray(cp.wrongIds) ? cp.wrongIds.length : 0)
+            + (Array.isArray(cp.bookmarkIds) ? cp.bookmarkIds.length : 0);
+          if (prevLocalCount > cloudCount) {
+            scheduleCloudProgressSync(true);
+          }
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function persistProgress(skipCloudSync = false) {
       const payload = {
         completedIds: Array.from(state.completedIds),
         wrongIds: Array.from(state.wrongIds),
@@ -1287,6 +1428,9 @@
           activeUnlockKey: state.activeUnlockKey
         }));
       } catch (e) {}
+      if (!skipCloudSync) {
+        scheduleCloudProgressSync(false);
+      }
     }
 
     function updateTrialStatusUI() {
@@ -1607,7 +1751,7 @@
         }
       } catch (e) {}
       updateTrialStatusUI();
-      if (!state.userProfile) { showEmailLoginModal(); } else if (typeof window.showInstallPopoutIfEligible === 'function') { window.showInstallPopoutIfEligible(); }
+      if (!state.userProfile) { showEmailLoginModal(); } else { if (typeof window.showInstallPopoutIfEligible === 'function') window.showInstallPopoutIfEligible(); pullProgressFromCloud(state.userProfile.email, true); }
 
       // 2. Render immediately with cached/built-in master + cached Past Papers, then live-sync GitHub
       const cachedMaster = await dbGet('masterCache');
@@ -3130,6 +3274,13 @@
         document.getElementById('emailLoginModal').classList.add('hidden');
         toast(`خوش آمدید ${nameVal}! (${emailVal})`);
         if (typeof window.showInstallPopoutIfEligible === 'function') window.showInstallPopoutIfEligible();
+        pullProgressFromCloud(emailVal, true).then((ok) => {
+          if (ok && state.completedIds.size > 0) {
+            toast(state.uiLang === 'en'
+              ? `Progress synced! ${state.completedIds.size.toLocaleString()} solved MCQs restored.`
+              : `پروگرس سنک ہو گیا! آپ کے ${state.completedIds.size.toLocaleString()} حل شدہ سوالات محفوظ ہیں۔`);
+          }
+        });
 
         // If user arrived via a magic link before logging in, verify it now with their email
         if (state.pendingMagicKey) {
@@ -3222,7 +3373,15 @@
 
       document.getElementById('verifyUnlockBtn').addEventListener('click', attemptUnlock);
       document.getElementById('unlockCodeInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') attemptUnlock(); });
-      document.getElementById('quizExitBtn').addEventListener('click', () => showView('home'));
+      document.getElementById('quizExitBtn').addEventListener('click', () => { scheduleCloudProgressSync(true); showView('home'); });
+      window.addEventListener('pagehide', () => { if (cloudSyncTimer) scheduleCloudProgressSync(true); });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && state.userProfile && state.userProfile.email) {
+          pullProgressFromCloud(state.userProfile.email, false);
+        } else if (document.visibilityState === 'hidden' && cloudSyncTimer) {
+          scheduleCloudProgressSync(true);
+        }
+      });
       document.getElementById('summaryHomeBtn').addEventListener('click', () => showView('home'));
 
       const uiLangBtn = document.getElementById('uiLangToggleBtn');
