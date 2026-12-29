@@ -1422,6 +1422,17 @@
       }
     }
 
+    function getDeviceType() {
+      try {
+        const ua = (navigator.userAgent || '').toLowerCase();
+        const isMobileUa = /android|webos|iphone|ipod|blackberry|iemobile|opera mini|mobile/.test(ua);
+        const isTabletUa = /ipad|tablet|playbook|silk/.test(ua);
+        if (isMobileUa || isTabletUa) return 'mobile';
+        if (navigator.maxTouchPoints > 1 && window.innerWidth <= 900) return 'mobile';
+      } catch (e) {}
+      return 'desktop';
+    }
+
     async function validateUnlockCode(rawCode, mode = 'verify') {
       const code = String(rawCode || '').trim();
       if (!code) return { ok: false, reason: 'invalid' };
@@ -1439,7 +1450,7 @@
         try {
           const sep = sheetUrl.includes('?') ? '&' : '?';
           const userEmail = (state.userProfile && state.userProfile.email) ? state.userProfile.email : '';
-          const reqUrl = `${sheetUrl}${sep}action=${encodeURIComponent(mode)}&code=${encodeURIComponent(code)}&email=${encodeURIComponent(userEmail)}&deviceId=${encodeURIComponent(getDeviceId())}&t=${Date.now()}`;
+          const reqUrl = `${sheetUrl}${sep}action=${encodeURIComponent(mode)}&code=${encodeURIComponent(code)}&email=${encodeURIComponent(userEmail)}&deviceId=${encodeURIComponent(getDeviceId())}&deviceType=${encodeURIComponent(getDeviceType())}&t=${Date.now()}`;
           const resp = await fetch(reqUrl, { cache: 'no-store' });
           if (resp.ok) {
             const data = await resp.json();
@@ -1447,7 +1458,7 @@
               return { ok: true, reason: data.status || 'unlocked' };
             }
             // If explicitly already_used or revoked in Google Sheet, block immediately
-            if (data && (data.status === 'already_used' || data.status === 'revoked')) {
+            if (data && (data.status === 'already_used' || data.status === 'revoked' || data.status === 'device_limit' || data.status === 'same_type_limit')) {
               return { ok: false, reason: data.status };
             }
             // Otherwise ('invalid' = not found in Google Sheet), continue and check GitHub approved-users.json!
@@ -1576,8 +1587,12 @@
             state.activeUnlockKey = magicKey;
             await persistProgress();
             toast('مبارک ہو! آپ کا لنک تصدیق ہو گیا — تمام سوالات ان لاک ہو گئے ہیں۔');
+          } else if (res.reason === 'device_limit' || res.reason === 'same_type_limit') {
+            toast(state.uiLang === 'en'
+              ? 'This email/code is already active on max allowed devices (1 Mobile + 1 Desktop). Free trial applies here.'
+              : 'یہ ای میل/کوڈ پہلے ہی اپنی حد (1 موبائل اور 1 کمپیوٹر) پر فعال ہے۔ اس ڈیوائس پر صرف فری ٹرائل دستیاب ہے۔');
           } else if (res.reason === 'already_used') {
-            toast('یہ کوڈ/لنک پہلے ہی کسی اور ڈیوائس پر استعمال ہو چکا ہے!');
+            toast('یہ کوڈ/لنک پہلے ہی کسی اور ای میل پر استعمال ہو چکا ہے!');
           } else if (res.reason === 'revoked') {
             toast('یہ کوڈ ایڈمن کی طرف سے بند کر دیا گیا ہے۔');
           }
@@ -3127,8 +3142,12 @@
             await persistProgress();
             updateTrialStatusUI();
             toast('مبارک ہو! آپ کا پرو کوڈ آپ کے ای میل پر ایکٹیو ہو گیا ہے۔');
+          } else if (res.reason === 'device_limit' || res.reason === 'same_type_limit') {
+            toast(state.uiLang === 'en'
+              ? 'This email/code is already active on 1 Mobile + 1 Desktop. This device will use the free trial.'
+              : 'یہ ای میل/کوڈ پہلے ہی 1 موبائل اور 1 کمپیوٹر پر فعال ہے۔ اس ڈیوائس پر صرف فری ٹرائل چلے گا۔');
           } else if (res.reason === 'already_used') {
-            toast('یہ کوڈ پہلے ہی کسی اور ای میل یا ڈیوائس پر استعمال ہو چکا ہے!');
+            toast('یہ کوڈ پہلے ہی کسی اور ای میل پر استعمال ہو چکا ہے!');
           } else if (res.reason === 'revoked') {
             toast('یہ کوڈ ایڈمن کی طرف سے بند کر دیا گیا ہے۔');
           }
@@ -3183,8 +3202,14 @@
           setTimeout(() => paywallModal.classList.add('hidden'), 1200);
         } else {
           msg.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
-          if (res.reason === 'already_used') {
-            msg.textContent = 'یہ کوڈ پہلے ہی کسی اور ڈیوائس پر استعمال ہو چکا ہے! ایک کوڈ صرف ایک مرتبہ استعمال ہو سکتا ہے۔';
+          if (res.reason === 'device_limit' || res.reason === 'same_type_limit') {
+            msg.textContent = state.uiLang === 'en'
+              ? 'Limit reached! Each email/code works on at most 1 Mobile and 1 Desktop. This device stays on Free Trial.'
+              : 'ڈیوائس حد مکمل! ایک ای میل/کوڈ صرف 1 موبائل اور 1 کمپیوٹر پر کام کرتا ہے۔ اس ڈیوائس پر صرف فری ٹرائل دستیاب ہے۔';
+          } else if (res.reason === 'already_used') {
+            msg.textContent = state.uiLang === 'en'
+              ? 'This one-time code is already linked to another email address!'
+              : 'یہ ون ٹائم کوڈ پہلے ہی کسی اور ای میل پر استعمال ہو چکا ہے! ایک کوڈ صرف ایک ای میل کے ساتھ کام کرتا ہے۔';
           } else if (res.reason === 'revoked') {
             msg.textContent = 'یہ کوڈ ایڈمن کی طرف سے بند کر دیا گیا ہے۔';
           } else if (res.reason === 'network_error') {
