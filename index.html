@@ -148,28 +148,28 @@
         <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow-lg">
           <i data-lucide="mail-check" class="w-7 h-7"></i>
         </div>
-        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">ای میل کے ذریعے لاگ اِن کریں</h2>
+        <h2 id="loginModalTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">ای میل کے ذریعے لاگ اِن کریں</h2>
         <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-          جاری رکھنے کے لیے اپنا نام اور گوگل ای میل (Gmail) درج کریں۔ آپ کے 25 مفت سوالات اور پرو ان لاک کوڈ آپ کے اسی ای میل پر محفوظ رہیں گے۔
+          <span id="loginModalDesc">جاری رکھنے کے لیے اپنا نام اور گوگل ای میل (Gmail) درج کریں۔ آپ کے 25 مفت سوالات اور پرو ان لاک کوڈ آپ کے اسی ای میل پر محفوظ رہیں گے۔</span>
         </p>
       </div>
       <form id="emailLoginForm" class="space-y-3.5" novalidate>
         <div>
-          <label for="loginNameInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">آپ کا پورا نام</label>
+          <label id="loginNameLabel" for="loginNameInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">آپ کا پورا نام</label>
           <input id="loginNameInput" type="text" required placeholder="مثلاً بلال احمد" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none" dir="auto" />
         </div>
         <div>
-          <label for="loginEmailInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">آپ کا ای میل ایڈریس (Gmail / Email)</label>
+          <label id="loginEmailLabel" for="loginEmailInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">آپ کا ای میل ایڈریس (Gmail / Email)</label>
           <input id="loginEmailInput" type="email" required placeholder="example@gmail.com" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-en text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none" dir="ltr" />
         </div>
         <div id="emailLoginErr" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400"></div>
         <button type="submit" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md transition flex items-center justify-center gap-2">
           <i data-lucide="log-in" class="w-4 h-4"></i>
-          <span>لاگ اِن کریں اور شروع کریں</span>
+          <span id="loginSubmitLabel">لاگ اِن کریں اور شروع کریں</span>
         </button>
       </form>
       <div class="text-center text-[11px] text-slate-400 dark:text-slate-500 border-t border-slate-100 dark:border-slate-800 pt-3">
-        25 سوالات بالکل مفت ٹرائل • لائف ٹائم پرو ورژن صرف <strong class="text-emerald-600 dark:text-emerald-400">700 روپے</strong> میں
+        <span id="loginTrialFoot">25 سوالات بالکل مفت ٹرائل • لائف ٹائم پرو ورژن صرف <strong class="text-emerald-600 dark:text-emerald-400">700 روپے</strong> میں</span>
       </div>
     </div>
   </div>
@@ -195,13 +195,13 @@
       <!-- Lifetime Pro Pricing Offer Banner -->
       <div class="rounded-2xl bg-gradient-to-l from-emerald-600 via-teal-600 to-emerald-700 text-white p-4 shadow-md flex items-center justify-between gap-3">
         <div class="space-y-0.5">
-          <div class="text-[11px] font-bold tracking-wide text-emerald-100">لائف ٹائم پرو آفر • Lifetime Pro</div>
-          <div class="text-sm sm:text-base font-extrabold leading-snug">صرف 700 روپے میں لائف ٹائم کے لیے پرو ورژن حاصل کریں!</div>
-          <div class="text-[11px] text-emerald-50/90">ایک مرتبہ ادائیگی — تمام مضامین اور ہزاروں MCQs ہمیشہ کے لیے ان لاک</div>
+          <div id="paywallOfferKicker" class="text-[11px] font-bold tracking-wide text-emerald-100">لائف ٹائم پرو آفر • Lifetime Pro</div>
+          <div id="paywallOfferTitle" class="text-sm sm:text-base font-extrabold leading-snug">صرف 700 روپے میں لائف ٹائم کے لیے پرو ورژن حاصل کریں!</div>
+          <div id="paywallOfferSub" class="text-[11px] text-emerald-50/90">ایک مرتبہ ادائیگی — تمام مضامین اور ہزاروں MCQs ہمیشہ کے لیے ان لاک</div>
         </div>
         <div class="shrink-0 rounded-2xl bg-white/15 border border-white/25 px-3 py-2 text-center backdrop-blur-sm">
           <div class="text-lg sm:text-xl font-extrabold font-en leading-none">Rs. 700</div>
-          <div class="text-[10px] font-bold text-amber-200 mt-0.5">لائف ٹائم</div>
+          <div id="paywallOfferLifetime" class="text-[10px] font-bold text-amber-200 mt-0.5">لائف ٹائم</div>
         </div>
       </div>
 
@@ -209,7 +209,7 @@
       <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
         <div class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
           <span class="w-5 h-5 rounded-full bg-emerald-600 text-white inline-flex items-center justify-center text-[11px] font-en">1</span>
-          <span>اجازت کے لیے درخواست بھیجیں (Request Access)</span>
+          <span id="paywallReqTitle">اجازت کے لیے درخواست بھیجیں (Request Access)</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <input id="reqUserName" type="text" placeholder="آپ کا نام (مثلاً علی احمد)" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none" dir="auto" />
@@ -218,11 +218,11 @@
         <div class="grid grid-cols-2 gap-2">
           <button id="sendWhatsAppReqBtn" type="button" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
             <i data-lucide="message-circle" class="w-4 h-4"></i>
-            <span>WhatsApp میسج بھیجیں</span>
+            <span id="paywallWaLabel">WhatsApp میسج بھیجیں</span>
           </button>
           <button id="sendEmailReqBtn" type="button" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
             <i data-lucide="mail" class="w-4 h-4"></i>
-            <span>ای میل بھیجیں</span>
+            <span id="paywallMailLabel">ای میل بھیجیں</span>
           </button>
         </div>
       </div>
@@ -231,12 +231,12 @@
       <div class="rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 p-4 space-y-3">
         <div class="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
           <span class="w-5 h-5 rounded-full bg-amber-500 text-slate-950 inline-flex items-center justify-center text-[11px] font-en">2</span>
-          <span>اجازت ملنے کے بعد ان لاک کوڈ درج کریں</span>
+          <span id="paywallCodeTitle">اجازت ملنے کے بعد ان لاک کوڈ درج کریں</span>
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
           <input id="unlockCodeInput" type="text" placeholder="ان لاک کوڈ یا منظور شدہ ای میل لکھیں..." class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-xs font-en font-semibold text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" dir="ltr" />
           <button id="verifyUnlockBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-amber-500 hover:bg-slate-800 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-xs font-bold transition shrink-0">
-            ان لاک کریں
+            <span id="unlockCodeBtnLabel">ان لاک کریں</span>
           </button>
         </div>
         <div id="unlockStatusMsg" class="hidden text-xs font-semibold"></div>
@@ -286,18 +286,18 @@
   <div id="addSubjectModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-5 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-        <h3 class="text-base font-bold text-slate-900 dark:text-white">نیا مضمون شامل کریں</h3>
+        <h3 id="addSubjectModalTitle" class="text-base font-bold text-slate-900 dark:text-white">نیا مضمون شامل کریں</h3>
         <button id="closeAddSubjectBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <div class="space-y-3">
         <div>
-          <label for="newSubjectNameInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">مضمون کا نام (مثلاً Physics، Biology، عربی، AT):</label>
+          <label id="newSubjectNameLabel" for="newSubjectNameInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">مضمون کا نام (مثلاً Physics، Biology، عربی، AT):</label>
           <input id="newSubjectNameInput" type="text" placeholder="مضمون کا نام لکھیں..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:outline-none" dir="auto" />
         </div>
         <div>
-          <label for="newSubjectSubtitleInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">اردو لیبل یا تفصیل (اختیاری، مثلاً فزکس — کلاس 9):</label>
+          <label id="newSubjectSubtitleLabel" for="newSubjectSubtitleInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">اردو لیبل یا تفصیل (اختیاری، مثلاً فزکس — کلاس 9):</label>
           <input id="newSubjectSubtitleInput" type="text" placeholder="اختیاری تفصیل..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-xs text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:outline-none" dir="auto" />
         </div>
         <div id="addSubjectErr" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400"></div>
@@ -306,7 +306,7 @@
         <button id="cancelAddSubjectBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">منسوخ</button>
         <button id="saveNewSubjectBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
           <i data-lucide="check" class="w-4 h-4"></i>
-          <span>مضمون محفوظ کریں</span>
+          <span id="saveNewSubjectLabel">مضمون محفوظ کریں</span>
         </button>
       </div>
     </div>
@@ -543,7 +543,7 @@
             <div class="space-y-2 max-w-2xl">
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-amber-200 text-xs font-bold">
                 <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-                <span id="papersHeroBadge">ہر پیپر کا وقت: 20 منٹ • 60 MCQs معیار</span>
+                <span id="papersHeroBadge">ایزی: 35 • نارمل: 40 • مشکل: 45 منٹ (60 MCQs)</span>
               </div>
               <h1 id="papersHeroTitle" class="text-2xl sm:text-3xl font-bold tracking-tight">پیپر جنریٹر اسٹوڈیو</h1>
               <p id="papersHeroDesc" class="text-xs sm:text-sm text-indigo-100/90 leading-relaxed">
@@ -580,27 +580,27 @@
           </div>
         </div>
 
-        <!-- Global Paper Difficulty Mode Selector (All strictly 20 min) -->
+        <!-- Global Paper Difficulty Mode Selector (Easy 35 / Normal 40 / Difficult 45 min) -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 shadow-sm space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div id="paperModeBarTitle" class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
               <i data-lucide="sliders-horizontal" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
-              <span>پیپر کی مشکل کا معیار منتخب کریں (تمام پیپرز: 20 منٹ)</span>
+              <span id="paperModeHeadingText">پیپر کی مشکل کا معیار منتخب کریں (35 / 40 / 45 منٹ)</span>
             </div>
-            <span id="paperActiveModeBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-200">نارمل موڈ • 20 min</span>
+            <span id="paperActiveModeBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-200">نارمل موڈ • 40 min</span>
           </div>
           <div class="grid grid-cols-3 gap-2 sm:gap-3" id="paperModeSelectorGrid">
             <button type="button" data-paper-mode-btn="easy" class="rounded-xl border p-2.5 sm:p-3 text-center transition space-y-0.5">
               <div class="text-xs sm:text-sm font-extrabold" id="pModeEasyTitle">ایزی موڈ</div>
-              <div class="text-[10.5px] sm:text-[11px] opacity-80" id="pModeEasySub">آسان سوالات • 20 min</div>
+              <div class="text-[10.5px] sm:text-[11px] opacity-80" id="pModeEasySub">آسان سوالات • 35 min</div>
             </button>
             <button type="button" data-paper-mode-btn="normal" class="rounded-xl border p-2.5 sm:p-3 text-center transition space-y-0.5">
               <div class="text-xs sm:text-sm font-extrabold" id="pModeNormalTitle">نارمل موڈ</div>
-              <div class="text-[10.5px] sm:text-[11px] opacity-80" id="pModeNormalSub">درمیانے سوالات • 20 min</div>
+              <div class="text-[10.5px] sm:text-[11px] opacity-80" id="pModeNormalSub">درمیانے سوالات • 40 min</div>
             </button>
             <button type="button" data-paper-mode-btn="difficult" class="rounded-xl border p-2.5 sm:p-3 text-center transition space-y-0.5">
               <div class="text-xs sm:text-sm font-extrabold" id="pModeDiffTitle">ڈیفیکلٹ موڈ</div>
-              <div class="text-[10.5px] sm:text-[11px] opacity-80" id="pModeDiffSub">مشکل سوالات • 20 min</div>
+              <div class="text-[10.5px] sm:text-[11px] opacity-80" id="pModeDiffSub">مشکل سوالات • 45 min</div>
             </button>
           </div>
         </div>
@@ -621,7 +621,7 @@
         <div class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 id="eteaPapersHeading" class="text-lg font-bold text-slate-900 dark:text-white">ETEA CBT ٹیسٹ پیپرز (60 MCQs)</h2>
-            <span id="eteaPapersSub" class="text-xs text-slate-500 dark:text-slate-400">8 سرکاری پیپرز • ہر پیپر 20 منٹ</span>
+            <span id="eteaPapersSub" class="text-xs text-slate-500 dark:text-slate-400">8 سرکاری پیپرز • 35 / 40 / 45 منٹ</span>
           </div>
           <div id="eteaPapersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
@@ -630,7 +630,7 @@
         <div class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 id="subjectPapersHeading" class="text-lg font-bold text-slate-900 dark:text-white">انفرادی مضامین کے پیپرز</h2>
-            <span id="subjectPapersSub" class="text-xs text-slate-500 dark:text-slate-400">60 MCQs • 20 منٹ</span>
+            <span id="subjectPapersSub" class="text-xs text-slate-500 dark:text-slate-400">60 MCQs • 35 / 40 / 45 منٹ</span>
           </div>
           <div id="subjectPapersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
@@ -764,15 +764,15 @@
         <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
           <button id="retryMistakesBtn" type="button" class="hidden px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition flex items-center gap-2">
             <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-            <span>غلط اور ٹائم آؤٹ دہرائیں</span>
+            <span id="sumRetryLabel">غلط اور ٹائم آؤٹ دہرائیں</span>
           </button>
           <button id="playAgainBtn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition flex items-center gap-2">
             <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-            <span>دوبارہ کھیلیں</span>
+            <span id="sumPlayAgainLabel">دوبارہ کھیلیں</span>
           </button>
           <button id="summaryHomeBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold transition flex items-center gap-2">
             <i data-lucide="layout-grid" class="w-4 h-4"></i>
-            <span>ڈیش بورڈ پر واپس</span>
+            <span id="sumBackDashLabel">ڈیش بورڈ پر واپس</span>
           </button>
         </div>
       </div>
@@ -780,7 +780,7 @@
       <!-- Filterable & Paginated Answer Review -->
       <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-base font-bold text-slate-900 dark:text-white">تفصیلی جائزہ</h3>
+          <h3 id="reviewHeadingText" class="text-base font-bold text-slate-900 dark:text-white">تفصیلی جائزہ</h3>
           <div class="flex items-center gap-1.5" id="reviewFilterBar">
             <button type="button" data-rev-filter="all" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900">تمام</button>
             <button type="button" data-rev-filter="wrong" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">غلط</button>
@@ -790,7 +790,7 @@
         </div>
         <div id="reviewContainer" class="space-y-3"></div>
         <button id="loadMoreReviewBtn" type="button" class="hidden w-full py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition">
-          مزید سوالات دکھائیں
+          <span id="loadMoreReviewLabel">مزید سوالات دکھائیں</span>
         </button>
       </div>
     </section>
@@ -821,7 +821,7 @@
             <i data-lucide="play" class="w-5 h-5 fill-current shrink-0"></i>
             <span id="ppStartTopLabel">پیپر شروع کریں</span>
           </button>
-          <span id="ppHintText" class="text-[11px] sm:text-xs text-emerald-100/85">پہلے پورا پیپر دیکھ لیں، پھر اوپر سبز بٹن دبا کر 20 منٹ کا ٹیسٹ شروع کریں۔</span>
+          <span id="ppHintText" class="text-[11px] sm:text-xs text-emerald-100/85">پہلے پورا پیپر دیکھ لیں، پھر اوپر سبز بٹن دبا کر ٹیسٹ شروع کریں۔</span>
         </div>
       </div>
 
@@ -849,7 +849,7 @@
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5">
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white">PDF / JSON لائبریری مینیجر</h3>
+          <h3 id="dataModalTitle" class="text-lg font-bold text-slate-900 dark:text-white">PDF / JSON لائبریری مینیجر</h3>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 font-en" dir="ltr">Zero-Drop 2-Column PDF Engine • Unlimited IndexedDB Storage</p>
         </div>
         <button id="closeDataModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
@@ -888,16 +888,16 @@
         </div>
 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
-          <label for="uploadTargetSubject" class="text-xs font-bold text-slate-700 dark:text-slate-300 shrink-0">مضمون کی تخصیص (Target Subject):</label>
+          <label id="uploadTargetSubjectLabel" for="uploadTargetSubject" class="text-xs font-bold text-slate-700 dark:text-slate-300 shrink-0">مضمون کی تخصیص (Target Subject):</label>
           <select id="uploadTargetSubject" class="flex-1 text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-            <option value="__AUTO__">خودکار شناخت (Auto-Detect / نیا مضمون خود بنائیں)</option>
+            <option id="uploadAutoOption" value="__AUTO__">خودکار شناخت (Auto-Detect / نیا مضمون خود بنائیں)</option>
           </select>
         </div>
 
         <div id="dropZone" class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-emerald-500 rounded-2xl p-7 text-center cursor-pointer transition bg-slate-50 dark:bg-slate-800/40">
           <input id="fileInput" type="file" accept=".pdf,.json" multiple class="hidden" />
           <i data-lucide="file-up" class="w-10 h-10 mx-auto text-emerald-600 dark:text-emerald-400 mb-2"></i>
-          <div class="text-sm font-bold text-slate-800 dark:text-slate-100">ایک یا متعدد PDF / JSON فائلیں منتخب کریں یا یہاں ڈراپ کریں</div>
+          <div id="dropzoneTitle" class="text-sm font-bold text-slate-800 dark:text-slate-100">ایک یا متعدد PDF / JSON فائلیں منتخب کریں یا یہاں ڈراپ کریں</div>
           <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-en" dir="ltr">2-Column • Urdu RTL + English LTR • Watermark Removal • 17,000+ MCQs</div>
         </div>
 
@@ -922,7 +922,7 @@
       <!-- TAB 1.5: PASTE TEXT OR JSON DIRECTLY -->
       <div id="modalTabPaste" class="hidden space-y-3">
         <p class="text-xs text-slate-600 dark:text-slate-400">
-          کسی بھی PDF، ورڈ فائل یا AI آؤٹ پٹ سے MCQs یا JSON کوڈ کاپی کر کے نیچے پیسٹ کریں:
+          <span id="pasteDescText">کسی بھی PDF، ورڈ فائل یا AI آؤٹ پٹ سے MCQs یا JSON کوڈ کاپی کر کے نیچے پیسٹ کریں:</span>
         </p>
         <textarea id="pasteInputArea" rows="7" placeholder="1. Who was the first caliph of Islam?&#10;A. Hazrat Umar&#10;B. Hazrat Abu Bakr&#10;C. Hazrat Usman&#10;D. Hazrat Ali&#10;Answer: B" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 text-xs font-en text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none" dir="auto"></textarea>
         <div class="flex items-center justify-between gap-2">
@@ -1043,7 +1043,7 @@
       <div class="space-y-2">
         <div id="aiGoogleSectionLabel" class="text-xs font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
           <i data-lucide="globe" class="w-3.5 h-3.5 text-blue-600"></i>
-          <span>مزید تفصیل کے لیے گوگل فری AI سرچ کھولیں:</span>
+          <span id="aiMoreGoogleLabel">مزید تفصیل کے لیے گوگل فری AI سرچ کھولیں:</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <a id="googleAiSearchLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
@@ -1081,7 +1081,7 @@
     const MASTER_JSON_CDN_FALLBACK = 'https://cdn.jsdelivr.net/gh/izazg580-svg/mcqpro@main/master-mcqs.json';
     const MASTER_CHUNK_FILES = ['mcqs-1.json', 'mcqs-2.json', 'mcqs-3.json', 'mcqs-4.json', 'mcqs-5.json'];
     const MASTER_RAW_BASE = 'https://raw.githubusercontent.com/izazg580-svg/mcqpro/main/';
-    const MASTER_JSON_VERSION = '20261229-computer-1000';
+    const MASTER_JSON_VERSION = '20261229-timers-en';
 
     // =========================================================================
     // 0.5. 25-MCQ FREE TRIAL & OWNER APPROVAL ACCESS CONTROL
@@ -2290,7 +2290,7 @@
 
       setTxt('mainTabMcqsLabel', 'ایم سی کیوز', 'MCQs');
       setTxt('mainTabPapersLabel', 'پیپرز', 'Papers');
-      setTxt('papersHeroBadge', 'ہر پیپر کا وقت: 20 منٹ • 60 MCQs معیار', 'Every Paper: 20 min • 60 MCQs Standard');
+      setTxt('papersHeroBadge', 'ایزی: 35 • نارمل: 40 • مشکل: 45 منٹ (60 MCQs)', 'Easy: 35 • Normal: 40 • Difficult: 45 min (60 MCQs)');
       setTxt('papersHeroTitle', 'پیپر جنریٹر اسٹوڈیو', 'Exam Paper Generator Studio');
       setTxt('papersHeroDesc', 'ETEA CBT کے تمام 8 پیپرز اور تمام انفرادی مضامین کے مکمل پیپرز ایک کلک پر بنائیں۔ جہاں کسی مخصوص مضمون کے سوالات کم ہوں وہاں باقی مضامین سے برابر کر کے پورے 60 سوالات مکمل کیے جاتے ہیں۔', 'Generate any of the 8 ETEA CBT papers or individual subject papers in one tap. Missing subject slots are automatically filled to a full 60 MCQs.');
       setTxt('papersQuickGenLabel', 'فوری نیا پیپر بنائیں', 'Generate Random Paper');
@@ -2299,15 +2299,15 @@
       setTxt('pKpiPassLabel', 'پاس شدہ پیپرز (≥ 50%)', 'Passed Papers (≥ 50%)');
       setTxt('pKpiAccLabel', 'مجموعی کامیابی', 'Overall Accuracy');
       setTxt('pModeEasyTitle', 'ایزی موڈ', 'Easy Mode');
-      setTxt('pModeEasySub', 'آسان سوالات • 20 min', 'Easier MCQs • 20 min');
+      setTxt('pModeEasySub', 'آسان سوالات • 35 min', 'Easier MCQs • 35 min');
       setTxt('pModeNormalTitle', 'نارمل موڈ', 'Normal Mode');
-      setTxt('pModeNormalSub', 'درمیانے سوالات • 20 min', 'Medium MCQs • 20 min');
+      setTxt('pModeNormalSub', 'درمیانے سوالات • 40 min', 'Medium MCQs • 40 min');
       setTxt('pModeDiffTitle', 'ڈیفیکلٹ موڈ', 'Difficult Mode');
-      setTxt('pModeDiffSub', 'مشکل سوالات • 20 min', 'Hardest MCQs • 20 min');
+      setTxt('pModeDiffSub', 'مشکل سوالات • 45 min', 'Hardest MCQs • 45 min');
       setTxt('eteaPapersHeading', 'ETEA CBT ٹیسٹ پیپرز (60 MCQs)', 'ETEA CBT Test Papers (60 MCQs)');
-      setTxt('eteaPapersSub', '8 سرکاری پیپرز • ہر پیپر 20 منٹ', '8 Official Papers • 20 min each');
+      setTxt('eteaPapersSub', '8 سرکاری پیپرز • 35 / 40 / 45 منٹ', '8 Official Papers • 35 / 40 / 45 min');
       setTxt('subjectPapersHeading', 'انفرادی مضامین کے پیپرز', 'Individual Subject Papers');
-      setTxt('subjectPapersSub', '60 MCQs • 20 منٹ', '60 MCQs • 20 min');
+      setTxt('subjectPapersSub', '60 MCQs • 35 / 40 / 45 منٹ', '60 MCQs • 35 / 40 / 45 min');
       setTxt('failedPapersHeading', 'دہرائی کے لیے فیل شدہ پیپرز (50% سے کم)', 'Failed Papers to Retry (< 50%)');
       setTxt('clearFailedPapersBtn', 'فہرست صاف کریں', 'Clear List');
       setTxt('scrollFailedPapersBtn', 'دہرائی', 'Retry');
@@ -2374,6 +2374,103 @@
       setTxt('sumWrongLabel', 'غلط', 'Wrong');
       setTxt('sumTimeoutLabel', 'ٹائم آؤٹ', 'Timeout');
       setTxt('sumAccuracyLabel', 'کامیابی', 'Accuracy');
+
+      document.body.dir = isEn ? 'ltr' : 'rtl';
+      const setPh = (id, ur, en) => { const el = document.getElementById(id); if (el) el.placeholder = isEn ? en : ur; };
+      const setTitle = (id, ur, en) => { const el = document.getElementById(id); if (el) el.setAttribute('title', isEn ? en : ur); };
+
+      // Login modal
+      setTxt('loginModalTitle', 'ای میل کے ذریعے لاگ اِن کریں', 'Sign In with Email');
+      setTxt('loginModalDesc', 'جاری رکھنے کے لیے اپنا نام اور گوگل ای میل (Gmail) درج کریں۔ آپ کے 25 مفت سوالات اور پرو ان لاک کوڈ آپ کے اسی ای میل پر محفوظ رہیں گے۔', 'Enter your name and Gmail to continue. Your 25 free MCQs and Pro unlock code stay saved to this email.');
+      setTxt('loginNameLabel', 'آپ کا پورا نام', 'Your Full Name');
+      setPh('loginNameInput', 'مثلاً بلال احمد', 'e.g. Bilal Ahmed');
+      setTxt('loginEmailLabel', 'آپ کا ای میل ایڈریس (Gmail / Email)', 'Your Email Address (Gmail / Email)');
+      setTxt('loginSubmitLabel', 'لاگ اِن کریں اور شروع کریں', 'Sign In & Start');
+      const lFoot = document.getElementById('loginTrialFoot');
+      if (lFoot) lFoot.innerHTML = isEn
+        ? '25 MCQs free trial • Lifetime Pro for only <strong class="text-emerald-600 dark:text-emerald-400">Rs. 700</strong>'
+        : '25 سوالات بالکل مفت ٹرائل • لائف ٹائم پرو ورژن صرف <strong class="text-emerald-600 dark:text-emerald-400">700 روپے</strong> میں';
+
+      // Paywall modal
+      setTxt('paywallTitle', 'مکمل رسائی (Pro Access) حاصل کریں', 'Unlock Full Pro Access');
+      setTxt('paywallSubtitle', '25 مفت سوالات کے بعد جاری رکھنے کے لیے اجازت/ان لاک کوڈ درکار ہے', 'An approval / unlock code is required to continue after 25 free MCQs');
+      setTxt('paywallOfferKicker', 'لائف ٹائم پرو آفر • Lifetime Pro', 'Lifetime Pro Offer');
+      setTxt('paywallOfferTitle', 'صرف 700 روپے میں لائف ٹائم کے لیے پرو ورژن حاصل کریں!', 'Get Lifetime Pro Access for only Rs. 700!');
+      setTxt('paywallOfferSub', 'ایک مرتبہ ادائیگی — تمام مضامین اور ہزاروں MCQs ہمیشہ کے لیے ان لاک', 'One-time payment — unlock all subjects and thousands of MCQs forever');
+      setTxt('paywallOfferLifetime', 'لائف ٹائم', 'LIFETIME');
+      setTxt('paywallReqTitle', 'اجازت کے لیے درخواست بھیجیں (Request Access)', 'Request Access');
+      setPh('reqUserName', 'آپ کا نام (مثلاً علی احمد)', 'Your Name (e.g. Ali Ahmed)');
+      setPh('reqUserContact', 'ای میل یا فون نمبر', 'Email or Phone Number');
+      setTxt('paywallWaLabel', 'WhatsApp میسج بھیجیں', 'Send WhatsApp Message');
+      setTxt('paywallMailLabel', 'ای میل بھیجیں', 'Send Email');
+      setTxt('paywallCodeTitle', 'اجازت ملنے کے بعد ان لاک کوڈ درج کریں', 'Enter Unlock Code After Approval');
+      setPh('unlockCodeInput', 'ان لاک کوڈ یا منظور شدہ ای میل لکھیں...', 'Enter unlock code or approved email...');
+      setTxt('unlockCodeBtnLabel', 'ان لاک کریں', 'Unlock');
+
+      // Add subject modal
+      setTxt('addSubjectModalTitle', 'نیا مضمون شامل کریں', 'Add New Subject');
+      setTxt('newSubjectNameLabel', 'مضمون کا نام (مثلاً Physics، Biology، عربی، AT):', 'Subject Name (e.g. Physics, Biology, Arabic, AT):');
+      setPh('newSubjectNameInput', 'مضمون کا نام لکھیں...', 'Enter subject name...');
+      setTxt('newSubjectSubtitleLabel', 'اردو لیبل یا تفصیل (اختیاری، مثلاً فزکس — کلاس 9):', 'Subtitle or Description (optional, e.g. Physics — Class 9):');
+      setPh('newSubjectSubtitleInput', 'اختیاری تفصیل...', 'Optional description...');
+      setTxt('cancelAddSubjectBtn', 'منسوخ', 'Cancel');
+      setTxt('saveNewSubjectLabel', 'مضمون محفوظ کریں', 'Save Subject');
+
+      // Papers mode heading
+      setTxt('paperModeHeadingText', 'پیپر کی مشکل کا معیار منتخب کریں (35 / 40 / 45 منٹ)', 'Select Paper Difficulty Mode (35 / 40 / 45 min)');
+
+      // Summary buttons & Review filters
+      setTxt('sumRetryLabel', 'غلط اور ٹائم آؤٹ دہرائیں', 'Retry Wrong & Timed Out');
+      setTxt('sumPlayAgainLabel', 'دوبارہ کھیلیں', 'Play Again');
+      setTxt('sumBackDashLabel', 'ڈیش بورڈ پر واپس', 'Back to Dashboard');
+      setTxt('reviewHeadingText', 'تفصیلی جائزہ', 'Detailed Review');
+      setTxt('loadMoreReviewLabel', 'مزید سوالات دکھائیں', 'Show More Questions');
+      const revLabels = isEn
+        ? { all: 'All', wrong: 'Wrong', timeout: 'Timeout', correct: 'Correct' }
+        : { all: 'تمام', wrong: 'غلط', timeout: 'ٹائم آؤٹ', correct: 'درست' };
+      document.querySelectorAll('[data-rev-filter]').forEach(btn => {
+        const k = btn.getAttribute('data-rev-filter');
+        if (revLabels[k]) btn.textContent = revLabels[k];
+      });
+
+      // Data / PDF Library modal
+      setTxt('dataModalTitle', 'PDF / JSON لائبریری مینیجر', 'PDF / JSON Library Manager');
+      setTxt('uploadTargetSubjectLabel', 'مضمون کی تخصیص (Target Subject):', 'Target Subject:');
+      setTxt('uploadAutoOption', 'خودکار شناخت (Auto-Detect / نیا مضمون خود بنائیں)', 'Auto-Detect (Create new subject automatically)');
+      setTxt('dropzoneTitle', 'ایک یا متعدد PDF / JSON فائلیں منتخب کریں یا یہاں ڈراپ کریں', 'Select or drop one or more PDF / JSON files here');
+      setTxt('cancelImportBtn', 'منسوخ کریں', 'Cancel');
+      setTxt('pasteDescText', 'کسی بھی PDF، ورڈ فائل یا AI آؤٹ پٹ سے MCQs یا JSON کوڈ کاپی کر کے نیچے پیسٹ کریں:', 'Paste MCQs or JSON code from any PDF, Word file, or AI output below:');
+      setPh('pasteSubjectInput', 'مضمون کا نام (اختیاری، مثلاً English یا اردو)', 'Subject name (optional, e.g. English)');
+      setTxt('clearPersonalBtn', 'ذاتی اپلوڈز صاف کریں', 'Clear Personal Uploads');
+
+      // AI Explain modal
+      setTxt('aiModalTitle', 'AI سوال کی وضاحت اور سرچ', 'AI Explanation & Search');
+      setTxt('aiTimerPausedText', 'ٹائمر رُکا ہوا ہے', 'Timer Paused');
+      setTxt('aiTransHeading', '1. سوال کا آسان ترجمہ', '1. Simple Question Translation');
+      setTxt('aiTransLoadingText', 'سوال کا ترجمہ ہو رہا ہے...', 'Translating question...');
+      setTxt('aiBoxHeading', '2. ٹاپک کی آسان اور مختصر وضاحت', '2. Simple & Short Explanation');
+      setTxt('aiRefreshLabel', 'تازہ کریں', 'Refresh');
+      setTxt('aiLoadingText', 'AI اس سوال کا آسان مطلب تیار کر رہا ہے...', 'AI is preparing a simple explanation...');
+      setTxt('aiMoreGoogleLabel', 'مزید تفصیل کے لیے گوگل فری AI سرچ کھولیں:', 'Open free Google AI Search for more details:');
+      setTxt('googleAiSearchText', 'گوگل فری AI سرچ کھولیں', 'Open Google AI Search');
+      setTxt('googleWebSearchText', 'گوگل سرچ (AI Overview)', 'Google Search (AI Overview)');
+      setTxt('copyAiPromptText', 'سوال اور وضاحت کا پرامپٹ کاپی کریں (Gemini / ChatGPT کے لیے)', 'Copy prompt for Gemini / ChatGPT');
+      setTxt('aiResumeBtnText', 'واپس سوال پر جائیں اور ٹائمر جاری رکھیں', 'Return to Question & Resume Timer');
+
+      // Header & quiz control titles
+      setTitle('visitorCountPill', 'کل وزٹرز (Total Visitors)', 'Total Visitors');
+      setTitle('userEmailPill', 'لاگ اِن شدہ ای میل (اکاؤنٹ تبدیل کرنے کے لیے کلک کریں)', 'Signed-in Email (Click to manage account)');
+      setTitle('userProfileMobileBtn', 'پروفائل / لاگ آؤٹ', 'Profile / Log Out');
+      setTitle('trialStatusBtn', 'فری ٹرائل / پرو ان لاک اسٹیٹس', 'Free Trial / Pro Unlock Status');
+      setTitle('themeToggleBtn', 'ڈارک / لائٹ موڈ', 'Dark / Light Mode');
+      setTitle('soundToggleBtn', 'آواز آن/آف', 'Sound On/Off');
+      setTitle('installAppBtn', 'موبائل یا لیپ ٹاپ پر ایپ انسٹال کریں', 'Install App on Mobile or Desktop');
+      setTitle('installPopoutCloseBtn', 'بند کریں / Close', 'Close');
+      setTitle('quizExitBtn', 'ڈیش بورڈ پر واپس', 'Back to Dashboard');
+      setTitle('bookmarkBtn', 'سوال محفوظ کریں (S)', 'Bookmark Question (S)');
+      setTitle('pauseBtn', 'وقفہ (P)', 'Pause (P)');
+      setTitle('aiExplainBtn', 'سوال کا مطلب سمجھیں / Google AI سرچ (ٹائمر رک جائے گا)', 'Explain Question / Google AI Search (pauses timer)');
+      setTitle('closeAiModalBtn', 'بند کریں (Esc)', 'Close (Esc)');
 
       updateTrialStatusUI();
       if (rerender) renderDashboard();
@@ -2662,7 +2759,7 @@
       return a;
     }
 
-    // Configurable exam paper modes — ALL strictly 20 minutes & 60 MCQs target
+    // Configurable exam paper modes — Easy: 35 min, Normal: 40 min, Difficult: 45 min (60 MCQs target)
     const PAPER_MODES = {
       easy: {
         key: 'easy',
@@ -2670,7 +2767,7 @@
         en: 'Easy Mode',
         descUr: 'آسان سوالات',
         descEn: 'Easier MCQs',
-        minutes: 20,
+        minutes: 35,
         questionCount: 60,
         badgeCls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300',
         activeCls: 'border-emerald-500 bg-emerald-500 text-white shadow-sm',
@@ -2683,7 +2780,7 @@
         en: 'Normal Mode',
         descUr: 'درمیانے سوالات',
         descEn: 'Medium MCQs',
-        minutes: 20,
+        minutes: 40,
         questionCount: 60,
         badgeCls: 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300',
         activeCls: 'border-amber-500 bg-amber-500 text-slate-950 shadow-sm',
@@ -2696,7 +2793,7 @@
         en: 'Difficult Mode',
         descUr: 'مشکل سوالات',
         descEn: 'Hardest MCQs',
-        minutes: 20,
+        minutes: 45,
         questionCount: 60,
         badgeCls: 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300',
         activeCls: 'border-rose-500 bg-rose-600 text-white shadow-sm',
@@ -2959,11 +3056,12 @@
       }
 
       const modeLabel = isEn ? cfg.en : cfg.ur;
-      const paperTitle = `${subjectName} • ${modeLabel} (20 min)`;
+      const paperMins = cfg.minutes || 40;
+      const paperTitle = `${subjectName} • ${modeLabel} (${paperMins} min)`;
       openPaperPreview(assembled, paperTitle, subjectName, {
         isPaper: true,
         paperMode: cfg.key,
-        paperMinutes: 20,
+        paperMinutes: paperMins,
         paperKey: subjectName
       });
     }
@@ -2979,14 +3077,15 @@
       const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
       setT('ppBadgeLabel', isEn ? 'Full Paper Preview' : 'مکمل پیپر پریویو');
       setT('ppTitle', title);
-      setT('ppMeta', `${questions.length} MCQs • ${opts.paperMinutes || 20} min • ${isEn ? modeCfg.en : modeCfg.ur}`);
+      const _pMins = opts.paperMinutes || modeCfg.minutes || 40;
+      setT('ppMeta', `${questions.length} MCQs • ${_pMins} min • ${isEn ? modeCfg.en : modeCfg.ur}`);
       setT('ppBackLabel', isEn ? 'Back to Papers' : 'واپس پیپرز');
       setT('ppBackBottomBtn', isEn ? 'Back' : 'واپس جائیں');
       setT('ppStartTopLabel', isEn ? 'Start Paper' : 'پیپر شروع کریں');
       setT('ppStartBottomLabel', isEn ? 'Start Paper' : 'پیپر شروع کریں');
       setT('ppHintText', isEn
-        ? 'Review all questions below, then press the green Start Paper button to begin the 20-minute timer.'
-        : 'پہلے پورا پیپر دیکھ لیں، پھر اوپر سبز بٹن دبا کر 20 منٹ کا ٹیسٹ شروع کریں۔');
+        ? `Review all questions below, then press the green Start Paper button to begin the ${_pMins}-minute timer.`
+        : `پہلے پورا پیپر دیکھ لیں، پھر اوپر سبز بٹن دبا کر ${_pMins} منٹ کا ٹیسٹ شروع کریں۔`);
 
       const listEl = document.getElementById('ppQuestionsList');
       if (listEl) {
@@ -3050,7 +3149,7 @@
       state.quiz.isPaper = isPaper;
       state.quiz.paperMode = isPaper ? (opts.paperMode || 'normal') : '';
       if (isPaper) {
-        const mins = Math.max(1, Number(opts.paperMinutes) || 20);
+        const mins = Math.max(1, Number(opts.paperMinutes) || (PAPER_MODES[opts.paperMode] && PAPER_MODES[opts.paperMode].minutes) || 40);
         state.quiz.paperTotalMs = mins * 60 * 1000;
         state.quiz.paperRemainingMs = state.quiz.paperTotalMs;
         state.quiz.paperDeadline = Date.now() + state.quiz.paperTotalMs;
@@ -4436,7 +4535,7 @@
         const badge = document.getElementById('paperActiveModeBadge');
         const activeCfg = PAPER_MODES[cur] || PAPER_MODES.normal;
         if (badge) {
-          badge.textContent = `${isEn ? activeCfg.en : activeCfg.ur} • 20 min`;
+          badge.textContent = `${isEn ? activeCfg.en : activeCfg.ur} • ${activeCfg.minutes} min`;
         }
       }
 
@@ -4491,10 +4590,12 @@
               }
               state.paperStats.generatedCount = (Number(state.paperStats.generatedCount) || 0) + 1;
               persistProgress();
+              const _retryMode = rec.mode || 'normal';
+              const _retryMins = (PAPER_MODES[_retryMode] && PAPER_MODES[_retryMode].minutes) || 40;
               openPaperPreview(shuffle(qList), rec.title + (isEn ? ' (Retry)' : ' (دہرائی)'), rec.paperKey || 'Retry', {
                 isPaper: true,
-                paperMode: rec.mode || 'normal',
-                paperMinutes: 20
+                paperMode: _retryMode,
+                paperMinutes: _retryMins
               });
             });
           });
@@ -4515,7 +4616,7 @@
                     <i data-lucide="${bp.icon}" class="w-5 h-5"></i>
                   </div>
                   <div class="flex flex-col items-end gap-1">
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold font-en bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200" dir="ltr">60 MCQs • 20 min</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold font-en bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200" dir="ltr">60 MCQs • ${activeCfg.minutes} min</span>
                     ${best !== undefined ? `<span class="text-[11px] font-bold font-en ${best >= 50 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}" dir="ltr">Best: ${best}%</span>` : ''}
                   </div>
                 </div>
@@ -4524,7 +4625,7 @@
               </div>
               <button type="button" data-gen-paper-card="${esc(bp.title)}" class="w-full py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 active:scale-[0.98]">
                 <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
-                <span>${isEn ? 'Generate Paper (20 min)' : 'پیپر جنریٹ کریں (20 منٹ)'}</span>
+                <span>${isEn ? `Generate Paper (${activeCfg.minutes} min)` : `پیپر جنریٹ کریں (${activeCfg.minutes} منٹ)`}</span>
               </button>
             </div>`;
           }).join('');
@@ -4550,7 +4651,7 @@
                     <i data-lucide="${style.icon}" class="w-5 h-5"></i>
                   </div>
                   <div class="flex flex-col items-end gap-1">
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold font-en bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" dir="ltr">60 MCQs • 20 min</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold font-en bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" dir="ltr">60 MCQs • ${activeCfg.minutes} min</span>
                     ${best !== undefined ? `<span class="text-[11px] font-bold font-en ${best >= 50 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}" dir="ltr">Best: ${best}%</span>` : ''}
                   </div>
                 </div>
@@ -4561,7 +4662,7 @@
               </div>
               <button type="button" data-gen-subj-paper="${esc(sub.name)}" class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 active:scale-[0.98]">
                 <i data-lucide="play" class="w-3.5 h-3.5 fill-current shrink-0"></i>
-                <span>${isEn ? 'Start 20-Min Paper' : '20 منٹ کا پیپر شروع کریں'}</span>
+                <span>${isEn ? `Start ${activeCfg.minutes}-Min Paper` : `${activeCfg.minutes} منٹ کا پیپر شروع کریں`}</span>
               </button>
             </div>`;
           }).join('');
