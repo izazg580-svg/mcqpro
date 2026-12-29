@@ -125,6 +125,10 @@
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       window.__deferredInstallPrompt = e;
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (!isStandalone) {
+        try { localStorage.removeItem('mcq_app_installed_v1'); } catch (err) {}
+      }
       if (typeof window.onInstallPromptReady === 'function') {
         window.onInstallPromptReady();
       }
@@ -4217,18 +4221,24 @@
       let installPopoutDismissed = false;
 
       const INSTALLED_STORAGE_KEY = 'mcq_app_installed_v1';
+      const isRunningStandalone = () =>
+        window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       const isAppMarkedInstalled = () => {
+        if (isRunningStandalone()) return true;
         try {
           if (localStorage.getItem(INSTALLED_STORAGE_KEY) === '1') return true;
         } catch (e) {}
-        return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        return false;
       };
       const markAppInstalled = () => {
         try { localStorage.setItem(INSTALLED_STORAGE_KEY, '1'); } catch (e) {}
       };
+      const clearAppInstalled = () => {
+        try { localStorage.removeItem(INSTALLED_STORAGE_KEY); } catch (e) {}
+      };
 
       const hideInstallBtn = () => { if (installBtn) { installBtn.style.display = 'none'; installBtn.classList.add('hidden'); } };
-      const showInstallBtn = () => { if (installBtn) { installBtn.classList.remove('hidden'); installBtn.style.display = 'inline-flex'; } };
+      const showInstallBtn = () => { if (installBtn && !isAppMarkedInstalled()) { installBtn.classList.remove('hidden'); installBtn.style.display = 'inline-flex'; } };
       const hideInstallPopout = () => {
         installPopout?.classList.add('hidden');
       };
@@ -4238,18 +4248,31 @@
         hideInstallPopout();
       }
 
-      // Show the glassy popout ONLY when the app is not installed and the browser supports instant 1-click install
+      // Show glassy top-right popout on login and every fresh reopen until installed or closed with ×
       window.showInstallPopoutIfEligible = () => {
         if (isAppMarkedInstalled() || installPopoutDismissed || !installPopout) return;
-        if (!window.__deferredInstallPrompt) return;
-        showInstallBtn();
+        const loginModal = document.getElementById('emailLoginModal');
+        if (loginModal && !loginModal.classList.contains('hidden')) return;
+        if (window.__deferredInstallPrompt) {
+          showInstallBtn();
+        }
         installPopout.classList.remove('hidden');
         if (window.lucide) lucide.createIcons();
       };
 
       const triggerAppInstall = async () => {
+        if (isAppMarkedInstalled()) {
+          hideInstallBtn();
+          hideInstallPopout();
+          return;
+        }
         const promptEvent = window.__deferredInstallPrompt;
-        if (!promptEvent) return;
+        if (!promptEvent) {
+          toast(state.uiLang === 'en'
+            ? 'Install prompt is getting ready — please tap Install App again in a moment.'
+            : 'انسٹال پرامپٹ تیار ہو رہا ہے — براہ کرم تھوڑی دیر بعد دوبارہ کلک کریں۔');
+          return;
+        }
         try {
           await promptEvent.prompt();
           const { outcome } = await promptEvent.userChoice;
@@ -4274,6 +4297,7 @@
       installBtn?.addEventListener('click', triggerAppInstall);
 
       window.onInstallPromptReady = () => {
+        if (!isRunningStandalone()) clearAppInstalled();
         if (isAppMarkedInstalled() || installPopoutDismissed) return;
         window.showInstallPopoutIfEligible();
       };
@@ -4288,8 +4312,8 @@
           : 'مبارک ہو! MCQ Master Pro انسٹال ہو گیا ہے۔');
       });
 
-      // If browser already captured the install prompt before DOM finished loading, show popout immediately
-      if (!isAppMarkedInstalled() && window.__deferredInstallPrompt) {
+      // On fresh reopen while already logged in, show the glassy popout immediately if not installed
+      if (!isAppMarkedInstalled() && state.userProfile) {
         window.showInstallPopoutIfEligible();
       }
     });
