@@ -387,10 +387,27 @@
     <!-- =========================================================
          VIEW 1: PRO STUDY DASHBOARD
          ========================================================= -->
-    <section id="viewHome" class="space-y-6">
+    <section id="viewHome" class="space-y-5">
+
+      <!-- TWO MAIN CENTERED TABS: MCQs | Papers -->
+      <div class="flex justify-center">
+        <div role="tablist" aria-label="Main Tabs" class="inline-flex items-center gap-1 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <button id="mainTabMcqsBtn" type="button" role="tab" aria-selected="true" class="px-5 sm:px-7 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 bg-emerald-600 text-white shadow-sm">
+            <i data-lucide="list-checks" class="w-4 h-4 shrink-0"></i>
+            <span id="mainTabMcqsLabel">ایم سی کیوز</span>
+          </button>
+          <button id="mainTabPapersBtn" type="button" role="tab" aria-selected="false" class="px-5 sm:px-7 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+            <span id="mainTabPapersLabel">پیپرز</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: MCQs (Everything existing stays inside here) -->
+      <div id="homeTabMcqs" class="space-y-6">
 
       <!-- Hero Command Center -->
-      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-900 to-teal-900 text-white p-4 sm:p-5 shadow-lg relative overflow-hidden">
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-900 to-teal-900 text-white p-4 sm:p-5 shadow-lg relative">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
           <div class="space-y-2 max-w-2xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-emerald-200 text-xs font-medium">
@@ -403,10 +420,10 @@
             </p>
           </div>
 
-          <div class="flex flex-wrap gap-2.5 shrink-0">
-            <button id="heroUploadBtn" type="button" class="px-4 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm shadow transition flex items-center gap-2">
-              <i data-lucide="file-up" class="w-4 h-4"></i>
-              <span id="heroUploadLabel">PDF / JSON اپلوڈ کریں</span>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button id="jumpToPapersTabBtn" type="button" class="px-5 sm:px-6 py-3.5 sm:py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-950/30 ring-2 ring-amber-200/60 transition flex items-center gap-2.5 active:scale-[0.98]">
+              <i data-lucide="file-text" class="w-5 h-5 shrink-0"></i>
+              <span id="jumpToPapersLabel" class="font-en tracking-tight" dir="ltr">Generate Papers</span>
             </button>
             <button id="startAllBtn" type="button" class="px-4 py-3 rounded-xl bg-white hover:bg-emerald-50 text-emerald-950 font-bold text-xs sm:text-sm shadow transition flex items-center gap-2">
               <i data-lucide="play" class="w-4 h-4 fill-current"></i>
@@ -515,6 +532,109 @@
         </div>
         <div id="subjectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
+      </div> <!-- /#homeTabMcqs -->
+
+      <!-- TAB 2: PAPERS GENERATOR DASHBOARD (No Dropdown — Full Cards + Mode Selector + Failed Papers Review) -->
+      <div id="homeTabPapers" class="hidden space-y-6">
+
+        <!-- Papers Hero Dashboard & KPI Strip -->
+        <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-violet-900 text-white p-4 sm:p-5 shadow-lg">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-amber-200 text-xs font-bold">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                <span id="papersHeroBadge">ہر پیپر کا وقت: 20 منٹ • 60 MCQs معیار</span>
+              </div>
+              <h1 id="papersHeroTitle" class="text-2xl sm:text-3xl font-bold tracking-tight">پیپر جنریٹر اسٹوڈیو</h1>
+              <p id="papersHeroDesc" class="text-xs sm:text-sm text-indigo-100/90 leading-relaxed">
+                ETEA CBT کے تمام 8 پیپرز اور تمام انفرادی مضامین کے مکمل پیپرز ایک کلک پر بنائیں۔ جہاں کسی مخصوص مضمون کے سوالات کم ہوں وہاں باقی مضامین سے برابر کر کے پورے 60 سوالات مکمل کیے جاتے ہیں۔
+              </p>
+            </div>
+            <button id="generateRandomPaperBtn" type="button" class="px-5 sm:px-6 py-3.5 sm:py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-950/30 ring-2 ring-amber-200/60 transition flex items-center justify-center gap-2.5 shrink-0 active:scale-[0.98]">
+              <i data-lucide="file-plus-2" class="w-5 h-5 shrink-0"></i>
+              <span id="papersQuickGenLabel">فوری نیا پیپر بنائیں</span>
+            </button>
+          </div>
+
+          <!-- Papers KPI Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4 pt-3.5 border-t border-white/15">
+            <div class="bg-white/10 rounded-2xl px-4 py-3">
+              <div id="pKpiGenLabel" class="text-[11px] text-indigo-200">جنریٹ کیے گئے پیپرز</div>
+              <div id="pKpiGenerated" class="text-2xl font-extrabold font-en mt-0.5">0</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl px-4 py-3">
+              <div id="pKpiFailLabel" class="text-[11px] text-indigo-200">فیل / دہرائی (&lt; 50%)</div>
+              <div class="flex items-center justify-between mt-0.5">
+                <span id="pKpiFailed" class="text-2xl font-extrabold font-en text-rose-300">0</span>
+                <button id="scrollFailedPapersBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-rose-400/25 hover:bg-rose-400/40 text-rose-100 text-[11px] font-bold transition">دہرائی</button>
+              </div>
+            </div>
+            <div class="bg-white/10 rounded-2xl px-4 py-3">
+              <div id="pKpiPassLabel" class="text-[11px] text-indigo-200">پاس شدہ پیپرز (≥ 50%)</div>
+              <div id="pKpiPassed" class="text-2xl font-extrabold font-en text-emerald-300">0</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl px-4 py-3">
+              <div id="pKpiAccLabel" class="text-[11px] text-indigo-200">مجموعی کامیابی</div>
+              <div id="pKpiAccuracy" class="text-2xl font-extrabold font-en mt-0.5">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Global Paper Difficulty Mode Selector (All strictly 20 min) -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 shadow-sm space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="paperModeBarTitle" class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+              <span>پیپر کی مشکل کا معیار منتخب کریں (تمام پیپرز: 20 منٹ)</span>
+            </div>
+            <span id="paperActiveModeBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-200">نارمل موڈ • 20 min</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 sm:gap-3" id="paperModeSelectorGrid">
+            <button type="button" data-paper-mode-btn="easy" class="rounded-xl border p-2.5 sm:p-3 text-center transition space-y-0.5">
+              <div class="text-xs sm:text-sm font-extrabold" id="pModeEasyTitle">ایزی موڈ</div>
+              <div class="text-[10.5px] sm:text-[11px] opacity-80" id="pModeEasySub">آسان سوالات • 20 min</div>
+            </button>
+            <button type="button" data-paper-mode-btn="normal" class="rounded-xl border p-2.5 sm:p-3 text-center transition space-y-0.5">
+              <div class="text-xs sm:text-sm font-extrabold" id="pModeNormalTitle">نارمل موڈ</div>
+              <div class="text-[10.5px] sm:text-[11px] opacity-80" id="pModeNormalSub">درمیانے سوالات • 20 min</div>
+            </button>
+            <button type="button" data-paper-mode-btn="difficult" class="rounded-xl border p-2.5 sm:p-3 text-center transition space-y-0.5">
+              <div class="text-xs sm:text-sm font-extrabold" id="pModeDiffTitle">ڈیفیکلٹ موڈ</div>
+              <div class="text-[10.5px] sm:text-[11px] opacity-80" id="pModeDiffSub">مشکل سوالات • 20 min</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Failed Papers Retry Section (< 50% accuracy) -->
+        <div id="failedPapersSection" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="failedPapersHeading" class="text-base sm:text-lg font-bold text-rose-700 dark:text-rose-300 flex items-center gap-2">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>دہرائی کے لیے فیل شدہ پیپرز (50% سے کم)</span>
+            </h2>
+            <button id="clearFailedPapersBtn" type="button" class="text-xs font-bold text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 transition">فہرست صاف کریں</button>
+          </div>
+          <div id="failedPapersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- Section 1: ETEA CBT Test 60 MCQs Papers Grid -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="eteaPapersHeading" class="text-lg font-bold text-slate-900 dark:text-white">ETEA CBT ٹیسٹ پیپرز (60 MCQs)</h2>
+            <span id="eteaPapersSub" class="text-xs text-slate-500 dark:text-slate-400">8 سرکاری پیپرز • ہر پیپر 20 منٹ</span>
+          </div>
+          <div id="eteaPapersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Section 2: Individual Subject Papers Grid -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="subjectPapersHeading" class="text-lg font-bold text-slate-900 dark:text-white">انفرادی مضامین کے پیپرز</h2>
+            <span id="subjectPapersSub" class="text-xs text-slate-500 dark:text-slate-400">60 MCQs • 20 منٹ</span>
+          </div>
+          <div id="subjectPapersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </div> <!-- /#homeTabPapers -->
     </section>
 
     <!-- =========================================================
@@ -671,6 +791,51 @@
         <div id="reviewContainer" class="space-y-3"></div>
         <button id="loadMoreReviewBtn" type="button" class="hidden w-full py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition">
           مزید سوالات دکھائیں
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 4: FULL GENERATED PAPER PREVIEW (Scrollable 60 MCQs)
+         ========================================================= -->
+    <section id="viewPaperPreview" class="hidden max-w-4xl mx-auto space-y-4">
+      <!-- Sticky Top Preview Header with Green Start Paper Button -->
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-950 to-teal-900 text-white p-4 sm:p-5 shadow-lg space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-emerald-200 text-[11px] font-bold">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+              <span id="ppBadgeLabel">مکمل پیپر پریویو</span>
+            </div>
+            <h2 id="ppTitle" class="text-lg sm:text-2xl font-extrabold tracking-tight leading-snug"></h2>
+            <p id="ppMeta" class="text-xs text-emerald-100/90 font-en" dir="ltr"></p>
+          </div>
+          <button id="ppBackBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition flex items-center gap-1.5 shrink-0">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            <span id="ppBackLabel">واپس پیپرز</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-white/15">
+          <button id="ppStartTopBtn" type="button" class="flex-1 sm:flex-initial px-6 sm:px-8 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-950/40 ring-2 ring-emerald-200/50 transition flex items-center justify-center gap-2 active:scale-[0.98]">
+            <i data-lucide="play" class="w-5 h-5 fill-current shrink-0"></i>
+            <span id="ppStartTopLabel">پیپر شروع کریں</span>
+          </button>
+          <span id="ppHintText" class="text-[11px] sm:text-xs text-emerald-100/85">پہلے پورا پیپر دیکھ لیں، پھر اوپر سبز بٹن دبا کر 20 منٹ کا ٹیسٹ شروع کریں۔</span>
+        </div>
+      </div>
+
+      <!-- Complete Printable/Scrollable Exam Paper Questions (No Answers Revealed) -->
+      <div id="ppQuestionsList" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-5"></div>
+
+      <!-- Bottom Convenience Start Button -->
+      <div class="flex flex-wrap items-center justify-center gap-3 py-2">
+        <button id="ppStartBottomBtn" type="button" class="px-7 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base shadow-md transition flex items-center gap-2 active:scale-[0.98]">
+          <i data-lucide="play" class="w-5 h-5 fill-current shrink-0"></i>
+          <span id="ppStartBottomLabel">پیپر شروع کریں</span>
+        </button>
+        <button id="ppBackBottomBtn" type="button" class="px-5 py-3.5 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold transition">
+          واپس جائیں
         </button>
       </div>
     </section>
@@ -916,7 +1081,7 @@
     const MASTER_JSON_CDN_FALLBACK = 'https://cdn.jsdelivr.net/gh/izazg580-svg/mcqpro@main/master-mcqs.json';
     const MASTER_CHUNK_FILES = ['mcqs-1.json', 'mcqs-2.json', 'mcqs-3.json', 'mcqs-4.json', 'mcqs-5.json'];
     const MASTER_RAW_BASE = 'https://raw.githubusercontent.com/izazg580-svg/mcqpro/main/';
-    const MASTER_JSON_VERSION = '20261228-17140';
+    const MASTER_JSON_VERSION = '20261229-computer-1000';
 
     // =========================================================================
     // 0.5. 25-MCQ FREE TRIAL & OWNER APPROVAL ACCESS CONTROL
@@ -986,6 +1151,7 @@
       'Social Studies': { icon: 'globe', grad: 'from-rose-600 to-pink-600', label: 'معاشرتی علوم' },
       'Pedagogy': { icon: 'brain', grad: 'from-purple-600 to-indigo-700', label: 'پیڈاگوجی' },
       'Pakistan Studies': { icon: 'landmark', grad: 'from-green-600 to-emerald-700', label: 'پاک اسٹڈی' },
+      'Computer': { icon: 'cpu', grad: 'from-sky-600 to-blue-700', label: 'کمپیوٹر' },
       'Computer Science': { icon: 'cpu', grad: 'from-sky-600 to-blue-700', label: 'کمپیوٹر سائنس' },
       'Physics': { icon: 'atom', grad: 'from-cyan-600 to-blue-700', label: 'فزکس' },
       'Biology': { icon: 'dna', grad: 'from-lime-600 to-emerald-700', label: 'بائیولوجی' },
@@ -1026,6 +1192,8 @@
       masterBank: DEMO_MCQS.map(x => ({ ...x, isMaster: true })),
       personalBank: [],
       pastPapersBank: [],
+      arabicBank: [],
+      computerBank: [],
       uiLang: localStorage.getItem('mcq_ui_lang') || 'ur',
       bank: DEMO_MCQS.map(x => ({ ...x, isMaster: true })),
       masterSource: 'built-in', // 'github' | 'cache' | 'built-in'
@@ -1038,6 +1206,9 @@
       completedIds: new Set(),
       wrongIds: new Set(),
       bookmarkIds: new Set(),
+      activeHomeTab: 'mcqs',
+      selectedPaperMode: 'normal',
+      paperStats: { generatedCount: 0, passedCount: 0, totalCorrect: 0, totalAnswered: 0, bestByPaper: {}, failedPapers: [] },
       stats: { totalAnswered: 0, totalCorrect: 0, bestBySubject: {} },
       prefs: { duration: 10, sessionLimit: 0, autoAdvance: true, shuffleQ: false, shuffleOpt: false, soundOn: true, dark: false },
       searchQuery: '',
@@ -1054,6 +1225,11 @@
         paused: false,
         deadline: 0,
         remainingMs: 10000,
+        isPaper: false,
+        paperMode: '',
+        paperTotalMs: 0,
+        paperRemainingMs: 0,
+        paperDeadline: 0,
         rafId: null,
         autoId: null,
         currentOptOrder: [0, 1, 2, 3],
@@ -1139,6 +1315,22 @@
       for (const pp of (state.pastPapersBank || [])) {
         const forced = { ...pp, subject: 'Past Papers', isMaster: true, isPastPaper: true };
         const key = `Past Papers|${forced.question}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          merged.push(forced);
+        }
+      }
+      for (const ar of (state.arabicBank || [])) {
+        const forced = { ...ar, subject: 'Arabic', dir: 'rtl', isMaster: true };
+        const key = `Arabic|${forced.question}|${(forced.options || []).join('||')}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          merged.push(forced);
+        }
+      }
+      for (const cp of (state.computerBank || [])) {
+        const forced = { ...cp, subject: 'Computer', dir: 'ltr', isMaster: true };
+        const key = `Computer|${forced.question}|${(forced.options || []).join('||')}`;
         if (!seen.has(key)) {
           seen.add(key);
           merged.push(forced);
@@ -1314,6 +1506,106 @@
       return false;
     }
 
+    // Dedicated standalone loader for Arabic JSON (arabic.json / Arabic.json)
+    async function fetchArabicBankFromGitHub() {
+      const candidates = [];
+      const arabicNames = ['arabic.json', 'Arabic.json'];
+      if (location.protocol === 'https:' || location.protocol === 'http:') {
+        arabicNames.forEach(fn => candidates.push('./' + fn + '?v=' + encodeURIComponent(MASTER_JSON_VERSION)));
+      }
+      if (typeof MASTER_RAW_BASE === 'string' && MASTER_RAW_BASE.startsWith('https://')) {
+        arabicNames.forEach(fn => candidates.push(MASTER_RAW_BASE + fn + '?v=' + Date.now()));
+      }
+      for (const url of candidates) {
+        try {
+          const resp = await fetch(url, { cache: 'no-store' });
+          if (!resp.ok) continue;
+          const data = await resp.json();
+          const arr = Array.isArray(data) ? data : (Array.isArray(data.questions) ? data.questions : (Array.isArray(data.mcqs) ? data.mcqs : []));
+          if (!arr || arr.length === 0) continue;
+          const normalized = [];
+          arr.forEach((raw, idx) => {
+            const item = normalizeImportedJsonItem(raw, idx);
+            if (item) {
+              normalized.push({
+                ...item,
+                id: String(item.id || '').startsWith('ar-') ? String(item.id) : `ar-${idx + 1}`,
+                subject: 'Arabic',
+                chapter: item.chapter || 'General',
+                dir: 'rtl',
+                isMaster: true
+              });
+            }
+          });
+          if (normalized.length > 0) {
+            state.arabicBank = normalized;
+            await dbPut('arabicCache', normalized);
+            return true;
+          }
+        } catch (e) {
+          // Try next candidate
+        }
+      }
+      try {
+        const cached = await dbGet('arabicCache');
+        if (Array.isArray(cached) && cached.length > 0) {
+          state.arabicBank = cached.map(x => ({ ...x, subject: 'Arabic', dir: 'rtl', isMaster: true }));
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    // Dedicated standalone loader for Computer JSON (computer.json / Computer.json)
+    async function fetchComputerBankFromGitHub() {
+      const candidates = [];
+      const compNames = ['computer.json', 'Computer.json'];
+      if (location.protocol === 'https:' || location.protocol === 'http:') {
+        compNames.forEach(fn => candidates.push('./' + fn + '?v=' + encodeURIComponent(MASTER_JSON_VERSION)));
+      }
+      if (typeof MASTER_RAW_BASE === 'string' && MASTER_RAW_BASE.startsWith('https://')) {
+        compNames.forEach(fn => candidates.push(MASTER_RAW_BASE + fn + '?v=' + Date.now()));
+      }
+      for (const url of candidates) {
+        try {
+          const resp = await fetch(url, { cache: 'no-store' });
+          if (!resp.ok) continue;
+          const data = await resp.json();
+          const arr = Array.isArray(data) ? data : (Array.isArray(data.questions) ? data.questions : (Array.isArray(data.mcqs) ? data.mcqs : []));
+          if (!arr || arr.length === 0) continue;
+          const normalized = [];
+          arr.forEach((raw, idx) => {
+            const item = normalizeImportedJsonItem(raw, idx);
+            if (item) {
+              normalized.push({
+                ...item,
+                id: String(item.id || '').startsWith('comp-') ? String(item.id) : `comp-${idx + 1}`,
+                subject: 'Computer',
+                chapter: item.chapter || 'General',
+                dir: 'ltr',
+                isMaster: true
+              });
+            }
+          });
+          if (normalized.length > 0) {
+            state.computerBank = normalized;
+            await dbPut('computerCache', normalized);
+            return true;
+          }
+        } catch (e) {
+          // Try next candidate
+        }
+      }
+      try {
+        const cached = await dbGet('computerCache');
+        if (Array.isArray(cached) && cached.length > 0) {
+          state.computerBank = cached.map(x => ({ ...x, subject: 'Computer', dir: 'ltr', isMaster: true }));
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
     let cloudSyncTimer = null;
     let lastCloudPullAt = 0;
 
@@ -1461,6 +1753,7 @@
         wrongIds: Array.from(state.wrongIds),
         bookmarkIds: Array.from(state.bookmarkIds),
         stats: state.stats,
+        paperStats: state.paperStats,
         trialUsed: state.trialUsed,
         isUnlocked: state.isUnlocked,
         activeUnlockKey: state.activeUnlockKey
@@ -1654,7 +1947,8 @@
       state.completedIds = new Set();
       state.wrongIds = new Set();
       state.bookmarkIds = new Set();
-      state.stats = { totalAnswered: 0, totalCorrect: 0, bestStreak: 0, totalTimeSec: 0, currentStreak: 0 };
+      state.stats = { totalAnswered: 0, totalCorrect: 0, bestBySubject: {} };
+      state.paperStats = { generatedCount: 0, passedCount: 0, totalCorrect: 0, totalAnswered: 0, bestByPaper: {}, failedPapers: [] };
       state.trialUsed = 0;
       state.isUnlocked = false;
       state.activeUnlockKey = '';
@@ -1847,6 +2141,16 @@
         if (Array.isArray(savedProg.wrongIds)) state.wrongIds = new Set(savedProg.wrongIds);
         if (Array.isArray(savedProg.bookmarkIds)) state.bookmarkIds = new Set(savedProg.bookmarkIds);
         if (savedProg.stats) state.stats = savedProg.stats;
+        if (savedProg.paperStats && typeof savedProg.paperStats === 'object') {
+          state.paperStats = {
+            generatedCount: Number(savedProg.paperStats.generatedCount) || 0,
+            passedCount: Number(savedProg.paperStats.passedCount) || 0,
+            totalCorrect: Number(savedProg.paperStats.totalCorrect) || 0,
+            totalAnswered: Number(savedProg.paperStats.totalAnswered) || 0,
+            bestByPaper: savedProg.paperStats.bestByPaper || {},
+            failedPapers: Array.isArray(savedProg.paperStats.failedPapers) ? savedProg.paperStats.failedPapers : []
+          };
+        }
         if (typeof savedProg.trialUsed === 'number') state.trialUsed = savedProg.trialUsed;
         if (savedProg.isUnlocked) state.isUnlocked = true;
         if (savedProg.activeUnlockKey) state.activeUnlockKey = savedProg.activeUnlockKey;
@@ -1909,17 +2213,27 @@
       if (Array.isArray(cachedPast) && cachedPast.length > 0) {
         state.pastPapersBank = cachedPast.map(x => ({ ...x, subject: 'Past Papers', isMaster: true, isPastPaper: true }));
       }
+      const cachedArabic = await dbGet('arabicCache');
+      if (Array.isArray(cachedArabic) && cachedArabic.length > 0) {
+        state.arabicBank = cachedArabic.map(x => ({ ...x, subject: 'Arabic', dir: 'rtl', isMaster: true }));
+      }
+      const cachedComputer = await dbGet('computerCache');
+      if (Array.isArray(cachedComputer) && cachedComputer.length > 0) {
+        state.computerBank = cachedComputer.map(x => ({ ...x, subject: 'Computer', dir: 'ltr', isMaster: true }));
+      }
       rebuildCombinedBank();
       applyUiLang(state.uiLang, false);
       renderDashboard();
 
       // 3. Live fetch latest Master JSON & Past Papers JSON from GitHub in parallel
       if (MASTER_JSON_URL && MASTER_JSON_URL.trim().startsWith('https://')) {
-        const [syncedMaster, syncedPast] = await Promise.all([
+        const [syncedMaster, syncedPast, syncedArabic, syncedComputer] = await Promise.all([
           fetchMasterBankFromGitHub(),
-          fetchPastPapersBankFromGitHub()
+          fetchPastPapersBankFromGitHub(),
+          fetchArabicBankFromGitHub(),
+          fetchComputerBankFromGitHub()
         ]);
-        if (syncedMaster || syncedPast) {
+        if (syncedMaster || syncedPast || syncedArabic || syncedComputer) {
           rebuildCombinedBank();
           renderDashboard();
         }
@@ -1974,6 +2288,30 @@
       setTxt('logoutAccountBtnLabel', 'لاگ آؤٹ / جی میل تبدیل کریں', 'Log Out / Switch Gmail');
       setTxt('closeProfileModalBtn', 'بند کریں', 'Close');
 
+      setTxt('mainTabMcqsLabel', 'ایم سی کیوز', 'MCQs');
+      setTxt('mainTabPapersLabel', 'پیپرز', 'Papers');
+      setTxt('papersHeroBadge', 'ہر پیپر کا وقت: 20 منٹ • 60 MCQs معیار', 'Every Paper: 20 min • 60 MCQs Standard');
+      setTxt('papersHeroTitle', 'پیپر جنریٹر اسٹوڈیو', 'Exam Paper Generator Studio');
+      setTxt('papersHeroDesc', 'ETEA CBT کے تمام 8 پیپرز اور تمام انفرادی مضامین کے مکمل پیپرز ایک کلک پر بنائیں۔ جہاں کسی مخصوص مضمون کے سوالات کم ہوں وہاں باقی مضامین سے برابر کر کے پورے 60 سوالات مکمل کیے جاتے ہیں۔', 'Generate any of the 8 ETEA CBT papers or individual subject papers in one tap. Missing subject slots are automatically filled to a full 60 MCQs.');
+      setTxt('papersQuickGenLabel', 'فوری نیا پیپر بنائیں', 'Generate Random Paper');
+      setTxt('pKpiGenLabel', 'جنریٹ کیے گئے پیپرز', 'Generated Papers');
+      setTxt('pKpiFailLabel', 'فیل / دہرائی (< 50%)', 'Failed / Retry (< 50%)');
+      setTxt('pKpiPassLabel', 'پاس شدہ پیپرز (≥ 50%)', 'Passed Papers (≥ 50%)');
+      setTxt('pKpiAccLabel', 'مجموعی کامیابی', 'Overall Accuracy');
+      setTxt('pModeEasyTitle', 'ایزی موڈ', 'Easy Mode');
+      setTxt('pModeEasySub', 'آسان سوالات • 20 min', 'Easier MCQs • 20 min');
+      setTxt('pModeNormalTitle', 'نارمل موڈ', 'Normal Mode');
+      setTxt('pModeNormalSub', 'درمیانے سوالات • 20 min', 'Medium MCQs • 20 min');
+      setTxt('pModeDiffTitle', 'ڈیفیکلٹ موڈ', 'Difficult Mode');
+      setTxt('pModeDiffSub', 'مشکل سوالات • 20 min', 'Hardest MCQs • 20 min');
+      setTxt('eteaPapersHeading', 'ETEA CBT ٹیسٹ پیپرز (60 MCQs)', 'ETEA CBT Test Papers (60 MCQs)');
+      setTxt('eteaPapersSub', '8 سرکاری پیپرز • ہر پیپر 20 منٹ', '8 Official Papers • 20 min each');
+      setTxt('subjectPapersHeading', 'انفرادی مضامین کے پیپرز', 'Individual Subject Papers');
+      setTxt('subjectPapersSub', '60 MCQs • 20 منٹ', '60 MCQs • 20 min');
+      setTxt('failedPapersHeading', 'دہرائی کے لیے فیل شدہ پیپرز (50% سے کم)', 'Failed Papers to Retry (< 50%)');
+      setTxt('clearFailedPapersBtn', 'فہرست صاف کریں', 'Clear List');
+      setTxt('scrollFailedPapersBtn', 'دہرائی', 'Retry');
+      if (typeof renderPapersDashboard === 'function') renderPapersDashboard();
       setTxt('heroTitleText', 'پروفیشنل MCQs امتحانی تیاری اسٹوڈیو', 'Professional MCQs Exam Prep Studio');
       setTxt(
         'heroDescText',
@@ -2113,6 +2451,8 @@
       document.getElementById('viewHome').classList.toggle('hidden', view !== 'home');
       document.getElementById('viewQuiz').classList.toggle('hidden', view !== 'quiz');
       document.getElementById('viewSummary').classList.toggle('hidden', view !== 'summary');
+      const ppView = document.getElementById('viewPaperPreview');
+      if (ppView) ppView.classList.toggle('hidden', view !== 'paperPreview');
       if (view === 'home') {
         state.quiz.status = 'HOME';
         renderDashboard();
@@ -2301,6 +2641,7 @@
         });
       });
 
+      if (typeof renderPapersDashboard === 'function' && state.activeHomeTab === 'papers') renderPapersDashboard();
       if (window.lucide) lucide.createIcons();
     }
 
@@ -2321,7 +2662,369 @@
       return a;
     }
 
-    function startQuiz(pool, title, subjectKey) {
+    // Configurable exam paper modes — ALL strictly 20 minutes & 60 MCQs target
+    const PAPER_MODES = {
+      easy: {
+        key: 'easy',
+        ur: 'ایزی موڈ',
+        en: 'Easy Mode',
+        descUr: 'آسان سوالات',
+        descEn: 'Easier MCQs',
+        minutes: 20,
+        questionCount: 60,
+        badgeCls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300',
+        activeCls: 'border-emerald-500 bg-emerald-500 text-white shadow-sm',
+        idleCls: 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:border-emerald-400',
+        icon: 'smile'
+      },
+      normal: {
+        key: 'normal',
+        ur: 'نارمل موڈ',
+        en: 'Normal Mode',
+        descUr: 'درمیانے سوالات',
+        descEn: 'Medium MCQs',
+        minutes: 20,
+        questionCount: 60,
+        badgeCls: 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300',
+        activeCls: 'border-amber-500 bg-amber-500 text-slate-950 shadow-sm',
+        idleCls: 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:border-amber-400',
+        icon: 'gauge'
+      },
+      difficult: {
+        key: 'difficult',
+        ur: 'ڈیفیکلٹ موڈ',
+        en: 'Difficult Mode',
+        descUr: 'مشکل سوالات',
+        descEn: 'Hardest MCQs',
+        minutes: 20,
+        questionCount: 60,
+        badgeCls: 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300',
+        activeCls: 'border-rose-500 bg-rose-600 text-white shadow-sm',
+        idleCls: 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:border-rose-400',
+        icon: 'flame'
+      }
+    };
+
+    // Official ETEA CBT TEST 60 MCQs Blueprints (subject-wise question counts)
+    const ETEA_BLUEPRINTS = [
+      {
+        id: 'etea-dm',
+        title: 'DM (BPS-15)',
+        total: 60,
+        icon: 'palette',
+        grad: 'from-fuchsia-600 to-pink-600',
+        sections: [
+          { label: 'Fine Arts / Drawing', count: 12, sources: ['Fine Arts / Drawing', 'Fine Arts', 'Drawing'] },
+          { label: 'English', count: 12, sources: ['English'] },
+          { label: 'Mathematics', count: 12, sources: ['Mathematics'] },
+          { label: 'General Science', count: 12, sources: ['General Science', 'General Science (Class 3)', 'General Science (Class 4)', 'General Science (Class 5)', 'General Science (Class 6)', 'General Science (Class 7)', 'General Science (Class 8)'] },
+          { label: 'GK (P.S + Isl)', count: 6, sources: ['General Knowledge', 'Pakistan Studies', 'Islamiyat'], balanced: true },
+          { label: 'Pedagogy', count: 6, sources: ['Pedagogy'] }
+        ]
+      },
+      {
+        id: 'etea-pet',
+        title: 'PET (BPS-15)',
+        total: 60,
+        icon: 'activity',
+        grad: 'from-orange-500 to-amber-600',
+        sections: [
+          { label: 'Physical Education', count: 12, sources: ['Physical Education', 'Sports', 'Health & Physical Education'] },
+          { label: 'English', count: 12, sources: ['English'] },
+          { label: 'Mathematics', count: 12, sources: ['Mathematics'] },
+          { label: 'General Science', count: 12, sources: ['General Science', 'General Science (Class 3)', 'General Science (Class 4)', 'General Science (Class 5)', 'General Science (Class 6)', 'General Science (Class 7)', 'General Science (Class 8)'] },
+          { label: 'GK (P.S + Isl)', count: 6, sources: ['General Knowledge', 'Pakistan Studies', 'Islamiyat'], balanced: true },
+          { label: 'Pedagogy', count: 6, sources: ['Pedagogy'] }
+        ]
+      },
+      {
+        id: 'etea-at',
+        title: 'AT (BPS-15)',
+        total: 60,
+        icon: 'scroll-text',
+        grad: 'from-emerald-600 to-teal-700',
+        sections: [
+          { label: 'Arabic', count: 18, sources: ['Arabic'] },
+          { label: 'English', count: 12, sources: ['English'] },
+          { label: 'Urdu', count: 6, sources: ['Urdu', 'اردو'] },
+          { label: 'Social Studies', count: 6, sources: ['Social Studies'] },
+          { label: 'Pedagogy', count: 6, sources: ['Pedagogy'] },
+          { label: 'Mathematics', count: 6, sources: ['Mathematics'] },
+          { label: 'GK (P.S + Isl)', count: 6, sources: ['General Knowledge', 'Pakistan Studies', 'Islamiyat'], balanced: true }
+        ]
+      },
+      {
+        id: 'etea-ct',
+        title: 'CT (BPS-15)',
+        total: 60,
+        icon: 'book-open-check',
+        grad: 'from-blue-600 to-indigo-700',
+        sections: [
+          { label: 'English', count: 15, sources: ['English'] },
+          { label: 'Mathematics', count: 15, sources: ['Mathematics'] },
+          { label: 'General Science', count: 12, sources: ['General Science', 'General Science (Class 3)', 'General Science (Class 4)', 'General Science (Class 5)', 'General Science (Class 6)', 'General Science (Class 7)', 'General Science (Class 8)'] },
+          { label: 'Social Studies', count: 6, sources: ['Social Studies'] },
+          { label: 'Pedagogy', count: 6, sources: ['Pedagogy'] },
+          { label: 'GK (P.S + Isl)', count: 6, sources: ['General Knowledge', 'Pakistan Studies', 'Islamiyat'], balanced: true }
+        ]
+      },
+      {
+        id: 'etea-tt',
+        title: 'TT (BPS-15)',
+        total: 60,
+        icon: 'moon-star',
+        grad: 'from-teal-600 to-cyan-700',
+        sections: [
+          { label: 'Islamiyat', count: 18, sources: ['Islamiyat', 'Islamiat'] },
+          { label: 'English', count: 12, sources: ['English'] },
+          { label: 'Urdu', count: 6, sources: ['Urdu', 'اردو'] },
+          { label: 'Social Studies', count: 6, sources: ['Social Studies'] },
+          { label: 'Pedagogy', count: 6, sources: ['Pedagogy'] },
+          { label: 'Mathematics', count: 6, sources: ['Mathematics'] },
+          { label: 'GK (P.S + Isl)', count: 6, sources: ['General Knowledge', 'Pakistan Studies', 'Islamiyat'], balanced: true }
+        ]
+      },
+      {
+        id: 'etea-ct-it',
+        title: 'C.T (IT) (BPS-12)',
+        total: 60,
+        icon: 'cpu',
+        grad: 'from-sky-600 to-blue-700',
+        sections: [
+          { label: 'I.T / C.S', count: 15, sources: ['I.T / C.S', 'Computer Science', 'IT', 'Computer'] },
+          { label: 'English', count: 15, sources: ['English'] },
+          { label: 'Social Studies', count: 6, sources: ['Social Studies'] },
+          { label: 'Pedagogy', count: 6, sources: ['Pedagogy'] },
+          { label: 'Mathematics', count: 12, sources: ['Mathematics'] },
+          { label: 'GK (P.S + Isl)', count: 6, sources: ['General Knowledge', 'Pakistan Studies', 'Islamiyat'], balanced: true }
+        ]
+      },
+      {
+        id: 'etea-qari',
+        title: 'Qari / Qariya (BPS-12)',
+        total: 60,
+        icon: 'book-marked',
+        grad: 'from-green-600 to-emerald-700',
+        sections: [
+          { label: 'Tajweed / Hifz, Islamiyat', count: 18, sources: ['Tajweed / Hifz, Islamiyat', 'Tajweed', 'Hifz', 'Islamiyat', 'Islamiat'] },
+          { label: 'English', count: 12, sources: ['English'] },
+          { label: 'Urdu', count: 6, sources: ['Urdu', 'اردو'] },
+          { label: 'Mathematics', count: 6, sources: ['Mathematics'] },
+          { label: 'Social Studies', count: 6, sources: ['Social Studies'] },
+          { label: 'Pedagogy', count: 6, sources: ['Pedagogy'] },
+          { label: 'GK (P.S + Isl)', count: 6, sources: ['General Knowledge', 'Pakistan Studies', 'Islamiyat'], balanced: true }
+        ]
+      },
+      {
+        id: 'etea-pst',
+        title: 'PST (BPS-12)',
+        total: 60,
+        icon: 'graduation-cap',
+        grad: 'from-indigo-600 to-violet-700',
+        sections: [
+          { label: 'English', count: 15, sources: ['English'] },
+          { label: 'Mathematics', count: 15, sources: ['Mathematics'] },
+          { label: 'General Science', count: 12, sources: ['General Science', 'General Science (Class 3)', 'General Science (Class 4)', 'General Science (Class 5)', 'General Science (Class 6)', 'General Science (Class 7)', 'General Science (Class 8)'] },
+          { label: 'Social Studies', count: 6, sources: ['Social Studies'] },
+          { label: 'Pedagogy', count: 6, sources: ['Pedagogy'] },
+          { label: 'GK (P.S + Isl)', count: 6, sources: ['General Knowledge', 'Pakistan Studies', 'Islamiyat'], balanced: true }
+        ]
+      }
+    ];
+
+    const PAPER_BLUEPRINTS = {};
+    ETEA_BLUEPRINTS.forEach(bp => { PAPER_BLUEPRINTS[bp.title] = bp; });
+
+    function estimateDifficultyScore(item) {
+      const qLen = String(item.question || '').length;
+      const optLen = Array.isArray(item.options) ? item.options.reduce((s, o) => s + String(o || '').length, 0) : 0;
+      let score = qLen * 1.2 + optLen * 0.45;
+      if (state.wrongIds && state.wrongIds.has(String(item.id))) score += 45;
+      if (/\b(except|not|neither|both|following|calculate|according|because|why|compare|difference)\b/i.test(item.question || '')) score += 28;
+      if (/علاوہ|نہیں|دونوں|مندرجہ ذیل|کیوں|فرق|نتیجہ/.test(item.question || '')) score += 22;
+      return score;
+    }
+
+    function pickQuestionsForMode(pool, count, modeKey, excludeIds = null) {
+      const filtered = excludeIds ? pool.filter(x => !excludeIds.has(String(x.id))) : pool;
+      if (!filtered || filtered.length === 0 || count <= 0) return [];
+      const target = Math.min(filtered.length, count);
+      if (filtered.length <= target) return shuffle(filtered);
+      // Sort strictly by estimated difficulty (no big noise so Easy < Normal < Difficult!)
+      const scored = filtered.map(item => ({ item, score: estimateDifficultyScore(item) }));
+      scored.sort((a, b) => a.score - b.score);
+      const n = scored.length;
+      let band;
+      if (modeKey === 'easy') {
+        const end = Math.max(target, Math.floor(n * 0.40));
+        band = scored.slice(0, end);
+      } else if (modeKey === 'difficult') {
+        const start = Math.min(n - target, Math.floor(n * 0.60));
+        band = scored.slice(Math.max(0, start));
+      } else {
+        // Normal: middle 40% percentile (genuinely harder than Easy, easier than Difficult)
+        let start = Math.floor(n * 0.30);
+        let end = Math.ceil(n * 0.70);
+        if (end - start < target) {
+          start = Math.max(0, Math.floor((n - target) / 2));
+          end = Math.min(n, start + target);
+        }
+        band = scored.slice(start, end);
+      }
+      return shuffle(band.map(x => x.item)).slice(0, target);
+    }
+
+    function getPoolForSources(sources) {
+      const set = new Set((sources || []).map(s => String(s).trim().toLowerCase()));
+      return state.bank.filter(x => {
+        if (x.isPastPaper) return false; // keep Past Papers strictly isolated
+        return set.has(String(x.subject || 'General').trim().toLowerCase());
+      });
+    }
+
+    function generateSubjectPaper(subjectName, modeKey = '') {
+      const chosenMode = modeKey || state.selectedPaperMode || 'normal';
+      const cfg = PAPER_MODES[chosenMode] || PAPER_MODES.normal;
+      const isEn = state.uiLang === 'en';
+      const bp = PAPER_BLUEPRINTS[subjectName];
+      const targetTotal = bp ? bp.total : cfg.questionCount;
+      let assembled = [];
+      const usedIds = new Set();
+      let filledCount = 0;
+
+      if (bp && Array.isArray(bp.sections)) {
+        for (const sec of bp.sections) {
+          let picked = [];
+          if (sec.balanced && sec.sources.length > 1) {
+            const perSrc = Math.floor(sec.count / sec.sources.length);
+            let rem = sec.count - (perSrc * sec.sources.length);
+            for (const srcName of sec.sources) {
+              const need = perSrc + (rem > 0 ? 1 : 0);
+              if (rem > 0) rem--;
+              const p = getPoolForSources([srcName]);
+              const got = pickQuestionsForMode(p, need, cfg.key, usedIds);
+              got.forEach(item => { usedIds.add(String(item.id)); picked.push(item); });
+            }
+            if (picked.length < sec.count) {
+              const combined = getPoolForSources(sec.sources);
+              const extra = pickQuestionsForMode(combined, sec.count - picked.length, cfg.key, usedIds);
+              extra.forEach(item => { usedIds.add(String(item.id)); picked.push(item); });
+            }
+          } else {
+            const pool = getPoolForSources(sec.sources);
+            picked = pickQuestionsForMode(pool, sec.count, cfg.key, usedIds);
+            picked.forEach(item => usedIds.add(String(item.id)));
+          }
+          assembled.push(...picked);
+        }
+      } else {
+        const subPool = state.bank.filter(x => (x.subject || 'General') === subjectName);
+        if (subPool.length === 0) {
+          toast(isEn ? `No MCQs available in ${subjectName}.` : `${subjectName} میں ابھی کوئی سوال موجود نہیں۔`);
+          return;
+        }
+        assembled = pickQuestionsForMode(subPool, targetTotal, cfg.key, usedIds);
+        assembled.forEach(item => usedIds.add(String(item.id)));
+      }
+
+      // Auto-fill any shortfall from other available subjects (keeping Past Papers isolated!) to reach full 60 MCQs
+      if (assembled.length < targetTotal) {
+        const need = targetTotal - assembled.length;
+        const fallbackPool = state.bank.filter(x => !x.isPastPaper && !usedIds.has(String(x.id)));
+        const extra = pickQuestionsForMode(fallbackPool, need, cfg.key, usedIds);
+        extra.forEach(item => { usedIds.add(String(item.id)); assembled.push(item); });
+        filledCount = extra.length;
+      }
+
+      if (assembled.length === 0) {
+        toast(isEn ? 'Could not generate paper — no matching questions.' : 'پیپر تیار نہیں ہو سکا — سوالات دستیاب نہیں ہیں۔');
+        return;
+      }
+
+      if (!state.isUnlocked && state.trialUsed >= FREE_TRIAL_LIMIT) {
+        openPaywallModal(true);
+        return;
+      }
+
+      // Track generated paper count immediately
+      if (!state.paperStats) state.paperStats = { generatedCount: 0, passedCount: 0, totalCorrect: 0, totalAnswered: 0, bestByPaper: {}, failedPapers: [] };
+      state.paperStats.generatedCount = (Number(state.paperStats.generatedCount) || 0) + 1;
+      persistProgress();
+      renderPapersDashboard();
+
+      if (filledCount > 0) {
+        toast(isEn
+          ? `${assembled.length}-MCQ paper ready (${filledCount} filled from other subjects).`
+          : `${assembled.length} سوالات کا پیپر تیار (${filledCount} سوالات دیگر مضامین سے پورے کیے گئے)۔`);
+      }
+
+      const modeLabel = isEn ? cfg.en : cfg.ur;
+      const paperTitle = `${subjectName} • ${modeLabel} (20 min)`;
+      openPaperPreview(assembled, paperTitle, subjectName, {
+        isPaper: true,
+        paperMode: cfg.key,
+        paperMinutes: 20,
+        paperKey: subjectName
+      });
+    }
+
+    let pendingGeneratedPaper = null;
+
+    function openPaperPreview(questions, title, subjectKey, opts = {}) {
+      pendingGeneratedPaper = { questions, title, subjectKey, opts };
+      const isEn = state.uiLang === 'en';
+      const letters = ['A', 'B', 'C', 'D'];
+      const modeCfg = PAPER_MODES[(opts && opts.paperMode) || 'normal'] || PAPER_MODES.normal;
+
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setT('ppBadgeLabel', isEn ? 'Full Paper Preview' : 'مکمل پیپر پریویو');
+      setT('ppTitle', title);
+      setT('ppMeta', `${questions.length} MCQs • ${opts.paperMinutes || 20} min • ${isEn ? modeCfg.en : modeCfg.ur}`);
+      setT('ppBackLabel', isEn ? 'Back to Papers' : 'واپس پیپرز');
+      setT('ppBackBottomBtn', isEn ? 'Back' : 'واپس جائیں');
+      setT('ppStartTopLabel', isEn ? 'Start Paper' : 'پیپر شروع کریں');
+      setT('ppStartBottomLabel', isEn ? 'Start Paper' : 'پیپر شروع کریں');
+      setT('ppHintText', isEn
+        ? 'Review all questions below, then press the green Start Paper button to begin the 20-minute timer.'
+        : 'پہلے پورا پیپر دیکھ لیں، پھر اوپر سبز بٹن دبا کر 20 منٹ کا ٹیسٹ شروع کریں۔');
+
+      const listEl = document.getElementById('ppQuestionsList');
+      if (listEl) {
+        listEl.innerHTML = questions.map((q, idx) => {
+          const isUrdu = q.dir === 'rtl' || /[\u0600-\u06FF]/.test(q.question || '');
+          const isArabicOnly = (q.subject === 'Arabic' || q.subject === 'Islamiyat') && isUrdu && !/[ٹڈڑںے]/.test(q.question || '');
+          const qFont = isUrdu ? (isArabicOnly ? 'font-arabic-q text-lg sm:text-xl' : 'font-urdu-q text-base sm:text-lg') : 'font-en-q text-sm sm:text-base';
+          const optFont = isUrdu ? (isArabicOnly ? 'font-arabic-q text-base' : 'font-urdu-q text-sm sm:text-base') : 'font-en-q text-xs sm:text-sm';
+          const optsHtml = (q.options || []).map((opt, oi) =>
+            `<div class="flex items-start gap-2 rounded-xl border border-slate-200/80 dark:border-slate-700/70 bg-slate-50/70 dark:bg-slate-800/50 px-3 py-2 ${isUrdu ? 'text-right' : 'text-left'}">
+              <span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-extrabold font-en flex items-center justify-center shrink-0 mt-0.5">${letters[oi] || ''}</span>
+              <span class="${optFont} text-slate-800 dark:text-slate-200 leading-relaxed">${esc(opt)}</span>
+            </div>`
+          ).join('');
+
+          return `<article class="pb-4 border-b border-slate-200/80 dark:border-slate-800 last:border-b-0 last:pb-0 space-y-2.5" dir="${isUrdu ? 'rtl' : 'ltr'}">
+            <div class="flex items-center justify-between gap-2" dir="ltr">
+              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 text-xs font-extrabold font-en">Q#${idx + 1}</span>
+              <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 truncate">${esc(q.subject || 'General')}</span>
+            </div>
+            <div class="${qFont} font-bold text-slate-900 dark:text-white leading-relaxed ${isUrdu ? 'text-right' : 'text-left'}">${esc(q.question)}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>
+          </article>`;
+        }).join('');
+      }
+
+      showView('paperPreview');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function launchPendingPaper() {
+      if (!pendingGeneratedPaper) return;
+      const p = pendingGeneratedPaper;
+      pendingGeneratedPaper = null;
+      startQuiz(p.questions, p.title, p.subjectKey, p.opts);
+    }
+
+    function startQuiz(pool, title, subjectKey, opts = {}) {
       if (!state.isUnlocked && state.trialUsed >= FREE_TRIAL_LIMIT) {
         openPaywallModal(true);
         return;
@@ -2331,8 +3034,9 @@
         return;
       }
       stopTimers();
-      let list = state.prefs.shuffleQ ? shuffle(pool) : [...pool];
-      if (state.prefs.sessionLimit > 0 && list.length > state.prefs.sessionLimit) {
+      const isPaper = !!(opts && opts.isPaper);
+      let list = isPaper ? [...pool] : (state.prefs.shuffleQ ? shuffle(pool) : [...pool]);
+      if (!isPaper && state.prefs.sessionLimit > 0 && list.length > state.prefs.sessionLimit) {
         list = list.slice(0, state.prefs.sessionLimit);
       }
 
@@ -2343,6 +3047,18 @@
       state.quiz.score = 0;
       state.quiz.records = [];
       state.quiz.paused = false;
+      state.quiz.isPaper = isPaper;
+      state.quiz.paperMode = isPaper ? (opts.paperMode || 'normal') : '';
+      if (isPaper) {
+        const mins = Math.max(1, Number(opts.paperMinutes) || 20);
+        state.quiz.paperTotalMs = mins * 60 * 1000;
+        state.quiz.paperRemainingMs = state.quiz.paperTotalMs;
+        state.quiz.paperDeadline = Date.now() + state.quiz.paperTotalMs;
+      } else {
+        state.quiz.paperTotalMs = 0;
+        state.quiz.paperRemainingMs = 0;
+        state.quiz.paperDeadline = 0;
+      }
 
       showView('quiz');
       loadQuestion();
@@ -2353,26 +3069,35 @@
       const q = state.quiz.questions[state.quiz.index];
       state.quiz.status = 'ACTIVE';
       state.quiz.paused = false;
-      const durationMs = state.prefs.duration * 1000;
-      state.quiz.remainingMs = durationMs;
-      state.quiz.deadline = Date.now() + durationMs;
+      const usePaperTimer = !!state.quiz.isPaper;
+      const durationMs = usePaperTimer ? state.quiz.paperTotalMs : (state.prefs.duration * 1000);
+      if (usePaperTimer) {
+        state.quiz.paperDeadline = Date.now() + state.quiz.paperRemainingMs;
+        state.quiz.remainingMs = state.quiz.paperRemainingMs;
+      } else {
+        state.quiz.remainingMs = durationMs;
+        state.quiz.deadline = Date.now() + durationMs;
+      }
 
       // Header
-      document.getElementById('quizSubjectTitle').textContent = q.subject || 'General';
-      document.getElementById('quizChapterTitle').textContent = q.chapter || '';
+      document.getElementById('quizSubjectTitle').textContent = usePaperTimer ? state.quiz.title : (q.subject || 'General');
+      document.getElementById('quizChapterTitle').textContent = usePaperTimer
+        ? `${q.subject || 'General'}${q.chapter ? ' • ' + q.chapter : ''}`
+        : (q.chapter || '');
       document.getElementById('quizCounterBadge').textContent = `${state.quiz.index + 1} / ${state.quiz.questions.length}`;
       document.getElementById('quizScoreBadge').textContent = state.quiz.score;
-      document.getElementById('pauseLabel').textContent = 'وقفہ';
+      document.getElementById('pauseLabel').textContent = state.uiLang === 'en' ? 'Pause' : 'وقفہ';
       document.getElementById('pauseIcon').setAttribute('data-lucide', 'pause');
-      document.getElementById('pauseBtn').classList.toggle('hidden', state.prefs.duration === 0);
-      document.getElementById('timerCard').classList.toggle('hidden', state.prefs.duration === 0);
+      const hasTimer = usePaperTimer || state.prefs.duration > 0;
+      document.getElementById('pauseBtn').classList.toggle('hidden', !hasTimer);
+      document.getElementById('timerCard').classList.toggle('hidden', !hasTimer);
 
       // Bookmark state
       updateBookmarkVisual(String(q.id));
 
       // Typography & Direction
       const isUrdu = q.dir === 'rtl' || /[\u0600-\u06FF]/.test(q.question);
-      const isArabicOnly = q.subject === 'Islamiyat' && isUrdu && !/[ٹڈڑںے]/.test(q.question);
+      const isArabicOnly = (q.subject === 'Arabic' || q.subject === 'Islamiyat') && isUrdu && !/[ٹڈڑںے]/.test(q.question);
       const card = document.getElementById('questionCard');
       card.setAttribute('dir', isUrdu ? 'rtl' : 'ltr');
 
@@ -2384,7 +3109,9 @@
         : 'font-en-q text-lg sm:text-xl font-bold text-slate-900 dark:text-white text-left';
 
       // Build option order (optionally shuffled)
-      state.quiz.currentOptOrder = state.prefs.shuffleOpt ? shuffle([0, 1, 2, 3]) : [0, 1, 2, 3];
+      const _optCount = Array.isArray(q.options) ? q.options.length : 4;
+      const _baseOrder = Array.from({ length: _optCount }, (_, i) => i);
+      state.quiz.currentOptOrder = state.prefs.shuffleOpt ? shuffle(_baseOrder) : _baseOrder;
       const letters = ['A', 'B', 'C', 'D'];
       const optList = document.getElementById('optionsList');
       optList.innerHTML = '';
@@ -2411,14 +3138,53 @@
 
       if (window.lucide) lucide.createIcons();
 
-      if (state.prefs.duration > 0) {
+      if (state.quiz.isPaper || state.prefs.duration > 0) {
         renderTimerUI();
         state.quiz.rafId = requestAnimationFrame(tickTimer);
       }
     }
 
+    function handlePaperTimeout() {
+      stopTimers();
+      state.quiz.paperRemainingMs = 0;
+      state.quiz.remainingMs = 0;
+      renderTimerUI();
+      for (let i = state.quiz.index; i < state.quiz.questions.length; i++) {
+        const q = state.quiz.questions[i];
+        if (!q) continue;
+        state.completedIds.add(String(q.id));
+        if (!state.isUnlocked) state.trialUsed += 1;
+        state.wrongIds.add(String(q.id));
+        state.stats.totalAnswered += 1;
+        state.quiz.records.push({
+          q,
+          selectedOrigIdx: null,
+          status: 'timeout',
+          timeTakenMs: 0
+        });
+      }
+      persistProgress();
+      updateTrialStatusUI();
+      playBeep('timeout');
+      toast(state.uiLang === 'en' ? 'Paper time is up! Showing your result.' : 'پیپر کا وقت ختم ہوگیا! نتیجہ دکھایا جا رہا ہے۔');
+      finishSession();
+    }
+
     function tickTimer() {
       if (state.quiz.status !== 'ACTIVE') return;
+      if (state.quiz.isPaper) {
+        if (!state.quiz.paused) {
+          state.quiz.paperRemainingMs = Math.max(0, state.quiz.paperDeadline - Date.now());
+          state.quiz.remainingMs = state.quiz.paperRemainingMs;
+        }
+        renderTimerUI();
+        if (state.quiz.paperRemainingMs <= 0) {
+          handlePaperTimeout();
+          return;
+        }
+        state.quiz.rafId = requestAnimationFrame(tickTimer);
+        return;
+      }
       if (!state.quiz.paused) {
         state.quiz.remainingMs = Math.max(0, state.quiz.deadline - Date.now());
       }
@@ -2432,23 +3198,33 @@
     }
 
     function renderTimerUI() {
-      const totalMs = Math.max(1, state.prefs.duration * 1000);
-      const ratio = Math.max(0, Math.min(1, state.quiz.remainingMs / totalMs));
-      const secs = Math.ceil(state.quiz.remainingMs / 1000);
+      const isPaper = !!state.quiz.isPaper;
+      const totalMs = Math.max(1, isPaper ? state.quiz.paperTotalMs : (state.prefs.duration * 1000));
+      const curMs = isPaper ? state.quiz.paperRemainingMs : state.quiz.remainingMs;
+      const ratio = Math.max(0, Math.min(1, curMs / totalMs));
+      const secs = Math.ceil(curMs / 1000);
 
       const badge = document.getElementById('timerNumberBadge');
       const bar = document.getElementById('timerBarFill');
-      badge.textContent = secs + 's';
+      if (isPaper) {
+        const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+        const ss = String(secs % 60).padStart(2, '0');
+        badge.textContent = `${mm}:${ss}`;
+      } else {
+        badge.textContent = secs + 's';
+      }
       bar.style.transform = `scaleX(${ratio})`;
 
-      badge.className = 'inline-flex items-center justify-center min-w-[3.5rem] px-3 py-1 rounded-xl font-extrabold text-lg sm:text-xl font-en border transition-colors';
+      badge.className = 'inline-flex items-center justify-center min-w-[4rem] px-3 py-1 rounded-xl font-extrabold text-lg sm:text-xl font-en border transition-colors';
       bar.className = 'timer-bar-gpu w-full h-full rounded-full';
 
-      if (secs <= 3) {
+      const isUrgent = isPaper ? (secs <= 120) : (secs <= 3);
+      const isWarn = isPaper ? (secs <= 300) : (secs <= 5);
+      if (isUrgent) {
         badge.classList.add('bg-rose-50', 'text-rose-700', 'border-rose-300', 'dark:bg-rose-950/70', 'dark:text-rose-300', 'dark:border-rose-800');
         if (state.quiz.status === 'ACTIVE' && !state.quiz.paused && secs > 0) badge.classList.add('timer-urgent');
         bar.classList.add('bg-rose-500');
-      } else if (secs <= 5) {
+      } else if (isWarn) {
         badge.classList.add('bg-amber-50', 'text-amber-700', 'border-amber-300', 'dark:bg-amber-950/70', 'dark:text-amber-300', 'dark:border-amber-800');
         bar.classList.add('bg-amber-500');
       } else {
@@ -2460,15 +3236,21 @@
     function handleSelect(displayIdx) {
       // Guard against race conditions at t = 0
       if (state.quiz.status !== 'ACTIVE') return;
-      if (state.prefs.duration > 0 && state.quiz.remainingMs <= 0) return;
+      if (displayIdx < 0 || displayIdx >= state.quiz.currentOptOrder.length) return;
+      if (!state.quiz.isPaper && state.prefs.duration > 0 && state.quiz.remainingMs <= 0) return;
+      if (state.quiz.isPaper && state.quiz.paperRemainingMs <= 0) return;
 
       state.quiz.status = 'ANSWERED';
       stopTimers();
+      if (state.quiz.isPaper) {
+        state.quiz.paperRemainingMs = Math.max(0, state.quiz.paperDeadline - Date.now());
+        state.quiz.remainingMs = state.quiz.paperRemainingMs;
+      }
 
       const q = state.quiz.questions[state.quiz.index];
       const chosenOrigIdx = state.quiz.currentOptOrder[displayIdx];
       const isCorrect = chosenOrigIdx === q.correctIndex;
-      const timeTakenMs = state.prefs.duration > 0
+      const timeTakenMs = (!state.quiz.isPaper && state.prefs.duration > 0)
         ? Math.max(100, (state.prefs.duration * 1000) - state.quiz.remainingMs)
         : 0;
 
@@ -2609,15 +3391,29 @@
     }
 
     function togglePause() {
-      if (state.quiz.status !== 'ACTIVE' || state.prefs.duration === 0) return;
-      if (!state.quiz.paused) {
-        state.quiz.paused = true;
-        state.quiz.remainingMs = Math.max(0, state.quiz.deadline - Date.now());
+      if (state.quiz.status !== 'ACTIVE' || (!state.quiz.isPaper && state.prefs.duration === 0)) return;
+      if (state.quiz.isPaper) {
+        if (!state.quiz.paused) {
+          state.quiz.paused = true;
+          state.quiz.paperRemainingMs = Math.max(0, state.quiz.paperDeadline - Date.now());
+          state.quiz.remainingMs = state.quiz.paperRemainingMs;
+        } else {
+          state.quiz.paused = false;
+          state.quiz.paperDeadline = Date.now() + state.quiz.paperRemainingMs;
+        }
       } else {
-        state.quiz.paused = false;
-        state.quiz.deadline = Date.now() + state.quiz.remainingMs;
+        if (!state.quiz.paused) {
+          state.quiz.paused = true;
+          state.quiz.remainingMs = Math.max(0, state.quiz.deadline - Date.now());
+        } else {
+          state.quiz.paused = false;
+          state.quiz.deadline = Date.now() + state.quiz.remainingMs;
+        }
       }
-      document.getElementById('pauseLabel').textContent = state.quiz.paused ? 'جاری رکھیں' : 'وقفہ';
+      const isEn = state.uiLang === 'en';
+      document.getElementById('pauseLabel').textContent = state.quiz.paused
+        ? (isEn ? 'Resume' : 'جاری رکھیں')
+        : (isEn ? 'Pause' : 'وقفہ');
       document.getElementById('pauseIcon').setAttribute('data-lucide', state.quiz.paused ? 'play' : 'pause');
       renderTimerUI();
       if (window.lucide) lucide.createIcons();
@@ -2666,7 +3462,34 @@
         ? (recs.reduce((s, r) => s + r.timeTakenMs, 0) / total / 1000).toFixed(1)
         : '0.0';
 
-      if (state.quiz.subjectKey && !state.quiz.subjectKey.startsWith('__')) {
+      if (state.quiz.isPaper) {
+        if (!state.paperStats) state.paperStats = { generatedCount: 0, passedCount: 0, totalCorrect: 0, totalAnswered: 0, bestByPaper: {}, failedPapers: [] };
+        state.paperStats.totalCorrect = (Number(state.paperStats.totalCorrect) || 0) + correct;
+        state.paperStats.totalAnswered = (Number(state.paperStats.totalAnswered) || 0) + total;
+        const pKey = state.quiz.subjectKey || state.quiz.title || 'Paper';
+        state.paperStats.bestByPaper = state.paperStats.bestByPaper || {};
+        const prevBest = state.paperStats.bestByPaper[pKey];
+        if (prevBest === undefined || acc > prevBest) state.paperStats.bestByPaper[pKey] = acc;
+        if (acc >= 50) {
+          state.paperStats.passedCount = (Number(state.paperStats.passedCount) || 0) + 1;
+        } else {
+          state.paperStats.failedPapers = Array.isArray(state.paperStats.failedPapers) ? state.paperStats.failedPapers : [];
+          state.paperStats.failedPapers.unshift({
+            id: 'fp-' + Date.now(),
+            title: state.quiz.title,
+            paperKey: pKey,
+            mode: state.quiz.paperMode || 'normal',
+            acc,
+            correct,
+            total,
+            date: new Date().toLocaleDateString('en-GB'),
+            qIds: state.quiz.questions.map(q => String(q.id))
+          });
+          if (state.paperStats.failedPapers.length > 20) state.paperStats.failedPapers = state.paperStats.failedPapers.slice(0, 20);
+        }
+        persistProgress();
+        renderPapersDashboard();
+      } else if (state.quiz.subjectKey && !state.quiz.subjectKey.startsWith('__')) {
         const prev = state.stats.bestBySubject[state.quiz.subjectKey];
         if (prev === undefined || acc > prev) state.stats.bestBySubject[state.quiz.subjectKey] = acc;
         persistProgress();
@@ -3084,7 +3907,7 @@
       const question = raw.question || raw.q;
       const options = raw.options;
       const correctIndex = typeof raw.correctIndex === 'number' ? raw.correctIndex : raw.correct;
-      if (!question || !Array.isArray(options) || options.length !== 4 || typeof correctIndex !== 'number' || correctIndex < 0 || correctIndex > 3) {
+      if (!question || !Array.isArray(options) || options.length < 2 || options.length > 6 || typeof correctIndex !== 'number' || correctIndex < 0 || correctIndex >= options.length) {
         return null;
       }
       const isUrdu = raw.dir === 'rtl' || raw.lang === 'ur' || /[\u0600-\u06FF]/.test(question);
@@ -3547,7 +4370,7 @@
           scheduleCloudProgressSync(true);
         }
       });
-      document.getElementById('summaryHomeBtn').addEventListener('click', () => showView('home'));
+      document.getElementById('summaryHomeBtn').addEventListener('click', () => { showView('home'); if (state.quiz.isPaper && typeof switchMainHomeTab === 'function') switchMainHomeTab('papers'); });
 
       const uiLangBtn = document.getElementById('uiLangToggleBtn');
       if (uiLangBtn) {
@@ -3570,6 +4393,214 @@
         document.getElementById('soundIcon').setAttribute('data-lucide', state.prefs.soundOn ? 'volume-2' : 'volume-x');
         if (window.lucide) lucide.createIcons();
         toast(state.prefs.soundOn ? 'آواز آن کر دی گئی۔' : 'آواز بند کر دی گئی۔');
+      });
+
+      // =========================================================================
+      // TWO MAIN TABS (MCQs | Papers) & FULL PAPERS DASHBOARD
+      // =========================================================================
+      function switchMainHomeTab(tab) {
+        const isPapers = tab === 'papers';
+        state.activeHomeTab = isPapers ? 'papers' : 'mcqs';
+        const mcqsPane = document.getElementById('homeTabMcqs');
+        const papersPane = document.getElementById('homeTabPapers');
+        const mcqsBtn = document.getElementById('mainTabMcqsBtn');
+        const papersBtn = document.getElementById('mainTabPapersBtn');
+        mcqsPane?.classList.toggle('hidden', isPapers);
+        papersPane?.classList.toggle('hidden', !isPapers);
+
+        const activeCls = 'px-5 sm:px-7 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 bg-emerald-600 text-white shadow-sm';
+        const activePapersCls = 'px-5 sm:px-7 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 bg-indigo-600 text-white shadow-sm';
+        const idleCls = 'px-5 sm:px-7 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+        if (mcqsBtn) {
+          mcqsBtn.className = isPapers ? idleCls : activeCls;
+          mcqsBtn.setAttribute('aria-selected', String(!isPapers));
+        }
+        if (papersBtn) {
+          papersBtn.className = isPapers ? activePapersCls : idleCls;
+          papersBtn.setAttribute('aria-selected', String(isPapers));
+        }
+        if (isPapers) renderPapersDashboard();
+        if (window.lucide) lucide.createIcons();
+      }
+      window.switchMainHomeTab = switchMainHomeTab;
+
+      function updatePaperModeButtonsUI() {
+        const isEn = state.uiLang === 'en';
+        const cur = state.selectedPaperMode || 'normal';
+        document.querySelectorAll('[data-paper-mode-btn]').forEach(btn => {
+          const mk = btn.getAttribute('data-paper-mode-btn');
+          const cfg = PAPER_MODES[mk];
+          if (!cfg) return;
+          btn.className = `rounded-xl border p-2.5 sm:p-3 text-center transition space-y-0.5 cursor-pointer ${mk === cur ? cfg.activeCls : cfg.idleCls}`;
+        });
+        const badge = document.getElementById('paperActiveModeBadge');
+        const activeCfg = PAPER_MODES[cur] || PAPER_MODES.normal;
+        if (badge) {
+          badge.textContent = `${isEn ? activeCfg.en : activeCfg.ur} • 20 min`;
+        }
+      }
+
+      window.renderPapersDashboard = function renderPapersDashboard() {
+        const isEn = state.uiLang === 'en';
+        const ps = state.paperStats || { generatedCount: 0, passedCount: 0, totalCorrect: 0, totalAnswered: 0, bestByPaper: {}, failedPapers: [] };
+        const failed = Array.isArray(ps.failedPapers) ? ps.failedPapers : [];
+
+        // KPIs
+        const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setText('pKpiGenerated', (Number(ps.generatedCount) || 0).toLocaleString());
+        setText('pKpiFailed', failed.length.toLocaleString());
+        setText('pKpiPassed', (Number(ps.passedCount) || 0).toLocaleString());
+        setText('pKpiAccuracy', ps.totalAnswered > 0 ? Math.round((ps.totalCorrect / ps.totalAnswered) * 100) + '%' : '—');
+        const scrollFailBtn = document.getElementById('scrollFailedPapersBtn');
+        if (scrollFailBtn) scrollFailBtn.classList.toggle('hidden', failed.length === 0);
+
+        updatePaperModeButtonsUI();
+
+        // Failed Papers (<50%) Retry Section
+        const failSection = document.getElementById('failedPapersSection');
+        const failGrid = document.getElementById('failedPapersGrid');
+        if (failSection && failGrid) {
+          failSection.classList.toggle('hidden', failed.length === 0);
+          failGrid.innerHTML = failed.map(fp => {
+            const mCfg = PAPER_MODES[fp.mode] || PAPER_MODES.normal;
+            return `<div class="rounded-2xl border border-rose-200 dark:border-rose-800/80 bg-rose-50/60 dark:bg-rose-950/30 p-4 flex flex-col justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-rose-800 dark:text-rose-200 truncate">${esc(fp.paperKey || fp.title)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold font-en bg-rose-600 text-white shrink-0" dir="ltr">${fp.acc}%</span>
+                </div>
+                <div class="text-[11px] text-slate-600 dark:text-slate-300 font-en" dir="ltr">${isEn ? mCfg.en : mCfg.ur} • ${fp.correct}/${fp.total} • ${esc(fp.date || '')}</div>
+              </div>
+              <button type="button" data-retry-failed-paper="${esc(fp.id)}" class="w-full py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>${isEn ? 'Retry Failed Paper' : 'دوبارہ حل کریں'}</span>
+              </button>
+            </div>`;
+          }).join('');
+
+          failGrid.querySelectorAll('[data-retry-failed-paper]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const fid = btn.getAttribute('data-retry-failed-paper');
+              const rec = (state.paperStats.failedPapers || []).find(x => x.id === fid);
+              if (!rec) return;
+              const idSet = new Set((rec.qIds || []).map(String));
+              const qList = state.bank.filter(x => idSet.has(String(x.id)));
+              if (qList.length === 0) {
+                generateSubjectPaper(rec.paperKey || 'DM (BPS-15)', rec.mode || 'normal');
+                return;
+              }
+              state.paperStats.generatedCount = (Number(state.paperStats.generatedCount) || 0) + 1;
+              persistProgress();
+              openPaperPreview(shuffle(qList), rec.title + (isEn ? ' (Retry)' : ' (دہرائی)'), rec.paperKey || 'Retry', {
+                isPaper: true,
+                paperMode: rec.mode || 'normal',
+                paperMinutes: 20
+              });
+            });
+          });
+        }
+
+        // Section 1: ETEA CBT 60-MCQ Papers Grid
+        const eteaGrid = document.getElementById('eteaPapersGrid');
+        if (eteaGrid) {
+          eteaGrid.innerHTML = ETEA_BLUEPRINTS.map(bp => {
+            const best = ps.bestByPaper && ps.bestByPaper[bp.title];
+            const chips = bp.sections.map(sec =>
+              `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold font-en bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" dir="ltr">${esc(sec.label)}: ${sec.count}</span>`
+            ).join('');
+            return `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200/90 dark:border-emerald-800/70 p-4 sm:p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${bp.grad} text-white flex items-center justify-center shadow-sm shrink-0">
+                    <i data-lucide="${bp.icon}" class="w-5 h-5"></i>
+                  </div>
+                  <div class="flex flex-col items-end gap-1">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold font-en bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200" dir="ltr">60 MCQs • 20 min</span>
+                    ${best !== undefined ? `<span class="text-[11px] font-bold font-en ${best >= 50 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}" dir="ltr">Best: ${best}%</span>` : ''}
+                  </div>
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold font-en text-slate-900 dark:text-white" dir="ltr">${esc(bp.title)}</h3>
+                <div class="flex flex-wrap gap-1.5">${chips}</div>
+              </div>
+              <button type="button" data-gen-paper-card="${esc(bp.title)}" class="w-full py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 active:scale-[0.98]">
+                <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+                <span>${isEn ? 'Generate Paper (20 min)' : 'پیپر جنریٹ کریں (20 منٹ)'}</span>
+              </button>
+            </div>`;
+          }).join('');
+
+          eteaGrid.querySelectorAll('[data-gen-paper-card]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              generateSubjectPaper(btn.getAttribute('data-gen-paper-card'), state.selectedPaperMode || 'normal');
+            });
+          });
+        }
+
+        // Section 2: Individual Subject Papers Grid
+        const subjGrid = document.getElementById('subjectPapersGrid');
+        if (subjGrid) {
+          const allSubjects = groupBySubject().filter(s => s.items.length > 0);
+          subjGrid.innerHTML = allSubjects.map(sub => {
+            const style = getSubjectVisual(sub.name);
+            const best = ps.bestByPaper && ps.bestByPaper[sub.name];
+            return `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${style.grad} text-white flex items-center justify-center shadow-sm shrink-0">
+                    <i data-lucide="${style.icon}" class="w-5 h-5"></i>
+                  </div>
+                  <div class="flex flex-col items-end gap-1">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold font-en bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200" dir="ltr">60 MCQs • 20 min</span>
+                    ${best !== undefined ? `<span class="text-[11px] font-bold font-en ${best >= 50 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}" dir="ltr">Best: ${best}%</span>` : ''}
+                  </div>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-slate-900 dark:text-white">${esc(sub.name)}</h3>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">${isEn ? `Pool: ${sub.items.length.toLocaleString()} MCQs` : `${esc(style.label)} • دستیاب: ${sub.items.length.toLocaleString()} سوالات`}</p>
+                </div>
+              </div>
+              <button type="button" data-gen-subj-paper="${esc(sub.name)}" class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 active:scale-[0.98]">
+                <i data-lucide="play" class="w-3.5 h-3.5 fill-current shrink-0"></i>
+                <span>${isEn ? 'Start 20-Min Paper' : '20 منٹ کا پیپر شروع کریں'}</span>
+              </button>
+            </div>`;
+          }).join('');
+
+          subjGrid.querySelectorAll('[data-gen-subj-paper]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              generateSubjectPaper(btn.getAttribute('data-gen-subj-paper'), state.selectedPaperMode || 'normal');
+            });
+          });
+        }
+
+        if (window.lucide) lucide.createIcons();
+      };
+
+      document.getElementById('mainTabMcqsBtn')?.addEventListener('click', () => switchMainHomeTab('mcqs'));
+      document.getElementById('mainTabPapersBtn')?.addEventListener('click', () => switchMainHomeTab('papers'));
+      document.getElementById('jumpToPapersTabBtn')?.addEventListener('click', () => switchMainHomeTab('papers'));
+      document.getElementById('generateRandomPaperBtn')?.addEventListener('click', () => {
+        const pick = ETEA_BLUEPRINTS[Math.floor(Math.random() * ETEA_BLUEPRINTS.length)];
+        generateSubjectPaper(pick.title, state.selectedPaperMode || 'normal');
+      });
+      document.querySelectorAll('[data-paper-mode-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedPaperMode = btn.getAttribute('data-paper-mode-btn') || 'normal';
+          updatePaperModeButtonsUI();
+        });
+      });
+      document.getElementById('scrollFailedPapersBtn')?.addEventListener('click', () => {
+        document.getElementById('failedPapersSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      document.getElementById('ppStartTopBtn')?.addEventListener('click', launchPendingPaper);
+      document.getElementById('ppStartBottomBtn')?.addEventListener('click', launchPendingPaper);
+      document.getElementById('ppBackBtn')?.addEventListener('click', () => { showView('home'); switchMainHomeTab('papers'); });
+      document.getElementById('ppBackBottomBtn')?.addEventListener('click', () => { showView('home'); switchMainHomeTab('papers'); });
+      document.getElementById('clearFailedPapersBtn')?.addEventListener('click', () => {
+        if (state.paperStats) state.paperStats.failedPapers = [];
+        persistProgress();
+        renderPapersDashboard();
+        toast(state.uiLang === 'en' ? 'Failed papers list cleared.' : 'فیل شدہ پیپرز کی فہرست صاف کر دی گئی۔');
       });
 
       // Dashboard Quick Starts
@@ -4146,7 +5177,7 @@
       newSubjNameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') saveCustomSubject(); });
 
       document.getElementById('openDataModalBtn')?.addEventListener('click', openDataModal);
-      document.getElementById('heroUploadBtn').addEventListener('click', openDataModal);
+      document.getElementById('heroUploadBtn')?.addEventListener('click', openDataModal);
       document.getElementById('closeDataModalBtn').addEventListener('click', () => { state.importCancelled = true; modal.classList.add('hidden'); });
       document.getElementById('cancelImportBtn').addEventListener('click', () => { state.importCancelled = true; });
       modal.addEventListener('click', (e) => { if (e.target === modal) { state.importCancelled = true; modal.classList.add('hidden'); } });
@@ -4182,10 +5213,17 @@
 
       // Visibilitychange strict deadline enforcement
       document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && state.quiz.status === 'ACTIVE' && !state.quiz.paused && state.prefs.duration > 0) {
-          state.quiz.remainingMs = Math.max(0, state.quiz.deadline - Date.now());
-          renderTimerUI();
-          if (state.quiz.remainingMs <= 0) handleTimeout();
+        if (!document.hidden && state.quiz.status === 'ACTIVE' && !state.quiz.paused) {
+          if (state.quiz.isPaper) {
+            state.quiz.paperRemainingMs = Math.max(0, state.quiz.paperDeadline - Date.now());
+            state.quiz.remainingMs = state.quiz.paperRemainingMs;
+            renderTimerUI();
+            if (state.quiz.paperRemainingMs <= 0) handlePaperTimeout();
+          } else if (state.prefs.duration > 0) {
+            state.quiz.remainingMs = Math.max(0, state.quiz.deadline - Date.now());
+            renderTimerUI();
+            if (state.quiz.remainingMs <= 0) handleTimeout();
+          }
         }
       });
 
