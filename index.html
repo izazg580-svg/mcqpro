@@ -240,6 +240,44 @@
     </div>
   </div>
 
+  <!-- ACCOUNT PROFILE & LOGOUT MODAL -->
+  <div id="accountProfileModal" class="hidden fixed inset-0 z-[55] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-[calc(100vw-1.5rem)] sm:max-w-sm mx-auto p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="profileModalAvatar" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white text-lg font-extrabold flex items-center justify-center shadow-md shrink-0">U</div>
+          <div class="min-w-0">
+            <h3 id="profileModalTitle" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight">آپ کا اکاؤنٹ</h3>
+            <p id="profileModalName" class="text-xs font-bold text-slate-600 dark:text-slate-300 truncate mt-0.5">—</p>
+          </div>
+        </div>
+        <button id="closeProfileModalXBtn" type="button" aria-label="Close" class="p-1.5 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-white transition shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/70 p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="profileModalEmailLabel" class="text-[11px] font-bold text-slate-500 dark:text-slate-400">لاگ اِن جی میل</span>
+          <span id="profileModalPlanBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">فری ٹرائل</span>
+        </div>
+        <div id="profileModalEmail" class="text-xs sm:text-[13px] font-en font-bold text-slate-800 dark:text-emerald-200 break-all" dir="ltr">—</div>
+        <div class="flex items-center gap-1.5 text-[11px] text-emerald-700 dark:text-emerald-300 pt-1 border-t border-slate-200/70 dark:border-slate-700/70">
+          <i data-lucide="cloud-check" class="w-3.5 h-3.5 shrink-0"></i>
+          <span id="profileModalSyncNote">آپ کا پروگرس اسی جی میل میں محفوظ رہتا ہے۔</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <button id="logoutAccountBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-2 active:scale-[0.98]">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span id="logoutAccountBtnLabel">لاگ آؤٹ / جی میل تبدیل کریں</span>
+        </button>
+        <button id="closeProfileModalBtn" type="button" class="w-full py-2 px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold transition">بند کریں</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ADD NEW SUBJECT MODAL -->
   <div id="addSubjectModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-5 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
@@ -290,6 +328,9 @@
         <button id="userEmailPill" type="button" title="لاگ اِن شدہ ای میل (اکاؤنٹ تبدیل کرنے کے لیے کلک کریں)" class="hidden items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-en font-semibold max-w-[165px] truncate transition" dir="ltr">
           <i data-lucide="user-check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
           <span id="userEmailPillText" class="truncate"></span>
+        </button>
+        <button id="userProfileMobileBtn" type="button" title="پروفائل / لاگ آؤٹ" aria-label="Account Profile" class="hidden p-1.5 rounded-xl border border-emerald-200 dark:border-emerald-700/80 bg-emerald-50/90 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 transition shrink-0">
+          <i data-lucide="user-circle-2" class="w-4 h-4 shrink-0"></i>
         </button>
         <button id="trialStatusBtn" type="button" title="فری ٹرائل / پرو ان لاک اسٹیٹس" class="px-1.5 py-1.5 sm:px-3 sm:py-2 rounded-xl whitespace-nowrap border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 text-amber-800 dark:text-amber-200 text-[10.5px] sm:text-xs font-bold transition flex items-center gap-1 shrink-0">
           <i id="trialStatusIcon" data-lucide="lock" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"></i>
@@ -1522,14 +1563,115 @@
     function updateUserEmailUI() {
       const pill = document.getElementById('userEmailPill');
       const txt = document.getElementById('userEmailPillText');
-      if (!pill || !txt) return;
-      if (state.userProfile && state.userProfile.email) {
-        txt.textContent = state.userProfile.email;
-        pill.classList.add('hidden', 'lg:inline-flex');
-      } else {
-        pill.classList.remove('lg:inline-flex');
-        pill.classList.add('hidden');
+      const mobBtn = document.getElementById('userProfileMobileBtn');
+      const hasProfile = !!(state.userProfile && state.userProfile.email);
+      if (pill && txt) {
+        if (hasProfile) {
+          txt.textContent = state.userProfile.email;
+          pill.classList.add('hidden', 'lg:inline-flex');
+        } else {
+          pill.classList.remove('lg:inline-flex');
+          pill.classList.add('hidden');
+        }
       }
+      if (mobBtn) {
+        if (hasProfile) {
+          mobBtn.classList.remove('hidden');
+          mobBtn.classList.add('inline-flex', 'lg:hidden');
+        } else {
+          mobBtn.classList.remove('inline-flex', 'lg:hidden');
+          mobBtn.classList.add('hidden');
+        }
+      }
+    }
+
+    function openAccountProfileModal() {
+      const modal = document.getElementById('accountProfileModal');
+      if (!modal) return;
+      if (!state.userProfile || !state.userProfile.email) {
+        showEmailLoginModal();
+        return;
+      }
+      const isEn = state.uiLang === 'en';
+      const name = (state.userProfile.name || '').trim() || (isEn ? 'Student' : 'طالب علم');
+      const email = state.userProfile.email;
+      const initial = (name.charAt(0) || email.charAt(0) || 'U').toUpperCase();
+
+      const av = document.getElementById('profileModalAvatar');
+      if (av) av.textContent = initial;
+      const nm = document.getElementById('profileModalName');
+      if (nm) nm.textContent = name;
+      const em = document.getElementById('profileModalEmail');
+      if (em) em.textContent = email;
+
+      const badge = document.getElementById('profileModalPlanBadge');
+      if (badge) {
+        if (state.isUnlocked) {
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200';
+          badge.textContent = isEn ? 'Pro Unlocked' : 'پرو ان لاکڈ';
+        } else {
+          const left = Math.max(0, FREE_TRIAL_LIMIT - (state.trialUsed || 0));
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200';
+          badge.textContent = isEn ? `Free Trial (${left})` : `فری ٹرائل (${left})`;
+        }
+      }
+
+      modal.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeAccountProfileModal() {
+      const modal = document.getElementById('accountProfileModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    async function logoutUser() {
+      const isEn = state.uiLang === 'en';
+      const oldEmail = (state.userProfile && state.userProfile.email) ? state.userProfile.email : '';
+      closeAccountProfileModal();
+
+      // Flush latest progress to cloud for the outgoing Gmail before clearing local state
+      if (oldEmail && typeof pushProgressToCloud === 'function') {
+        try {
+          if (cloudSyncTimer) {
+            clearTimeout(cloudSyncTimer);
+            cloudSyncTimer = null;
+          }
+          await pushProgressToCloud(oldEmail);
+        } catch (e) {}
+      }
+
+      // Clear active profile & local session data so the next Gmail loads cleanly
+      state.userProfile = null;
+      try { localStorage.removeItem('mcq_user_profile_v1'); } catch (e) {}
+      try { localStorage.removeItem('mcq_trial_v1'); } catch (e) {}
+      try { sessionStorage.removeItem('mcq_visit_counted_v1'); } catch (e) {}
+
+      state.completedIds = new Set();
+      state.wrongIds = new Set();
+      state.bookmarkIds = new Set();
+      state.stats = { totalAnswered: 0, totalCorrect: 0, bestStreak: 0, totalTimeSec: 0, currentStreak: 0 };
+      state.trialUsed = 0;
+      state.isUnlocked = false;
+      state.activeUnlockKey = '';
+      lastCloudPullAt = 0;
+
+      try { await persistProgress(true); } catch (e) {}
+      updateUserEmailUI();
+      updateTrialStatusUI();
+      if (typeof renderHome === 'function') renderHome();
+      if (typeof showView === 'function') showView('home');
+
+      const popout = document.getElementById('installPopout');
+      if (popout) popout.classList.add('hidden');
+
+      const nameIn = document.getElementById('loginNameInput');
+      const emailIn = document.getElementById('loginEmailInput');
+      if (nameIn) nameIn.value = '';
+      if (emailIn) emailIn.value = '';
+
+      showEmailLoginModal();
+      toast(isEn ? 'Logged out — please sign in with another Gmail.' : 'لاگ آؤٹ ہو گیا — اب نیا جی میل درج کریں۔');
     }
 
     function showEmailLoginModal() {
@@ -1822,6 +1964,11 @@
       setTxt('installPopoutTitle', 'ایپ انسٹال', 'Install App');
       setTxt('installPopoutSub', 'ہوم اسکرین پر فوری رسائی کے لیے', 'Quick access from your home screen');
       setTxt('installPopoutActionLabel', 'ایپ انسٹال', 'Install App');
+      setTxt('profileModalTitle', 'آپ کا اکاؤنٹ', 'Your Account');
+      setTxt('profileModalEmailLabel', 'لاگ اِن جی میل', 'Signed-in Gmail');
+      setTxt('profileModalSyncNote', 'آپ کا پروگرس اسی جی میل میں محفوظ رہتا ہے۔', 'Your progress stays saved to this Gmail.');
+      setTxt('logoutAccountBtnLabel', 'لاگ آؤٹ / جی میل تبدیل کریں', 'Log Out / Switch Gmail');
+      setTxt('closeProfileModalBtn', 'بند کریں', 'Close');
 
       setTxt('heroTitleText', 'پروفیشنل MCQs امتحانی تیاری اسٹوڈیو', 'Professional MCQs Exam Prep Studio');
       setTxt(
@@ -3250,8 +3397,22 @@
       }
 
       document.getElementById('userEmailPill').addEventListener('click', () => {
-        showEmailLoginModal();
+        openAccountProfileModal();
       });
+      const mobProfileBtn = document.getElementById('userProfileMobileBtn');
+      if (mobProfileBtn) {
+        mobProfileBtn.addEventListener('click', () => openAccountProfileModal());
+      }
+      const profileModalEl = document.getElementById('accountProfileModal');
+      if (profileModalEl) {
+        profileModalEl.addEventListener('click', (e) => { if (e.target === profileModalEl) closeAccountProfileModal(); });
+      }
+      const closeProfBtn = document.getElementById('closeProfileModalBtn');
+      if (closeProfBtn) closeProfBtn.addEventListener('click', closeAccountProfileModal);
+      const closeProfXBtn = document.getElementById('closeProfileModalXBtn');
+      if (closeProfXBtn) closeProfXBtn.addEventListener('click', closeAccountProfileModal);
+      const logoutBtn = document.getElementById('logoutAccountBtn');
+      if (logoutBtn) logoutBtn.addEventListener('click', () => { logoutUser(); });
 
       document.getElementById('emailLoginForm').addEventListener('submit', async (e) => {
         e.preventDefault();
