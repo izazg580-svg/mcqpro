@@ -435,6 +435,16 @@ ETEA CBT کے تمام 8 پیپرز اور تمام انفرادی مضامین 
 </div>
 </div>
 </div>
+<div id="pausedPapersSection" class="hidden space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h2 id="pausedPapersHeading" class="text-base sm:text-lg font-bold text-amber-700 dark:text-amber-300 flex items-center gap-2">
+<i data-lucide="pause-circle" class="w-4 h-4"></i>
+<span>نامکمل / رکے ہوئے پیپرز (وہیں سے جاری رکھیں)</span>
+</h2>
+<button id="clearPausedPapersBtn" type="button" class="text-xs font-bold text-slate-500 hover:text-amber-600 dark:hover:text-amber-400 transition">فہرست صاف کریں</button>
+</div>
+<div id="pausedPapersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+</div>
 <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 shadow-sm space-y-2.5">
 <div class="flex flex-wrap items-center justify-between gap-2">
 <div id="paperModeBarTitle" class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -950,7 +960,7 @@ wrongIds: new Set(),
 bookmarkIds: new Set(),
 activeHomeTab: 'mcqs',
 selectedPaperMode: 'normal',
-paperStats: { generatedCount: 0, passedCount: 0, totalCorrect: 0, totalAnswered: 0, bestByPaper: {}, failedPapers: [] },
+paperStats: { generatedCount: 0, passedCount: 0, totalCorrect: 0, totalAnswered: 0, bestByPaper: {}, failedPapers: [], pausedPapers: [] },
 stats: { totalAnswered: 0, totalCorrect: 0, bestBySubject: {} },
 prefs: { duration: 10, sessionLimit: 0, autoAdvance: true, shuffleQ: false, shuffleOpt: false, soundOn: true, dark: false },
 searchQuery: '',
@@ -1622,7 +1632,7 @@ state.completedIds = new Set();
 state.wrongIds = new Set();
 state.bookmarkIds = new Set();
 state.stats = { totalAnswered: 0, totalCorrect: 0, bestBySubject: {} };
-state.paperStats = { generatedCount: 0, passedCount: 0, totalCorrect: 0, totalAnswered: 0, bestByPaper: {}, failedPapers: [] };
+state.paperStats = { generatedCount: 0, passedCount: 0, totalCorrect: 0, totalAnswered: 0, bestByPaper: {}, failedPapers: [], pausedPapers: [] };
 state.trialUsed = 0;
 state.isUnlocked = false;
 state.activeUnlockKey = '';
@@ -1797,7 +1807,8 @@ passedCount: Number(savedProg.paperStats.passedCount) || 0,
 totalCorrect: Number(savedProg.paperStats.totalCorrect) || 0,
 totalAnswered: Number(savedProg.paperStats.totalAnswered) || 0,
 bestByPaper: savedProg.paperStats.bestByPaper || {},
-failedPapers: Array.isArray(savedProg.paperStats.failedPapers) ? savedProg.paperStats.failedPapers : []
+failedPapers: Array.isArray(savedProg.paperStats.failedPapers) ? savedProg.paperStats.failedPapers : [],
+pausedPapers: Array.isArray(savedProg.paperStats.pausedPapers) ? savedProg.paperStats.pausedPapers : []
 };
 }
 if (typeof savedProg.trialUsed === 'number') state.trialUsed = savedProg.trialUsed;
@@ -1938,6 +1949,8 @@ setTxt('eteaPapersHeading', 'ETEA CBT ٹیسٹ پیپرز (60 MCQs)', 'ETEA CBT 
 setTxt('eteaPapersSub', '8 سرکاری پیپرز • 35 / 40 / 45 منٹ', '8 Official Papers • 35 / 40 / 45 min');
 setTxt('subjectPapersHeading', 'انفرادی مضامین کے پیپرز', 'Individual Subject Papers');
 setTxt('subjectPapersSub', '60 MCQs • 35 / 40 / 45 منٹ', '60 MCQs • 35 / 40 / 45 min');
+setTxt('pausedPapersHeading', 'نامکمل / رکے ہوئے پیپرز (وہیں سے جاری رکھیں)', 'Paused / Incomplete Papers (Resume Anytime)');
+setTxt('clearPausedPapersBtn', 'فہرست صاف کریں', 'Clear List');
 setTxt('failedPapersHeading', 'دہرائی کے لیے فیل شدہ پیپرز (50% سے کم)', 'Failed Papers to Retry (< 50%)');
 setTxt('clearFailedPapersBtn', 'فہرست صاف کریں', 'Clear List');
 setTxt('scrollFailedPapersBtn', 'دہرائی', 'Retry');
@@ -2598,10 +2611,6 @@ if (!state.isUnlocked && state.trialUsed >= FREE_TRIAL_LIMIT) {
 openPaywallModal(true);
 return;
 }
-if (!state.paperStats) state.paperStats = { generatedCount: 0, passedCount: 0, totalCorrect: 0, totalAnswered: 0, bestByPaper: {}, failedPapers: [] };
-state.paperStats.generatedCount = (Number(state.paperStats.generatedCount) || 0) + 1;
-persistProgress();
-renderPapersDashboard();
 if (filledCount > 0) {
 toast(isEn
 ? `${assembled.length}-MCQ paper ready (${filledCount} filled from other subjects).`
@@ -2663,9 +2672,110 @@ if (window.lucide) lucide.createIcons();
 }
 function launchPendingPaper() {
 if (!pendingGeneratedPaper) return;
+if (!state.isUnlocked && state.trialUsed >= FREE_TRIAL_LIMIT) {
+openPaywallModal(true);
+return;
+}
 const p = pendingGeneratedPaper;
 pendingGeneratedPaper = null;
+if (p.questions && p.questions.length > 0) {
+if (!state.paperStats) state.paperStats = { generatedCount: 0, passedCount: 0, totalCorrect: 0, totalAnswered: 0, bestByPaper: {}, failedPapers: [], pausedPapers: [] };
+state.paperStats.generatedCount = (Number(state.paperStats.generatedCount) || 0) + 1;
+persistProgress();
+renderPapersDashboard();
+}
 startQuiz(p.questions, p.title, p.subjectKey, p.opts);
+}
+function formatPaperClock(ms) {
+const totalSec = Math.max(0, Math.ceil((Number(ms) || 0) / 1000));
+const m = Math.floor(totalSec / 60);
+const s = totalSec % 60;
+return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+function savePausedPaperOnExit() {
+if (!state.quiz || !state.quiz.isPaper || state.quiz.status === 'SUMMARY') return false;
+const totalQ = Array.isArray(state.quiz.questions) ? state.quiz.questions.length : 0;
+if (totalQ === 0) return false;
+if (state.quiz.status === 'ACTIVE' && !state.quiz.paused && state.quiz.paperDeadline > 0) {
+state.quiz.paperRemainingMs = Math.max(1000, state.quiz.paperDeadline - Date.now());
+state.quiz.remainingMs = state.quiz.paperRemainingMs;
+}
+stopTimers();
+const resumeIdx = state.quiz.status === 'ANSWERED' ? (state.quiz.index + 1) : state.quiz.index;
+if (resumeIdx >= totalQ) return false;
+if (!state.paperStats) state.paperStats = { generatedCount: 0, passedCount: 0, totalCorrect: 0, totalAnswered: 0, bestByPaper: {}, failedPapers: [], pausedPapers: [] };
+state.paperStats.pausedPapers = Array.isArray(state.paperStats.pausedPapers) ? state.paperStats.pausedPapers : [];
+const pid = state.quiz.pausedPaperId || ('pp-' + Date.now());
+const entry = {
+id: pid,
+title: state.quiz.title,
+paperKey: state.quiz.subjectKey || 'Paper',
+mode: state.quiz.paperMode || 'normal',
+paperTotalMs: state.quiz.paperTotalMs || (40 * 60 * 1000),
+paperRemainingMs: Math.max(1000, Number(state.quiz.paperRemainingMs) || state.quiz.paperTotalMs || (40 * 60 * 1000)),
+index: resumeIdx,
+score: Number(state.quiz.score) || 0,
+totalQuestions: totalQ,
+answeredCount: Array.isArray(state.quiz.records) ? state.quiz.records.length : resumeIdx,
+qIds: state.quiz.questions.map(q => String(q.id)),
+records: (state.quiz.records || []).map(r => ({
+qId: String(r.q ? r.q.id : (r.qId || '')),
+chosenIndex: r.chosenIndex,
+status: r.status,
+timeTakenMs: Number(r.timeTakenMs) || 0
+})),
+savedAt: new Date().toLocaleDateString('en-GB')
+};
+state.paperStats.pausedPapers = [entry, ...state.paperStats.pausedPapers.filter(x => x && x.id !== pid)].slice(0, 15);
+state.quiz.pausedPaperId = '';
+persistProgress();
+renderPapersDashboard();
+const isEn = state.uiLang === 'en';
+toast(isEn
+? `Paper saved at Q ${resumeIdx + 1} / ${totalQ} — tap it under the dashboard to resume.`
+: `پیپر سوال ${resumeIdx + 1} / ${totalQ} پر محفوظ ہو گیا — جب چاہیں ڈیش بورڈ کے نیچے سے وہیں سے جاری رکھیں۔`);
+return true;
+}
+function resumePausedPaper(pid) {
+if (!state.isUnlocked && state.trialUsed >= FREE_TRIAL_LIMIT) {
+openPaywallModal(true);
+return;
+}
+const list = (state.paperStats && Array.isArray(state.paperStats.pausedPapers)) ? state.paperStats.pausedPapers : [];
+const rec = list.find(x => x && x.id === pid);
+if (!rec) return;
+const bankMap = new Map(state.bank.map(x => [String(x.id), x]));
+const qList = (rec.qIds || []).map(id => bankMap.get(String(id))).filter(Boolean);
+const isEn = state.uiLang === 'en';
+if (qList.length === 0) {
+toast(isEn ? 'Could not restore questions for this paused paper.' : 'اس رکے ہوئے پیپر کے سوالات لوڈ نہیں ہو سکے۔');
+return;
+}
+stopTimers();
+const safeIdx = Math.min(Math.max(0, Number(rec.index) || 0), qList.length - 1);
+const restoredRecords = (rec.records || []).map(r => {
+const qObj = bankMap.get(String(r.qId));
+if (!qObj) return null;
+return { q: qObj, chosenIndex: r.chosenIndex, status: r.status, timeTakenMs: Number(r.timeTakenMs) || 0 };
+}).filter(Boolean);
+state.quiz.title = rec.title || 'Paper';
+state.quiz.subjectKey = rec.paperKey || 'Paper';
+state.quiz.questions = qList;
+state.quiz.index = safeIdx;
+state.quiz.score = Number(rec.score) || restoredRecords.filter(r => r.status === 'correct').length;
+state.quiz.records = restoredRecords;
+state.quiz.paused = false;
+state.quiz.isPaper = true;
+state.quiz.paperMode = rec.mode || 'normal';
+state.quiz.pausedPaperId = rec.id;
+state.quiz.paperTotalMs = Number(rec.paperTotalMs) || (40 * 60 * 1000);
+state.quiz.paperRemainingMs = Math.max(5000, Number(rec.paperRemainingMs) || state.quiz.paperTotalMs);
+state.quiz.paperDeadline = Date.now() + state.quiz.paperRemainingMs;
+showView('quiz');
+loadQuestion();
+toast(isEn
+? `Resumed from Question ${safeIdx + 1} / ${qList.length}.`
+: `پیپر سوال ${safeIdx + 1} / ${qList.length} سے دوبارہ شروع کر دیا گیا۔`);
 }
 function startQuiz(pool, title, subjectKey, opts = {}) {
 if (!state.isUnlocked && state.trialUsed >= FREE_TRIAL_LIMIT) {
@@ -2691,6 +2801,7 @@ state.quiz.records = [];
 state.quiz.paused = false;
 state.quiz.isPaper = isPaper;
 state.quiz.paperMode = isPaper ? (opts.paperMode || 'normal') : '';
+state.quiz.pausedPaperId = (opts && opts.pausedPaperId) ? String(opts.pausedPaperId) : '';
 if (isPaper) {
 const mins = Math.max(1, Number(opts.paperMinutes) || (PAPER_MODES[opts.paperMode] && PAPER_MODES[opts.paperMode].minutes) || 40);
 state.quiz.paperTotalMs = mins * 60 * 1000;
@@ -3052,7 +3163,11 @@ const avgSec = total > 0
 ? (recs.reduce((s, r) => s + r.timeTakenMs, 0) / total / 1000).toFixed(1)
 : '0.0';
 if (state.quiz.isPaper) {
-if (!state.paperStats) state.paperStats = { generatedCount: 0, passedCount: 0, totalCorrect: 0, totalAnswered: 0, bestByPaper: {}, failedPapers: [] };
+if (!state.paperStats) state.paperStats = { generatedCount: 0, passedCount: 0, totalCorrect: 0, totalAnswered: 0, bestByPaper: {}, failedPapers: [], pausedPapers: [] };
+if (state.quiz.pausedPaperId && Array.isArray(state.paperStats.pausedPapers)) {
+state.paperStats.pausedPapers = state.paperStats.pausedPapers.filter(x => x && x.id !== state.quiz.pausedPaperId);
+state.quiz.pausedPaperId = '';
+}
 state.paperStats.totalCorrect = (Number(state.paperStats.totalCorrect) || 0) + correct;
 state.paperStats.totalAnswered = (Number(state.paperStats.totalAnswered) || 0) + total;
 const pKey = state.quiz.subjectKey || state.quiz.title || 'Paper';
@@ -3850,7 +3965,7 @@ msg.textContent = 'غلط یا غیر منظور شدہ کوڈ! براہ کرم 
 }
 document.getElementById('verifyUnlockBtn').addEventListener('click', attemptUnlock);
 document.getElementById('unlockCodeInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') attemptUnlock(); });
-document.getElementById('quizExitBtn').addEventListener('click', () => { scheduleCloudProgressSync(true); showView('home'); });
+document.getElementById('quizExitBtn').addEventListener('click', () => { const savedPaused = savePausedPaperOnExit(); scheduleCloudProgressSync(true); showView('home'); if (savedPaused && typeof switchMainHomeTab === 'function') switchMainHomeTab('papers'); });
 window.addEventListener('pagehide', () => { if (cloudSyncTimer) scheduleCloudProgressSync(true); });
 document.addEventListener('visibilitychange', () => {
 if (document.visibilityState === 'visible' && state.userProfile && state.userProfile.email) {
@@ -3932,6 +4047,59 @@ setText('pKpiAccuracy', ps.totalAnswered > 0 ? Math.round((ps.totalCorrect / ps.
 const scrollFailBtn = document.getElementById('scrollFailedPapersBtn');
 if (scrollFailBtn) scrollFailBtn.classList.toggle('hidden', failed.length === 0);
 updatePaperModeButtonsUI();
+const paused = Array.isArray(ps.pausedPapers) ? ps.pausedPapers : [];
+const pausedSection = document.getElementById('pausedPapersSection');
+const pausedGrid = document.getElementById('pausedPapersGrid');
+if (pausedSection && pausedGrid) {
+pausedSection.classList.toggle('hidden', paused.length === 0);
+pausedGrid.innerHTML = paused.map(pp => {
+const mCfg = PAPER_MODES[pp.mode] || PAPER_MODES.normal;
+const totalQ = Math.max(1, Number(pp.totalQuestions) || (pp.qIds ? pp.qIds.length : 60));
+const solvedQ = Math.min(totalQ, Math.max(0, Number(pp.answeredCount ?? pp.index) || 0));
+const nextQ = Math.min(totalQ, (Number(pp.index) || 0) + 1);
+const pct = Math.round((solvedQ / totalQ) * 100);
+const remClock = formatPaperClock(pp.paperRemainingMs);
+return `<div class="rounded-2xl border border-amber-300 dark:border-amber-700/80 bg-amber-50/75 dark:bg-amber-950/30 p-4 flex flex-col justify-between gap-3 shadow-sm">
+  <div class="space-y-2">
+    <div class="flex items-start justify-between gap-2">
+      <div class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug">${esc(pp.title)}</div>
+      <button type="button" data-delete-paused-paper="${esc(pp.id)}" title="${isEn ? 'Remove' : 'ہٹائیں'}" class="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition shrink-0">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+      <span class="px-2 py-0.5 rounded-md font-bold ${mCfg.badgeCls}">${isEn ? mCfg.en : mCfg.ur}</span>
+      <span class="px-2 py-0.5 rounded-md bg-amber-200/80 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 font-bold font-en" dir="ltr">${solvedQ} / ${totalQ} (${pct}%)</span>
+      <span class="px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold font-en" dir="ltr">⏱ ${remClock}</span>
+    </div>
+    <div class="w-full h-2 rounded-full bg-amber-200/70 dark:bg-slate-800 overflow-hidden">
+      <div class="h-full rounded-full bg-amber-500 transition-all" style="width:${pct}%"></div>
+    </div>
+  </div>
+  <button type="button" data-resume-paused-paper="${esc(pp.id)}" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 shadow-sm">
+    <i data-lucide="play" class="w-4 h-4"></i>
+    <span>${isEn ? `Resume from Q ${nextQ}` : `وہیں سے جاری رکھیں (سوال ${nextQ})`}</span>
+  </button>
+</div>`;
+}).join('');
+pausedGrid.querySelectorAll('[data-resume-paused-paper]').forEach(btn => {
+btn.addEventListener('click', () => {
+const pid = btn.getAttribute('data-resume-paused-paper');
+if (pid) resumePausedPaper(pid);
+});
+});
+pausedGrid.querySelectorAll('[data-delete-paused-paper]').forEach(btn => {
+btn.addEventListener('click', (ev) => {
+ev.stopPropagation();
+const pid = btn.getAttribute('data-delete-paused-paper');
+if (state.paperStats && Array.isArray(state.paperStats.pausedPapers)) {
+state.paperStats.pausedPapers = state.paperStats.pausedPapers.filter(x => x && x.id !== pid);
+persistProgress();
+renderPapersDashboard();
+}
+});
+});
+}
 const failSection = document.getElementById('failedPapersSection');
 const failGrid = document.getElementById('failedPapersGrid');
 if (failSection && failGrid) {
@@ -3963,8 +4131,6 @@ if (qList.length === 0) {
 generateSubjectPaper(rec.paperKey || 'DM (BPS-15)', rec.mode || 'normal');
 return;
 }
-state.paperStats.generatedCount = (Number(state.paperStats.generatedCount) || 0) + 1;
-persistProgress();
 const _retryMode = rec.mode || 'normal';
 const _retryMins = (PAPER_MODES[_retryMode] && PAPER_MODES[_retryMode].minutes) || 40;
 openPaperPreview(shuffle(qList), rec.title + (isEn ? ' (Retry)' : ' (دہرائی)'), rec.paperKey || 'Retry', {
@@ -4064,6 +4230,12 @@ document.getElementById('ppStartTopBtn')?.addEventListener('click', launchPendin
 document.getElementById('ppStartBottomBtn')?.addEventListener('click', launchPendingPaper);
 document.getElementById('ppBackBtn')?.addEventListener('click', () => { showView('home'); switchMainHomeTab('papers'); });
 document.getElementById('ppBackBottomBtn')?.addEventListener('click', () => { showView('home'); switchMainHomeTab('papers'); });
+document.getElementById('clearPausedPapersBtn')?.addEventListener('click', () => {
+if (state.paperStats) state.paperStats.pausedPapers = [];
+persistProgress();
+renderPapersDashboard();
+toast(state.uiLang === 'en' ? 'Paused papers list cleared.' : 'رکے ہوئے پیپرز کی فہرست صاف کر دی گئی۔');
+});
 document.getElementById('clearFailedPapersBtn')?.addEventListener('click', () => {
 if (state.paperStats) state.paperStats.failedPapers = [];
 persistProgress();
