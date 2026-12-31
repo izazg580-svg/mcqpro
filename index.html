@@ -81,7 +81,7 @@ navigator.serviceWorker.register('./sw.js').catch(() => {});
 </button>
 </form>
 <div class="text-center text-[11px] text-slate-400 dark:text-slate-500 border-t border-slate-100 dark:border-slate-800 pt-3">
-<span id="loginTrialFoot">25 سوالات بالکل مفت ٹرائل • لائف ٹائم پرو ورژن صرف <strong class="text-emerald-600 dark:text-emerald-400">700 روپے</strong> میں</span>
+<span id="loginTrialFoot">25 سوالات بالکل مفت ٹرائل • لائف ٹائم پرو ورژن صرف <strong class="text-emerald-600 dark:text-emerald-400">300 روپے</strong> میں</span>
 </div>
 </div>
 </div>
@@ -111,7 +111,7 @@ navigator.serviceWorker.register('./sw.js').catch(() => {});
 </div>
 <div class="relative z-10 flex items-baseline justify-center gap-1.5 font-en" dir="ltr">
 <span class="text-xl sm:text-2xl font-extrabold text-amber-200/90">Rs.</span>
-<span class="text-6xl sm:text-7xl font-black tracking-tight text-amber-400 drop-shadow-[0_4px_20px_rgba(251,191,36,0.45)] leading-none">700</span>
+<span class="text-6xl sm:text-7xl font-black tracking-tight text-amber-400 drop-shadow-[0_4px_20px_rgba(251,191,36,0.45)] leading-none">300</span>
 </div>
 <div class="relative z-10 space-y-1">
 <div id="proUnlockedBigLabel" class="text-2xl sm:text-3xl font-black tracking-wide text-white font-en uppercase">PRO UNLOCKED</div>
@@ -131,11 +131,11 @@ navigator.serviceWorker.register('./sw.js').catch(() => {});
 <div id="paywallLockedBody" class="space-y-4"><div class="rounded-2xl bg-gradient-to-l from-emerald-600 via-teal-600 to-emerald-700 text-white p-4 shadow-md flex items-center justify-between gap-3">
 <div class="space-y-0.5">
 <div id="paywallOfferKicker" class="text-[11px] font-bold tracking-wide text-emerald-100">لائف ٹائم پرو آفر • Lifetime Pro</div>
-<div id="paywallOfferTitle" class="text-sm sm:text-base font-extrabold leading-snug">صرف 700 روپے میں لائف ٹائم کے لیے پرو ورژن حاصل کریں!</div>
+<div id="paywallOfferTitle" class="text-sm sm:text-base font-extrabold leading-snug">صرف 300 روپے میں لائف ٹائم کے لیے پرو ورژن حاصل کریں!</div>
 <div id="paywallOfferSub" class="text-[11px] text-emerald-50/90">ایک مرتبہ ادائیگی — تمام مضامین اور ہزاروں MCQs ہمیشہ کے لیے ان لاک</div>
 </div>
 <div class="shrink-0 rounded-2xl bg-white/15 border border-white/25 px-3 py-2 text-center backdrop-blur-sm">
-<div class="text-lg sm:text-xl font-extrabold font-en leading-none">Rs. 700</div>
+<div class="text-lg sm:text-xl font-extrabold font-en leading-none">Rs. 300</div>
 <div id="paywallOfferLifetime" class="text-[10px] font-bold text-amber-200 mt-0.5">لائف ٹائم</div>
 </div>
 </div>
@@ -2068,12 +2068,12 @@ setTxt('loginEmailLabel', 'آپ کا ای میل ایڈریس (Gmail / Email)', 
 setTxt('loginSubmitLabel', 'لاگ اِن کریں اور شروع کریں', 'Sign In & Start');
 const lFoot = document.getElementById('loginTrialFoot');
 if (lFoot) lFoot.innerHTML = isEn
-? '25 MCQs free trial • Lifetime Pro for only <strong class="text-emerald-600 dark:text-emerald-400">Rs. 700</strong>'
-: '25 سوالات بالکل مفت ٹرائل • لائف ٹائم پرو ورژن صرف <strong class="text-emerald-600 dark:text-emerald-400">700 روپے</strong> میں';
+? '25 MCQs free trial • Lifetime Pro for only <strong class="text-emerald-600 dark:text-emerald-400">Rs. 300</strong>'
+: '25 سوالات بالکل مفت ٹرائل • لائف ٹائم پرو ورژن صرف <strong class="text-emerald-600 dark:text-emerald-400">300 روپے</strong> میں';
 setTxt('paywallTitle', 'مکمل رسائی (Pro Access) حاصل کریں', 'Unlock Full Pro Access');
 setTxt('paywallSubtitle', '25 مفت سوالات کے بعد جاری رکھنے کے لیے اجازت/ان لاک کوڈ درکار ہے', 'An approval / unlock code is required to continue after 25 free MCQs');
 setTxt('paywallOfferKicker', 'لائف ٹائم پرو آفر • Lifetime Pro', 'Lifetime Pro Offer');
-setTxt('paywallOfferTitle', 'صرف 700 روپے میں لائف ٹائم کے لیے پرو ورژن حاصل کریں!', 'Get Lifetime Pro Access for only Rs. 700!');
+setTxt('paywallOfferTitle', 'صرف 300 روپے میں لائف ٹائم کے لیے پرو ورژن حاصل کریں!', 'Get Lifetime Pro Access for only Rs. 300!');
 setTxt('paywallOfferSub', 'ایک مرتبہ ادائیگی — تمام مضامین اور ہزاروں MCQs ہمیشہ کے لیے ان لاک', 'One-time payment — unlock all subjects and thousands of MCQs forever');
 setTxt('paywallOfferLifetime', 'لائف ٹائم', 'LIFETIME');
 setTxt('paywallReqTitle', 'اجازت کے لیے درخواست بھیجیں (Request Access)', 'Request Access');
@@ -3883,7 +3883,7 @@ function buildRequestMessage() {
 const uName = (document.getElementById('reqUserName').value || '').trim() || (state.userProfile && state.userProfile.name) || 'Student';
 const uContact = (document.getElementById('reqUserContact').value || '').trim() || (state.userProfile && state.userProfile.email) || 'Not provided';
 const loginMail = (state.userProfile && state.userProfile.email) ? state.userProfile.email : uContact;
-return `السلام علیکم! میں صرف 700 روپے میں MCQ Master Pro کا لائف ٹائم پرو ورژن (Lifetime Pro Access) حاصل کرنا چاہتا ہوں۔\nنام: ${uName}\nلاگ اِن ای میل: ${loginMail}\nرابطہ: ${uContact}`;
+return `السلام علیکم! میں صرف 300 روپے میں MCQ Master Pro کا لائف ٹائم پرو ورژن (Lifetime Pro Access) حاصل کرنا چاہتا ہوں۔\nنام: ${uName}\nلاگ اِن ای میل: ${loginMail}\nرابطہ: ${uContact}`;
 }
 document.getElementById('userEmailPill').addEventListener('click', () => {
 openAccountProfileModal();
