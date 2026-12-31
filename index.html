@@ -292,7 +292,7 @@ navigator.serviceWorker.register('./sw.js').catch(() => {});
 <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
 <span id="libraryLabel" class="font-en" dir="ltr">KPK Class 4 Sample • Unlimited PDF/JSON Ready</span>
 </div>
-<button id="offlineReadyBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition active:scale-95">
+<button id="offlineReadyBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-md shadow-amber-950/30 ring-1 ring-amber-200/70 transition active:scale-95">
 <i id="offlineReadyIcon" data-lucide="download-cloud" class="w-3.5 h-3.5"></i>
 <span id="offlineReadyLabel">آف لائن محفوظ کریں</span>
 </button>
@@ -5002,15 +5002,15 @@ const formatInline = (s) => esc(s)
         if (!btn || !lbl) return;
         const isEn = state.uiLang === 'en';
         if (navigator.onLine === false) {
-          btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/25 border border-amber-300/40 text-amber-100 text-xs font-bold transition';
+          btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-md shadow-amber-950/30 ring-1 ring-amber-200/70 transition active:scale-95';
           lbl.textContent = isEn ? 'Offline Mode Active' : 'آف لائن موڈ فعال ہے';
           if (ic) ic.setAttribute('data-lucide', 'wifi-off');
         } else if (_offlineCachedReady) {
-          btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/25 hover:bg-emerald-400/35 border border-emerald-300/45 text-emerald-100 text-xs font-bold transition active:scale-95';
+          btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-md shadow-amber-950/30 ring-1 ring-amber-200/70 transition active:scale-95';
           lbl.textContent = isEn ? 'Offline Ready ✓' : 'آف لائن تیار ✓';
           if (ic) ic.setAttribute('data-lucide', 'check-circle-2');
         } else {
-          btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition active:scale-95';
+          btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-md shadow-amber-950/30 ring-1 ring-amber-200/70 transition active:scale-95';
           lbl.textContent = isEn ? 'Save for Offline' : 'آف لائن محفوظ کریں';
           if (ic) ic.setAttribute('data-lucide', 'download-cloud');
         }
