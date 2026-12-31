@@ -101,7 +101,34 @@ navigator.serviceWorker.register('./sw.js').catch(() => {});
 <i data-lucide="x" class="w-5 h-5"></i>
 </button>
 </div>
-<div class="rounded-2xl bg-gradient-to-l from-emerald-600 via-teal-600 to-emerald-700 text-white p-4 shadow-md flex items-center justify-between gap-3">
+<div id="paywallUnlockedBody" class="hidden">
+<div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-950 to-teal-950 border-2 border-amber-400/60 p-6 sm:p-8 text-center shadow-xl space-y-5">
+<div class="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-amber-400/15 blur-2xl"></div>
+<div class="pointer-events-none absolute -bottom-12 -left-12 w-40 h-40 rounded-full bg-emerald-400/20 blur-2xl"></div>
+<div class="relative z-10 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-300 text-[11px] font-extrabold tracking-wider uppercase font-en">
+<i data-lucide="crown" class="w-3.5 h-3.5"></i>
+<span id="proBadgePlanLabel">LIFETIME PRO MEMBER</span>
+</div>
+<div class="relative z-10 flex items-baseline justify-center gap-1.5 font-en" dir="ltr">
+<span class="text-xl sm:text-2xl font-extrabold text-amber-200/90">Rs.</span>
+<span class="text-6xl sm:text-7xl font-black tracking-tight text-amber-400 drop-shadow-[0_4px_20px_rgba(251,191,36,0.45)] leading-none">700</span>
+</div>
+<div class="relative z-10 space-y-1">
+<div id="proUnlockedBigLabel" class="text-2xl sm:text-3xl font-black tracking-wide text-white font-en uppercase">PRO UNLOCKED</div>
+<div id="proUnlockedSubLabel" class="text-xs sm:text-sm font-bold text-emerald-200">آپ کا لائف ٹائم پرو ورژن فعال ہے</div>
+</div>
+<div class="relative z-10 flex justify-center py-1">
+<div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-emerald-400 via-emerald-500 to-teal-500 text-slate-950 shadow-[0_0_35px_rgba(16,185,129,0.55)] ring-4 ring-emerald-300/35 flex items-center justify-center">
+<svg class="w-11 h-11 sm:w-12 sm:h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+</div>
+</div>
+<p id="proUnlockedDescLabel" class="relative z-10 text-xs text-emerald-100/90 leading-relaxed max-w-sm mx-auto">تمام 20,415+ ایم سی کیوز، 18 مضامین اور تمام 8 آفیشل ETEA پیپرز بغیر کسی حد کے لائف ٹائم کے لیے ان لاک ہیں۔</p>
+<button id="proUnlockedOkBtn" type="button" class="relative z-10 w-full py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-extrabold shadow-lg shadow-amber-950/30 transition active:scale-[0.98]">
+<span id="proUnlockedOkText">ٹھیک ہے</span>
+</button>
+</div>
+</div>
+<div id="paywallLockedBody" class="space-y-4"><div class="rounded-2xl bg-gradient-to-l from-emerald-600 via-teal-600 to-emerald-700 text-white p-4 shadow-md flex items-center justify-between gap-3">
 <div class="space-y-0.5">
 <div id="paywallOfferKicker" class="text-[11px] font-bold tracking-wide text-emerald-100">لائف ٹائم پرو آفر • Lifetime Pro</div>
 <div id="paywallOfferTitle" class="text-sm sm:text-base font-extrabold leading-snug">صرف 700 روپے میں لائف ٹائم کے لیے پرو ورژن حاصل کریں!</div>
@@ -144,6 +171,7 @@ navigator.serviceWorker.register('./sw.js').catch(() => {});
 </button>
 </div>
 <div id="unlockStatusMsg" class="hidden text-xs font-semibold"></div>
+</div>
 </div>
 </div>
 </div>
@@ -1764,17 +1792,28 @@ const m = document.getElementById('paywallModal');
 const title = document.getElementById('paywallTitle');
 const sub = document.getElementById('paywallSubtitle');
 const msg = document.getElementById('unlockStatusMsg');
-msg.classList.add('hidden');
+const lockedBody = document.getElementById('paywallLockedBody');
+const unlockedBody = document.getElementById('paywallUnlockedBody');
+const isEn = state.uiLang === 'en';
+if (msg) msg.classList.add('hidden');
+if (lockedBody) lockedBody.classList.toggle('hidden', !!state.isUnlocked);
+if (unlockedBody) unlockedBody.classList.toggle('hidden', !state.isUnlocked);
 if (state.isUnlocked) {
-title.textContent = 'آپ کی ایپ مکمل طور پر ان لاک (Pro) ہے!';
-sub.textContent = 'آپ تمام سوالات بغیر کسی حد کے حل کر سکتے ہیں۔';
+title.textContent = isEn ? 'Pro Membership Active!' : 'آپ کی ایپ مکمل طور پر ان لاک (Pro) ہے!';
+sub.textContent = isEn ? 'You have unlimited lifetime access to all features.' : 'آپ تمام سوالات بغیر کسی حد کے حل کر سکتے ہیں۔';
+const setT = (id, ur, en) => { const el = document.getElementById(id); if (el) el.textContent = isEn ? en : ur; };
+setT('proBadgePlanLabel', 'لائف ٹائم پرو ممبر', 'LIFETIME PRO MEMBER');
+setT('proUnlockedBigLabel', 'پرو ان لاکڈ • PRO UNLOCKED', 'PRO UNLOCKED');
+setT('proUnlockedSubLabel', 'آپ کا لائف ٹائم پرو ورژن فعال ہے', 'Your Lifetime Pro Access is Active');
+setT('proUnlockedDescLabel', 'تمام 20,415+ ایم سی کیوز، 18 مضامین اور تمام 8 آفیشل ETEA پیپرز بغیر کسی حد کے لائف ٹائم کے لیے ان لاک ہیں۔', 'All 20,415+ MCQs, 18 subjects, and all 8 official ETEA 60-MCQ papers are unlocked forever.');
+setT('proUnlockedOkText', 'ٹھیک ہے', 'Got It');
 } else if (lockedNow || state.trialUsed >= FREE_TRIAL_LIMIT) {
-title.textContent = `آپ کے ${FREE_TRIAL_LIMIT} مفت سوالات مکمل ہو چکے ہیں!`;
-sub.textContent = 'مزید سوالات حل کرنے کے لیے نیچے سے اجازت کی درخواست بھیجیں یا اپنا ان لاک کوڈ درج کریں۔';
+title.textContent = isEn ? `Your ${FREE_TRIAL_LIMIT} Free Trial MCQs are Complete!` : `آپ کے ${FREE_TRIAL_LIMIT} مفت سوالات مکمل ہو چکے ہیں!`;
+sub.textContent = isEn ? 'Request access below or enter your unlock code to continue.' : 'مزید سوالات حل کرنے کے لیے نیچے سے اجازت کی درخواست بھیجیں یا اپنا ان لاک کوڈ درج کریں۔';
 } else {
 const left = Math.max(0, FREE_TRIAL_LIMIT - state.trialUsed);
-title.textContent = 'مکمل رسائی (Pro Access) حاصل کریں';
-sub.textContent = `آپ کے پاس ابھی ${left} مفت آزمائشی سوالات باقی ہیں۔ مکمل رسائی کے لیے کوڈ درج کریں۔`;
+title.textContent = isEn ? 'Get Full Pro Access' : 'مکمل رسائی (Pro Access) حاصل کریں';
+sub.textContent = isEn ? `You have ${left} free trial MCQs left. Enter an unlock code for full access.` : `آپ کے پاس ابھی ${left} مفت آزمائشی سوالات باقی ہیں۔ مکمل رسائی کے لیے کوڈ درج کریں۔`;
 }
 m.classList.remove('hidden');
 if (window.lucide) lucide.createIcons();
@@ -3837,6 +3876,7 @@ hydrateAll();
 document.getElementById('brandHomeBtn').addEventListener('click', () => showView('home'));
 document.getElementById('trialStatusBtn').addEventListener('click', () => openPaywallModal(false));
 const paywallModal = document.getElementById('paywallModal');
+document.getElementById('proUnlockedOkBtn')?.addEventListener('click', () => paywallModal.classList.add('hidden'));
 document.getElementById('closePaywallBtn').addEventListener('click', () => paywallModal.classList.add('hidden'));
 paywallModal.addEventListener('click', (e) => { if (e.target === paywallModal) paywallModal.classList.add('hidden'); });
 function buildRequestMessage() {
