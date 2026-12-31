@@ -287,9 +287,15 @@ navigator.serviceWorker.register('./sw.js').catch(() => {});
 <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-900 to-teal-900 text-white p-4 sm:p-5 shadow-lg relative">
 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
 <div class="space-y-2 max-w-2xl">
+<div class="flex flex-wrap items-center gap-2">
 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-emerald-200 text-xs font-medium">
 <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
 <span id="libraryLabel" class="font-en" dir="ltr">KPK Class 4 Sample • Unlimited PDF/JSON Ready</span>
+</div>
+<button id="offlineReadyBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition active:scale-95">
+<i id="offlineReadyIcon" data-lucide="download-cloud" class="w-3.5 h-3.5"></i>
+<span id="offlineReadyLabel">آف لائن محفوظ کریں</span>
+</button>
 </div>
 <h1 id="heroTitleText" class="text-2xl sm:text-3xl font-bold tracking-tight">پروفیشنل MCQs امتحانی تیاری اسٹوڈیو</h1>
 <p id="heroDescText" class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
@@ -1848,13 +1854,15 @@ toast('یہ کوڈ/لنک پہلے ہی کسی اور ای میل پر استع�
 } else if (res.reason === 'revoked') {
 toast('یہ کوڈ ایڈمن کی طرف سے بند کر دیا گیا ہے۔');
 }
-} else if (state.isUnlocked && state.activeUnlockKey && ((GOOGLE_SHEET_API_URL && GOOGLE_SHEET_API_URL.trim().startsWith('https://')) || (APPROVED_CODES_URL && APPROVED_CODES_URL.trim().startsWith('https://')))) {
-const res = await validateUnlockCode(state.activeUnlockKey, 'check');
-if (!res.ok) {
+} else if (navigator.onLine !== false && state.isUnlocked && state.activeUnlockKey && ((GOOGLE_SHEET_API_URL && GOOGLE_SHEET_API_URL.trim().startsWith('https://')) || (APPROVED_CODES_URL && APPROVED_CODES_URL.trim().startsWith('https://')))) {
+validateUnlockCode(state.activeUnlockKey, 'check').then(async (res) => {
+if (res && !res.ok && res.reason !== 'offline' && res.reason !== 'network_error') {
 state.isUnlocked = false;
 state.activeUnlockKey = '';
 await persistProgress();
+updateTrialStatusUI();
 }
+}).catch(() => {});
 }
 } catch (e) {}
 updateTrialStatusUI();
@@ -1955,6 +1963,7 @@ setTxt('failedPapersHeading', 'دہرائی کے لیے فیل شدہ پیپرز
 setTxt('clearFailedPapersBtn', 'فہرست صاف کریں', 'Clear List');
 setTxt('scrollFailedPapersBtn', 'دہرائی', 'Retry');
 if (typeof renderPapersDashboard === 'function') renderPapersDashboard();
+if (typeof window.updateOfflineReadyUI === 'function') window.updateOfflineReadyUI();
 setTxt('heroTitleText', 'پروفیشنل MCQs امتحانی تیاری اسٹوڈیو', 'Professional MCQs Exam Prep Studio');
 setTxt(
 'heroDescText',
@@ -4983,6 +4992,106 @@ const formatInline = (s) => esc(s)
       if (!isAppMarkedInstalled() && state.userProfile) {
         window.showInstallPopoutIfEligible();
       }
+
+      // Full Offline Ready Controller
+      let _offlineCachedReady = false;
+      function updateOfflineReadyUI() {
+        const btn = document.getElementById('offlineReadyBtn');
+        const lbl = document.getElementById('offlineReadyLabel');
+        const ic = document.getElementById('offlineReadyIcon');
+        if (!btn || !lbl) return;
+        const isEn = state.uiLang === 'en';
+        if (navigator.onLine === false) {
+          btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/25 border border-amber-300/40 text-amber-100 text-xs font-bold transition';
+          lbl.textContent = isEn ? 'Offline Mode Active' : 'آف لائن موڈ فعال ہے';
+          if (ic) ic.setAttribute('data-lucide', 'wifi-off');
+        } else if (_offlineCachedReady) {
+          btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/25 hover:bg-emerald-400/35 border border-emerald-300/45 text-emerald-100 text-xs font-bold transition active:scale-95';
+          lbl.textContent = isEn ? 'Offline Ready ✓' : 'آف لائن تیار ✓';
+          if (ic) ic.setAttribute('data-lucide', 'check-circle-2');
+        } else {
+          btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition active:scale-95';
+          lbl.textContent = isEn ? 'Save for Offline' : 'آف لائن محفوظ کریں';
+          if (ic) ic.setAttribute('data-lucide', 'download-cloud');
+        }
+        if (window.lucide) lucide.createIcons();
+      }
+      window.updateOfflineReadyUI = updateOfflineReadyUI;
+
+      async function triggerFullOfflineSave() {
+        const isEn = state.uiLang === 'en';
+        if (navigator.onLine === false) {
+          toast(isEn ? 'You are already in Offline Mode — cached MCQs are ready!' : 'آپ پہلے ہی آف لائن موڈ میں ہیں — محفوظ شدہ ایم سی کیوز تیار ہیں!');
+          updateOfflineReadyUI();
+          return;
+        }
+        const lbl = document.getElementById('offlineReadyLabel');
+        if (lbl) lbl.textContent = isEn ? 'Saving Offline...' : 'آف لائن محفوظ ہو رہا ہے...';
+        try {
+          if (MASTER_JSON_URL && MASTER_JSON_URL.trim().startsWith('https://')) {
+            const [m, p, a, c] = await Promise.all([
+              fetchMasterBankFromGitHub(),
+              fetchPastPapersBankFromGitHub(),
+              fetchArabicBankFromGitHub(),
+              fetchComputerBankFromGitHub()
+            ]);
+            if (m || p || a || c) {
+              rebuildCombinedBank();
+              renderDashboard();
+            }
+          }
+          if ('serviceWorker' in navigator && navigator.serviceWorker.ready) {
+            const reg = await navigator.serviceWorker.ready;
+            if (reg && reg.active) {
+              reg.active.postMessage({ type: 'CACHE_ALL_OFFLINE' });
+            } else {
+              _offlineCachedReady = true;
+              updateOfflineReadyUI();
+              toast(isEn ? 'All MCQs saved for offline use!' : 'تمام ایم سی کیوز آف لائن استعمال کے لیے محفوظ ہو گئے!');
+            }
+          } else {
+            _offlineCachedReady = true;
+            updateOfflineReadyUI();
+            toast(isEn ? 'All MCQs saved in device storage!' : 'تمام ایم سی کیوز موبائل اسٹوریج میں محفوظ ہو گئے!');
+          }
+        } catch (e) {
+          updateOfflineReadyUI();
+          toast(isEn ? 'Could not complete offline save — check connection.' : 'آف لائن محفوظ کرنے میں مسئلہ آیا — انٹرنیٹ چیک کریں۔');
+        }
+      }
+      document.getElementById('offlineReadyBtn')?.addEventListener('click', triggerFullOfflineSave);
+
+      if ('serviceWorker' in navigator) {
+        if (typeof navigator.serviceWorker.addEventListener === 'function') {
+          navigator.serviceWorker.addEventListener('message', (ev) => {
+            const d = ev.data || {};
+            if (d.type === 'OFFLINE_STATUS') {
+              _offlineCachedReady = !!d.ready;
+              updateOfflineReadyUI();
+            } else if (d.type === 'OFFLINE_CACHE_DONE') {
+              _offlineCachedReady = !!d.ok;
+              updateOfflineReadyUI();
+              const isEn = state.uiLang === 'en';
+              toast(d.ok
+                ? (isEn ? 'App & all 20,415+ MCQs are now 100% Offline Ready!' : 'ایپ اور تمام 20,415+ ایم سی کیوز اب 100% آف لائن استعمال کے لیے تیار ہیں!')
+                : (isEn ? 'Offline cache partially saved — try again online.' : 'کچھ فائلیں محفوظ ہو گئیں — مکمل سیو کے لیے دوبارہ کلک کریں۔'));
+            }
+          });
+        }
+        if (navigator.serviceWorker.ready) {
+          navigator.serviceWorker.ready.then((reg) => {
+            if (reg && reg.active) reg.active.postMessage({ type: 'CHECK_OFFLINE_STATUS' });
+          }).catch(() => {});
+        }
+      }
+      window.addEventListener('online', () => {
+        updateOfflineReadyUI();
+        if (typeof scheduleCloudProgressSync === 'function') scheduleCloudProgressSync(true);
+      });
+      window.addEventListener('offline', () => {
+        updateOfflineReadyUI();
+      });
+      updateOfflineReadyUI();
     });
   
 </script>
