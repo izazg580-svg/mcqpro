@@ -1375,6 +1375,8 @@ wrongIds: Array.from(state.wrongIds),
 bookmarkIds: Array.from(state.bookmarkIds),
 stats: state.stats,
 trialUsed: state.trialUsed,
+isUnlocked: !!state.isUnlocked,
+activeUnlockKey: state.activeUnlockKey || '',
 updatedAt: Date.now()
 }
 };
@@ -1445,6 +1447,11 @@ if (typeof cp.trialUsed === 'number' && cp.trialUsed > state.trialUsed) {
 state.trialUsed = cp.trialUsed;
 changed = true;
 }
+if (cp.isUnlocked && !state.isUnlocked) {
+state.isUnlocked = true;
+if (cp.activeUnlockKey) state.activeUnlockKey = String(cp.activeUnlockKey);
+changed = true;
+}
 if (cp.stats && typeof cp.stats === 'object') {
 if (!state.stats) state.stats = { totalAnswered: 0, totalCorrect: 0, bestBySubject: {} };
 if (typeof cp.stats.totalAnswered === 'number' && cp.stats.totalAnswered > (state.stats.totalAnswered || 0)) {
@@ -1505,6 +1512,16 @@ trialUsed: state.trialUsed,
 isUnlocked: state.isUnlocked,
 activeUnlockKey: state.activeUnlockKey
 }));
+if (state.isUnlocked) {
+const vEmail = String((state.userProfile && state.userProfile.email) || '').trim().toLowerCase();
+const vRaw = localStorage.getItem('mcq_pro_vault_v1');
+const vault = vRaw ? (JSON.parse(vRaw) || {}) : {};
+if (vEmail) {
+vault[vEmail] = { unlocked: true, key: state.activeUnlockKey || vEmail, at: Date.now() };
+}
+vault.__last = { unlocked: true, key: state.activeUnlockKey || vEmail || 'PRO', at: Date.now() };
+localStorage.setItem('mcq_pro_vault_v1', JSON.stringify(vault));
+}
 } catch (e) {}
 if (!skipCloudSync) {
 scheduleCloudProgressSync(false);
@@ -1896,11 +1913,29 @@ toast('یہ کوڈ/لنک پہلے ہی کسی اور ای میل پر استع�
 } else if (res.reason === 'revoked') {
 toast('یہ کوڈ ایڈمن کی طرف سے بند کر دیا گیا ہے۔');
 }
-} else if (navigator.onLine !== false && state.isUnlocked && state.activeUnlockKey && ((GOOGLE_SHEET_API_URL && GOOGLE_SHEET_API_URL.trim().startsWith('https://')) || (APPROVED_CODES_URL && APPROVED_CODES_URL.trim().startsWith('https://')))) {
-validateUnlockCode(state.activeUnlockKey, 'check').then(async (res) => {
-if (res && !res.ok && (res.reason === 'revoked' || res.reason === 'device_limit' || res.reason === 'same_type_limit' || res.reason === 'already_used')) {
-state.isUnlocked = false;
-state.activeUnlockKey = '';
+}
+// Permanent Pro Protection & Auto-Restore (never lock out an already-unlocked Pro user on app updates)
+const curUserEmail = String((state.userProfile && state.userProfile.email) || '').trim().toLowerCase();
+try {
+const vRaw = localStorage.getItem('mcq_pro_vault_v1');
+if (vRaw) {
+const vault = JSON.parse(vRaw) || {};
+const rec = (curUserEmail && vault[curUserEmail]) ? vault[curUserEmail] : null;
+if (rec && rec.unlocked) {
+state.isUnlocked = true;
+if (!state.activeUnlockKey && rec.key) state.activeUnlockKey = rec.key;
+}
+}
+} catch (e) {}
+if (curUserEmail && typeof OWNER_EMAIL === 'string' && curUserEmail === OWNER_EMAIL.trim().toLowerCase()) {
+state.isUnlocked = true;
+if (!state.activeUnlockKey) state.activeUnlockKey = curUserEmail;
+}
+if (!state.isUnlocked && curUserEmail && navigator.onLine !== false) {
+validateUnlockCode(curUserEmail, 'check').then(async (res) => {
+if (res && res.ok) {
+state.isUnlocked = true;
+state.activeUnlockKey = curUserEmail;
 await persistProgress();
 updateTrialStatusUI();
 }
@@ -3925,6 +3960,33 @@ saveUserProfile(nameVal, emailVal);
 document.getElementById('emailLoginModal').classList.add('hidden');
 toast(`خوش آمدید ${nameVal}! (${emailVal})`);
 if (typeof window.showInstallPopoutIfEligible === 'function') window.showInstallPopoutIfEligible();
+try {
+const vEmail = String(emailVal || '').trim().toLowerCase();
+if (vEmail && typeof OWNER_EMAIL === 'string' && vEmail === OWNER_EMAIL.trim().toLowerCase()) {
+state.isUnlocked = true;
+state.activeUnlockKey = vEmail;
+persistProgress();
+updateTrialStatusUI();
+} else if (vEmail) {
+const vRaw = localStorage.getItem('mcq_pro_vault_v1');
+const vault = vRaw ? (JSON.parse(vRaw) || {}) : {};
+if (vault[vEmail] && vault[vEmail].unlocked) {
+state.isUnlocked = true;
+state.activeUnlockKey = vault[vEmail].key || vEmail;
+persistProgress();
+updateTrialStatusUI();
+} else if (!state.isUnlocked && navigator.onLine !== false) {
+validateUnlockCode(vEmail, 'check').then(async (res) => {
+if (res && res.ok) {
+state.isUnlocked = true;
+state.activeUnlockKey = vEmail;
+await persistProgress();
+updateTrialStatusUI();
+}
+}).catch(() => {});
+}
+}
+} catch (e) {}
 pullProgressFromCloud(emailVal, true).then((ok) => {
 if (ok && state.completedIds.size > 0) {
 toast(state.uiLang === 'en'
