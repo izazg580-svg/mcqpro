@@ -1782,8 +1782,11 @@ return { ok: true, reason: 'github' };
 hadNetworkError = true;
 }
 }
+if (hadNetworkError && mode === 'check') {
+return { ok: true, reason: 'offline' };
+}
 if (!checkedAnyGitHub && hadNetworkError) {
-return mode === 'check' ? { ok: true, reason: 'offline' } : { ok: false, reason: 'network_error' };
+return { ok: false, reason: 'network_error' };
 }
 return { ok: false, reason: 'invalid' };
 }
@@ -1895,7 +1898,7 @@ toast('یہ کوڈ ایڈمن کی طرف سے بند کر دیا گیا ہے۔'
 }
 } else if (navigator.onLine !== false && state.isUnlocked && state.activeUnlockKey && ((GOOGLE_SHEET_API_URL && GOOGLE_SHEET_API_URL.trim().startsWith('https://')) || (APPROVED_CODES_URL && APPROVED_CODES_URL.trim().startsWith('https://')))) {
 validateUnlockCode(state.activeUnlockKey, 'check').then(async (res) => {
-if (res && !res.ok && res.reason !== 'offline' && res.reason !== 'network_error') {
+if (res && !res.ok && (res.reason === 'revoked' || res.reason === 'device_limit' || res.reason === 'same_type_limit' || res.reason === 'already_used')) {
 state.isUnlocked = false;
 state.activeUnlockKey = '';
 await persistProgress();
