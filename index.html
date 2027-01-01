@@ -34,7 +34,7 @@ arabic: ['Amiri', 'Noto Naskh Arabic', 'serif']
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet" />
-<style>html{font-size:14px;max-width:100%;overflow-x:hidden}@media (max-width:639px){html{font-size:12.5px}}body{font-family:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;max-width:100%;overflow-x:hidden}.font-urdu-q{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;line-height:2.25;font-style:normal !important}.font-arabic-q{font-family:'Amiri',serif;line-height:2.0}.font-en-q{font-family:'Inter',system-ui,sans-serif;line-height:1.55}@keyframes pulseUrgent{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}.timer-urgent{animation:pulseUrgent 0.55s ease-in-out infinite}.opt-card{transition:transform 0.14s ease,border-color 0.14s ease,background-color 0.14s ease,box-shadow 0.14s ease}.opt-card:not(:disabled):hover{transform:translateY(-1px)}.opt-card:disabled{cursor:not-allowed}.timer-bar-gpu{transform-origin:left center;will-change:transform}::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#94a3b8;border-radius:9999px}@keyframes installPopoutIn{0%{opacity:0;transform:translateY(-14px) scale(0.94)}65%{opacity:1;transform:translateY(3px) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}.install-glass-popout{background:linear-gradient(135deg,rgba(255,255,255,0.78) 0%,rgba(236,253,245,0.72) 100%);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,0.72);box-shadow:0 18px 40px -12px rgba(6,78,59,0.30),0 4px 14px -2px rgba(15,23,42,0.14),inset 0 1px 0 rgba(255,255,255,0.85);animation:installPopoutIn 0.42s cubic-bezier(0.22,1,0.36,1) forwards}.dark .install-glass-popout{background:linear-gradient(135deg,rgba(15,23,42,0.74) 0%,rgba(6,78,59,0.56) 100%);border:1px solid rgba(110,231,183,0.34);box-shadow:0 20px 44px -10px rgba(0,0,0,0.62),0 0 0 1px rgba(255,255,255,0.08) inset,inset 0 1px 0 rgba(167,243,208,0.28)}</style>
+<style>html{font-size:15.5px;max-width:100%;overflow-x:hidden}@media (max-width:639px){html{font-size:14.25px}}body{font-family:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;max-width:100%;overflow-x:hidden}.font-urdu-q{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;line-height:2.25;font-style:normal !important}.font-arabic-q{font-family:'Amiri',serif;line-height:2.0}.font-en-q{font-family:'Inter',system-ui,sans-serif;line-height:1.55}@keyframes pulseUrgent{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}.timer-urgent{animation:pulseUrgent 0.55s ease-in-out infinite}.opt-card{transition:transform 0.14s ease,border-color 0.14s ease,background-color 0.14s ease,box-shadow 0.14s ease}.opt-card:not(:disabled):hover{transform:translateY(-1px)}.opt-card:disabled{cursor:not-allowed}.timer-bar-gpu{transform-origin:left center;will-change:transform}::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#94a3b8;border-radius:9999px}@keyframes installPopoutIn{0%{opacity:0;transform:translateY(-14px) scale(0.94)}65%{opacity:1;transform:translateY(3px) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}.install-glass-popout{background:linear-gradient(135deg,rgba(255,255,255,0.78) 0%,rgba(236,253,245,0.72) 100%);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,0.72);box-shadow:0 18px 40px -12px rgba(6,78,59,0.30),0 4px 14px -2px rgba(15,23,42,0.14),inset 0 1px 0 rgba(255,255,255,0.85);animation:installPopoutIn 0.42s cubic-bezier(0.22,1,0.36,1) forwards}.dark .install-glass-popout{background:linear-gradient(135deg,rgba(15,23,42,0.74) 0%,rgba(6,78,59,0.56) 100%);border:1px solid rgba(110,231,183,0.34);box-shadow:0 20px 44px -10px rgba(0,0,0,0.62),0 0 0 1px rgba(255,255,255,0.08) inset,inset 0 1px 0 rgba(167,243,208,0.28)}</style>
 <script>
 window.__deferredInstallPrompt = null;
 window.addEventListener('beforeinstallprompt', (e) => {
@@ -238,38 +238,46 @@ navigator.serviceWorker.register('./sw.js').catch(() => {});
 </div>
 </div>
 <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
-<div class="max-w-6xl mx-auto px-2 sm:px-4 py-2 flex flex-nowrap items-center justify-between gap-1 sm:gap-3">
-<button id="brandHomeBtn" type="button" class="flex items-center gap-1.5 sm:gap-2.5 text-right focus:outline-none group min-w-0 shrink">
-<div class="w-7 h-7 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition shrink-0">
-<i data-lucide="graduation-cap" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+<div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+<div class="flex items-center justify-between gap-2 w-full sm:w-auto min-w-0">
+<button id="brandHomeBtn" type="button" class="flex items-center gap-2 sm:gap-2.5 text-right focus:outline-none group min-w-0 shrink">
+<div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition shrink-0">
+<i data-lucide="graduation-cap" class="w-5 h-5"></i>
 </div>
-<span class="text-[12px] sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight whitespace-nowrap truncate">MCQ Master Pro</span>
+<span class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight whitespace-nowrap truncate">MCQ Master Pro</span>
 </button>
-<div class="flex flex-nowrap items-center gap-1 sm:gap-2 shrink-0">
-<div id="visitorCountPill" title="کل وزٹرز (Total Visitors)" class="inline-flex items-center gap-1 px-1.5 py-1.5 sm:px-2.5 sm:py-2 rounded-xl border border-emerald-200 dark:border-emerald-800/80 bg-emerald-50/80 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 text-[11px] sm:text-xs font-en font-bold shrink-0" dir="ltr">
-<i data-lucide="eye" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
+<div class="flex sm:hidden items-center gap-2 shrink-0">
+<div id="visitorCountPillMobile" title="کل وزٹرز (Total Visitors)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800/80 bg-emerald-50/80 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 text-xs font-en font-bold shrink-0" dir="ltr">
+<i data-lucide="eye" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
+<span id="visitorCountNumMobile">--</span>
+</div>
+<button id="userProfileMobileBtn" type="button" title="پروفائل / لاگ آؤٹ" aria-label="Account Profile" class="hidden w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-en font-black text-base shadow-md ring-2 ring-emerald-300/70 dark:ring-emerald-500/60 items-center justify-center transition active:scale-95 shrink-0">
+<span id="userProfileMobileInitial">U</span>
+</button>
+</div>
+</div>
+<div class="flex flex-nowrap items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto shrink-0">
+<div id="visitorCountPill" title="کل وزٹرز (Total Visitors)" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-200 dark:border-emerald-800/80 bg-emerald-50/80 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 text-xs font-en font-bold shrink-0" dir="ltr">
+<i data-lucide="eye" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
 <span id="visitorCountNum">--</span>
 </div>
-<button id="userEmailPill" type="button" title="لاگ اِن شدہ ای میل (اکاؤنٹ تبدیل کرنے کے لیے کلک کریں)" class="hidden items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-en font-semibold max-w-[165px] truncate transition" dir="ltr">
-<i data-lucide="user-check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
-<span id="userEmailPillText" class="truncate"></span>
+<button id="userEmailPill" type="button" title="لاگ اِن شدہ ای میل (اکاؤنٹ تبدیل کرنے کے لیے کلک کریں)" class="hidden items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border border-emerald-200 dark:border-emerald-700/80 bg-emerald-50/80 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-en font-semibold max-w-[205px] truncate transition shrink-0" dir="ltr">
+<span id="userEmailAvatar" class="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-black text-sm flex items-center justify-center shadow-sm shrink-0">U</span>
+<span id="userEmailPillText" class="hidden lg:inline truncate"></span>
 </button>
-<button id="userProfileMobileBtn" type="button" title="پروفائل / لاگ آؤٹ" aria-label="Account Profile" class="hidden p-1.5 rounded-xl border border-emerald-200 dark:border-emerald-700/80 bg-emerald-50/90 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 transition shrink-0">
-<i data-lucide="user-circle-2" class="w-4 h-4 shrink-0"></i>
-</button>
-<button id="trialStatusBtn" type="button" title="فری ٹرائل / پرو ان لاک اسٹیٹس" class="px-1.5 py-1.5 sm:px-3 sm:py-2 rounded-xl whitespace-nowrap border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 text-amber-800 dark:text-amber-200 text-[10.5px] sm:text-xs font-bold transition flex items-center gap-1 shrink-0">
-<i id="trialStatusIcon" data-lucide="lock" class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"></i>
+<button id="trialStatusBtn" type="button" title="فری ٹرائل / پرو ان لاک اسٹیٹس" class="flex-1 sm:flex-none justify-center px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl whitespace-nowrap border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 text-amber-800 dark:text-amber-200 text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shrink-0">
+<i id="trialStatusIcon" data-lucide="lock" class="w-4 h-4 shrink-0"></i>
 <span id="trialStatusText">ٹرائل: 25</span>
 </button>
-<button id="uiLangToggleBtn" type="button" title="زبان تبدیل کریں / Switch Language (Urdu ↔ English)" class="px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-xl border border-indigo-200 dark:border-indigo-700/80 bg-indigo-50/90 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-800 dark:text-indigo-200 text-[10.5px] sm:text-xs font-extrabold transition shrink-0 whitespace-nowrap leading-none" dir="ltr">EN</button>
-<button id="themeToggleBtn" type="button" title="ڈارک / لائٹ موڈ" class="p-1.5 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition shrink-0">
-<i id="themeIcon" data-lucide="moon" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+<button id="uiLangToggleBtn" type="button" title="زبان تبدیل کریں / Switch Language (Urdu ↔ English)" class="px-3.5 py-2 sm:px-3.5 sm:py-2 rounded-xl border border-indigo-200 dark:border-indigo-700/80 bg-indigo-50/90 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-800 dark:text-indigo-200 text-xs sm:text-sm font-extrabold transition shrink-0 whitespace-nowrap leading-none min-h-[38px] flex items-center justify-center" dir="ltr">EN</button>
+<button id="themeToggleBtn" type="button" title="ڈارک / لائٹ موڈ" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition shrink-0 flex items-center justify-center">
+<i id="themeIcon" data-lucide="moon" class="w-4 h-4 sm:w-5 sm:h-5"></i>
 </button>
-<button id="soundToggleBtn" type="button" title="آواز آن/آف" class="p-1.5 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition shrink-0">
-<i id="soundIcon" data-lucide="volume-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+<button id="soundToggleBtn" type="button" title="آواز آن/آف" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition shrink-0 flex items-center justify-center">
+<i id="soundIcon" data-lucide="volume-2" class="w-4 h-4 sm:w-5 sm:h-5"></i>
 </button>
-<button id="installAppBtn" type="button" title="موبائل یا لیپ ٹاپ پر ایپ انسٹال کریں" style="display:none;" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl whitespace-nowrap border border-teal-300 dark:border-teal-700 bg-teal-50 dark:bg-teal-950/50 hover:bg-teal-100 dark:hover:bg-teal-900/60 text-teal-800 dark:text-teal-200 text-xs font-bold transition items-center gap-1.5 shrink-0">
-<i data-lucide="download" class="w-3.5 h-3.5"></i>
+<button id="installAppBtn" type="button" title="موبائل یا لیپ ٹاپ پر ایپ انسٹال کریں" style="display:none;" class="px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl whitespace-nowrap border border-teal-300 dark:border-teal-700 bg-teal-50 dark:bg-teal-950/50 hover:bg-teal-100 dark:hover:bg-teal-900/60 text-teal-800 dark:text-teal-200 text-xs sm:text-sm font-bold transition items-center gap-1.5 shrink-0">
+<i data-lucide="download" class="w-4 h-4"></i>
 <span id="installAppLabelFull" class="hidden md:inline">ایپ انسٹال کریں</span>
 <span id="installAppLabelShort" class="md:hidden">انسٹال</span>
 </button>
@@ -341,27 +349,20 @@ navigator.serviceWorker.register('./sw.js').catch(() => {});
 </button>
 </div>
 </div>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4 pt-3.5 border-t border-white/15">
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-4 pt-3.5 border-t border-white/15">
 <div class="bg-white/10 rounded-2xl px-4 py-3">
-<div id="kpiTotalLabel" class="text-[11px] text-emerald-200">کل محفوظ سوالات</div>
+<div id="kpiTotalLabel" class="text-xs text-emerald-200">کل محفوظ سوالات</div>
 <div id="kpiTotalMcqs" class="text-2xl font-extrabold font-en mt-0.5">0</div>
 </div>
 <div class="bg-white/10 rounded-2xl px-4 py-3">
-<div id="kpiWrongLabel" class="text-[11px] text-emerald-200">غلط / دہرائی کی فہرست</div>
+<div id="kpiWrongLabel" class="text-xs text-emerald-200">غلط / دہرائی کی فہرست</div>
 <div class="flex items-center justify-between mt-0.5">
 <span id="kpiWrongCount" class="text-2xl font-extrabold font-en text-amber-300">0</span>
-<button id="practiceGlobalWrongBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 text-[11px] font-bold transition">مشق کریں</button>
+<button id="practiceGlobalWrongBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 text-xs font-bold transition">مشق کریں</button>
 </div>
 </div>
-<div class="bg-white/10 rounded-2xl px-4 py-3">
-<div id="kpiBookmarkLabel" class="text-[11px] text-emerald-200">بک مارک شدہ</div>
-<div class="flex items-center justify-between mt-0.5">
-<span id="kpiBookmarkCount" class="text-2xl font-extrabold font-en text-sky-300">0</span>
-<button id="practiceBookmarksBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-sky-400/20 hover:bg-sky-400/30 text-sky-200 text-[11px] font-bold transition">مشق کریں</button>
-</div>
-</div>
-<div class="bg-white/10 rounded-2xl px-4 py-3">
-<div id="kpiAccLabel" class="text-[11px] text-emerald-200">مجموعی کامیابی</div>
+<div class="col-span-2 sm:col-span-1 bg-white/10 rounded-2xl px-4 py-3">
+<div id="kpiAccLabel" class="text-xs text-emerald-200">مجموعی کامیابی</div>
 <div id="kpiOverallAcc" class="text-2xl font-extrabold font-en mt-0.5">—</div>
 </div>
 </div>
@@ -1534,14 +1535,14 @@ const ic = document.getElementById('trialStatusIcon');
 if (!btn || !txt || !ic) return;
 const isEn = state.uiLang === 'en';
 if (state.isUnlocked) {
-btn.className = 'px-1.5 py-1.5 sm:px-3 sm:py-2 rounded-xl whitespace-nowrap border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 text-[10.5px] sm:text-xs font-bold transition flex items-center gap-1 shrink-0';
+btn.className = 'flex-1 sm:flex-none justify-center px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl whitespace-nowrap border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shrink-0';
 ic.setAttribute('data-lucide', 'badge-check');
 txt.textContent = isEn ? 'Pro Unlocked' : 'Pro ان لاک';
 } else {
 const left = Math.max(0, FREE_TRIAL_LIMIT - state.trialUsed);
 btn.className = left === 0
-? 'px-1.5 py-1.5 sm:px-3 sm:py-2 rounded-xl whitespace-nowrap border border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 text-rose-800 dark:text-rose-200 text-[10.5px] sm:text-xs font-bold transition flex items-center gap-1 shrink-0'
-: 'px-1.5 py-1.5 sm:px-3 sm:py-2 rounded-xl whitespace-nowrap border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 text-amber-800 dark:text-amber-200 text-[10.5px] sm:text-xs font-bold transition flex items-center gap-1 shrink-0';
+? 'flex-1 sm:flex-none justify-center px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl whitespace-nowrap border border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 text-rose-800 dark:text-rose-200 text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shrink-0'
+: 'flex-1 sm:flex-none justify-center px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl whitespace-nowrap border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 text-amber-800 dark:text-amber-200 text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shrink-0';
 ic.setAttribute('data-lucide', 'lock');
 txt.textContent = left === 0
 ? (isEn ? 'Locked' : 'لاک — ان لاک کریں')
@@ -1575,7 +1576,7 @@ if (!numEl) return;
 try {
 const cached = localStorage.getItem('mcq_last_visitor_count');
 if (cached && !isNaN(Number(cached)) && Number(cached) > 0) {
-numEl.textContent = Number(cached).toLocaleString();
+numEl.textContent = Number(cached).toLocaleString(); const numMob1 = document.getElementById('visitorCountNumMobile'); if (numMob1) numMob1.textContent = Number(cached).toLocaleString();
 }
 } catch (e) {}
 const gsUrl = (typeof GOOGLE_SHEET_API_URL === 'string' ? GOOGLE_SHEET_API_URL : '').trim();
@@ -1595,7 +1596,7 @@ const resp = await fetch(url, { cache: 'no-store' });
 if (!resp.ok) return;
 const data = await resp.json();
 if (data && data.ok && typeof data.totalVisitors === 'number') {
-numEl.textContent = data.totalVisitors.toLocaleString();
+numEl.textContent = data.totalVisitors.toLocaleString(); const numMob2 = document.getElementById('visitorCountNumMobile'); if (numMob2) numMob2.textContent = data.totalVisitors.toLocaleString();
 try {
 localStorage.setItem('mcq_last_visitor_count', String(data.totalVisitors));
 sessionStorage.setItem('mcq_visit_counted_v1', '1');
@@ -1606,23 +1607,30 @@ sessionStorage.setItem('mcq_visit_counted_v1', '1');
 function updateUserEmailUI() {
 const pill = document.getElementById('userEmailPill');
 const txt = document.getElementById('userEmailPillText');
+const deskAv = document.getElementById('userEmailAvatar');
 const mobBtn = document.getElementById('userProfileMobileBtn');
+const mobAv = document.getElementById('userProfileMobileInitial');
 const hasProfile = !!(state.userProfile && state.userProfile.email);
+const srcForInitial = hasProfile ? ((state.userProfile.email || state.userProfile.name || 'U').trim()) : 'U';
+const initialLetter = (srcForInitial.charAt(0) || 'U').toUpperCase();
 if (pill && txt) {
 if (hasProfile) {
 txt.textContent = state.userProfile.email;
-pill.classList.add('hidden', 'lg:inline-flex');
+if (deskAv) deskAv.textContent = initialLetter;
+pill.classList.remove('hidden');
+pill.classList.add('hidden', 'sm:inline-flex');
 } else {
-pill.classList.remove('lg:inline-flex');
+pill.classList.remove('sm:inline-flex');
 pill.classList.add('hidden');
 }
 }
 if (mobBtn) {
 if (hasProfile) {
+if (mobAv) mobAv.textContent = initialLetter;
 mobBtn.classList.remove('hidden');
-mobBtn.classList.add('inline-flex', 'lg:hidden');
+mobBtn.classList.add('inline-flex');
 } else {
-mobBtn.classList.remove('inline-flex', 'lg:hidden');
+mobBtn.classList.remove('inline-flex');
 mobBtn.classList.add('hidden');
 }
 }
@@ -2286,8 +2294,8 @@ const activeWrong = Array.from(state.wrongIds).filter(id => bankIds.has(id));
 const activeBookmarks = Array.from(state.bookmarkIds).filter(id => bankIds.has(id));
 document.getElementById('kpiWrongCount').textContent = activeWrong.length.toLocaleString();
 document.getElementById('practiceGlobalWrongBtn').classList.toggle('hidden', activeWrong.length === 0);
-document.getElementById('kpiBookmarkCount').textContent = activeBookmarks.length.toLocaleString();
-document.getElementById('practiceBookmarksBtn').classList.toggle('hidden', activeBookmarks.length === 0);
+const kpiBmEl = document.getElementById('kpiBookmarkCount'); if (kpiBmEl) kpiBmEl.textContent = activeBookmarks.length.toLocaleString();
+const pracBmEl = document.getElementById('practiceBookmarksBtn'); if (pracBmEl) pracBmEl.classList.toggle('hidden', activeBookmarks.length === 0);
 const overallAcc = state.stats.totalAnswered > 0
 ? Math.round((state.stats.totalCorrect / state.stats.totalAnswered) * 100) + '%'
 : '—';
@@ -4374,7 +4382,7 @@ document.getElementById('practiceGlobalWrongBtn').addEventListener('click', () =
 const pool = state.bank.filter(x => state.wrongIds.has(String(x.id)));
 startQuiz(pool, 'غلط سوالات کی دہرائی (Wrong Queue)', '__WRONG__');
 });
-document.getElementById('practiceBookmarksBtn').addEventListener('click', () => {
+document.getElementById('practiceBookmarksBtn')?.addEventListener('click', () => {
 const pool = state.bank.filter(x => state.bookmarkIds.has(String(x.id)));
 startQuiz(pool, 'بک مارک شدہ سوالات (Bookmarks)', '__BOOKMARKS__');
 });
@@ -5088,9 +5096,12 @@ const formatInline = (s) => esc(s)
         markAppInstalled();
         hideInstallBtn();
         hideInstallPopout();
+        if (typeof window.autoWarmOfflineCache === 'function') {
+          window.autoWarmOfflineCache(false);
+        }
         toast(state.uiLang === 'en'
-          ? 'MCQ Master Pro has been installed!'
-          : 'مبارک ہو! MCQ Master Pro انسٹال ہو گیا ہے۔');
+          ? 'MCQ Master Pro installed & automatically ready for Offline use!'
+          : 'مبارک ہو! MCQ Master Pro انسٹال ہو گیا اور خودکار آف لائن تیار ہو رہا ہے۔');
       });
 
       // On fresh reopen while already logged in, show the glassy popout immediately if not installed
@@ -5166,6 +5177,30 @@ const formatInline = (s) => esc(s)
       }
       document.getElementById('offlineReadyBtn')?.addEventListener('click', triggerFullOfflineSave);
 
+      let _autoOfflineStarted = false;
+      async function autoWarmOfflineCache(silent = true) {
+        if (_offlineCachedReady || _autoOfflineStarted || navigator.onLine === false) return;
+        _autoOfflineStarted = true;
+        const lbl = document.getElementById('offlineReadyLabel');
+        const isEn = state.uiLang === 'en';
+        if (lbl && !_offlineCachedReady) lbl.textContent = isEn ? 'Preparing Offline...' : 'آف لائن تیار ہو رہا ہے...';
+        try {
+          if ('serviceWorker' in navigator && navigator.serviceWorker.ready) {
+            const reg = await navigator.serviceWorker.ready;
+            if (reg && reg.active) {
+              reg.active.postMessage({ type: 'CACHE_ALL_OFFLINE', silent: !!silent });
+              return;
+            }
+          }
+          _offlineCachedReady = true;
+          updateOfflineReadyUI();
+        } catch (e) {
+          _autoOfflineStarted = false;
+          updateOfflineReadyUI();
+        }
+      }
+      window.autoWarmOfflineCache = autoWarmOfflineCache;
+
       if ('serviceWorker' in navigator) {
         if (typeof navigator.serviceWorker.addEventListener === 'function') {
           navigator.serviceWorker.addEventListener('message', (ev) => {
@@ -5173,21 +5208,31 @@ const formatInline = (s) => esc(s)
             if (d.type === 'OFFLINE_STATUS') {
               _offlineCachedReady = !!d.ready;
               updateOfflineReadyUI();
+              if (!_offlineCachedReady && navigator.onLine !== false) {
+                autoWarmOfflineCache(true);
+              }
             } else if (d.type === 'OFFLINE_CACHE_DONE') {
               _offlineCachedReady = !!d.ok;
               updateOfflineReadyUI();
-              const isEn = state.uiLang === 'en';
-              toast(d.ok
-                ? (isEn ? 'App & all 20,415+ MCQs are now 100% Offline Ready!' : 'ایپ اور تمام 20,415+ ایم سی کیوز اب 100% آف لائن استعمال کے لیے تیار ہیں!')
-                : (isEn ? 'Offline cache partially saved — try again online.' : 'کچھ فائلیں محفوظ ہو گئیں — مکمل سیو کے لیے دوبارہ کلک کریں۔'));
+              if (!d.silent) {
+                const isEn = state.uiLang === 'en';
+                toast(d.ok
+                  ? (isEn ? 'App & all 20,415+ MCQs are now 100% Offline Ready!' : 'ایپ اور تمام 20,415+ ایم سی کیوز اب 100% آف لائن استعمال کے لیے تیار ہیں!')
+                  : (isEn ? 'Offline cache partially saved — try again online.' : 'کچھ فائلیں محفوظ ہو گئیں — مکمل سیو کے لیے دوبارہ کلک کریں۔'));
+              }
             }
           });
         }
         if (navigator.serviceWorker.ready) {
           navigator.serviceWorker.ready.then((reg) => {
-            if (reg && reg.active) reg.active.postMessage({ type: 'CHECK_OFFLINE_STATUS' });
+            if (reg && reg.active) {
+              reg.active.postMessage({ type: 'CHECK_OFFLINE_STATUS' });
+            }
           }).catch(() => {});
         }
+      }
+      if (isRunningStandalone() && navigator.onLine !== false) {
+        setTimeout(() => autoWarmOfflineCache(true), 1200);
       }
       window.addEventListener('online', () => {
         updateOfflineReadyUI();
