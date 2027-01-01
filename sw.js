@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mcq-master-pro-offline-v2';
+const CACHE_NAME = 'mcq-master-pro-offline-v4';
 const CORE_SHELL = [
   './',
   './index.html',
@@ -85,6 +85,7 @@ self.addEventListener('activate', (event) => {
     )
   );
   self.clients.claim();
+  event.waitUntil(precacheAllOffline().then((res) => self.clients.matchAll({ type: 'window' }).then((clients) => { const ready = res.cachedCount >= CORE_SHELL.length; clients.forEach((c) => c.postMessage({ type: 'OFFLINE_STATUS', ready })); })).catch(() => {}));
 });
 
 self.addEventListener('message', (event) => {
@@ -92,7 +93,7 @@ self.addEventListener('message', (event) => {
   if (data.type === 'CACHE_ALL_OFFLINE') {
     event.waitUntil(
       precacheAllOffline().then((res) => {
-        const payload = { type: 'OFFLINE_CACHE_DONE', ok: res.cachedCount >= CORE_SHELL.length, ...res };
+        const payload = { type: 'OFFLINE_CACHE_DONE', ok: res.cachedCount >= CORE_SHELL.length, silent: !!data.silent, ...res };
         if (event.source && event.source.postMessage) {
           event.source.postMessage(payload);
         }
@@ -138,22 +139,25 @@ self.addEventListener('fetch', (event) => {
     urlObj.hostname.includes('fonts.googleapis.com') ||
     urlObj.hostname.includes('fonts.gstatic.com');
 
-  // 1. Navigation & JSON data banks: Network-First with Offline Cache Fallback (ignoreSearch handles ?v=... cache busters)
+  // 1. Navigation & JSON data banks: Network-First, NEVER return a 404/5xx when cached app shell exists
   if (isNav || (isSameOrigin && isJsonData)) {
     event.respondWith(
       fetch(event.request)
-        .then((resp) => {
+        .then(async (resp) => {
           if (resp && resp.status === 200) {
             const clone = resp.clone();
             caches.open(CACHE_NAME).then((cache) => {
               cache.put(event.request, clone).catch(() => {});
-              // Also store clean URL without query string for offline fallback
               if (urlObj.search) {
                 cache.put(urlObj.origin + urlObj.pathname, resp.clone()).catch(() => {});
               }
             }).catch(() => {});
+            return resp;
           }
-          return resp;
+          // Protect against transient GitHub Pages 404/5xx during deploys or bad subpaths
+          const fallback = await caches.match(event.request, { ignoreSearch: true })
+            || (isNav ? await caches.match('./index.html', { ignoreSearch: true }) : null);
+          return fallback || resp;
         })
         .catch(async () => {
           const cached = await caches.match(event.request, { ignoreSearch: true });
@@ -168,7 +172,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. External CDNs, Fonts & Static Icons: Cache-First with Background Refresh (instant + 100% offline)
+  // 2. External CDNs, Fonts & Static Icons: Cache-First with Background Refresh
   if (isCdnOrFont || isSameOrigin) {
     event.respondWith(
       caches.match(event.request, { ignoreSearch: true }).then((cached) => {
